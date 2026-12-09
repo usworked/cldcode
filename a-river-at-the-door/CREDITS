@@ -1,0 +1,19 @@
+A River at the Door: third-party material in the film
+
+Picture
+- Every image is painted in code (WebGL palette-knife renderer, adapted from the Lemo-Opuscar "Impasto" style engine). No photos, footage or generated images.
+
+Type
+- Cormorant Garamond by Christian Thalmann (Catharsis Fonts), SIL Open Font License 1.1. Source: github.com/google/fonts/tree/main/ofl/cormorantgaramond (OFL text in fonts/OFL.txt).
+
+Voice
+- Narration synthesised with Kokoro (kokoro-onnx, model kokoro-v1.0), voice "bm_george". Apache License 2.0.
+- Speech check: faster-whisper (MIT) with the Whisper "base.en" model (MIT).
+
+Music and sound
+- Samples (CC0): FreePats project (freepats.zenvoid.org): darbuka strokes from the world percussion set; Versilian Community Sample Library (Versilian Studios, github.com/sgossner/VCSL): frame drum, hand claps, gran cassa.
+- Everything else (clock ticks, heartbeat, drones, water, wind, rain, birds, doors, coin, foley) is synthesised in code (numpy / scipy).
+
+Words quoted
+- Qur'an 2:45 and 103:1-2, in English paraphrase.
+- Sahih al-Bukhari 528 (the hadith of the river at the door), in English paraphrase.
