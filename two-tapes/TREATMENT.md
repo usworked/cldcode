@@ -143,3 +143,11 @@ Mix: voices first; the bed about −8 dB under them; −14 LUFS; no added grain 
 
 - **PA:** a calm, warm institutional voice (Kokoro `af_sarah`, speed 0.86), through a ceiling speaker: band-pass 300–3500 Hz, cone resonance, light saturation and room reverb, ASR-checked after processing. On tape 2 the voice is pitched down slightly with tape wow.
 - **Operator:** Kokoro `am_adam` (speed 0.9), low and close, with proximity bass and breath; tape 2 mixed softer. Both voices chosen because every line passes the speech-to-text check word for word.
+
+## Production notes (what changed from the board)
+
+- Length 72.8 s at 30 fps. The notice and the tape-2 notes are framed a little earlier and wider, so every text holds its reading time (`readcheck.mjs` passes).
+- The chime before "Class dismissed" was cut: its reverb tail masked the line (speech-to-text heard "Glass dismissed"). The lamp's click is the cue now. Both other chimes stay.
+- Footsteps, the camera set-down and the REC clacks were lowered, so the master reaches −14 LUFS without heavy limiting.
+- Mastering: this machine has ffmpeg 6, and the library's `mux.sh` needs 7+, so `master.py` measures loudness with ffmpeg's meter and applies gain plus a true-peak limiter itself. Result: −14.1 LUFS, −1.5 dBTP.
+- Checks on the final file: every line transcribes correctly (Whisper base.en), the only black frames are before the tape rolls in and after REC stops, and every caption holds at least 1.8 s.

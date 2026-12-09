@@ -147,7 +147,7 @@ function render(t) {
 
 // —— Texts on screen, for the reading-time check ——
 const v3 = new THREE.Vector3();
-function boxOf(pts) {
+function boxOf(pts, minW = 260) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const p of pts) {
     v3.copy(p).project(camera);
@@ -156,13 +156,13 @@ function boxOf(pts) {
     x0 = Math.min(x0, sx); y0 = Math.min(y0, sy); x1 = Math.max(x1, sx); y1 = Math.max(y1, sy);
   }
   if (x0 < 240 || x1 > 1680 || y0 < 0 || y1 > 1080) return null;   // not fully in frame
-  if (x1 - x0 < 260) return null;                                    // too small to read
+  if (x1 - x0 < minW) return null;                                   // too small to read
   return { x0, y0, x1, y1 };
 }
-function meshBox(m) {
+function meshBox(m, minW) {
   m.updateMatrixWorld();
   const g = m.geometry; g.computeBoundingBox(); const b = g.boundingBox;
-  return boxOf([[b.min.x, b.min.y], [b.max.x, b.min.y], [b.min.x, b.max.y], [b.max.x, b.max.y]].map(([a, c]) => new THREE.Vector3(a, c, 0).applyMatrix4(m.matrixWorld)));
+  return boxOf([[b.min.x, b.min.y], [b.max.x, b.min.y], [b.min.x, b.max.y], [b.max.x, b.max.y]].map(([a, c]) => new THREE.Vector3(a, c, 0).applyMatrix4(m.matrixWorld)), minW);
 }
 const noticeMesh = props.notice.children[0];
 function TEXTS(t) {
@@ -174,7 +174,7 @@ function TEXTS(t) {
   if (nb) out.push({ id: 'notice' + tape, text: tape === 1 ? 'EVENING COURSE 1. Do not run. You are not late. 2. Questions in writing only. 3. No answers are given here.' : 'rules (read on tape 1)', pass: tape === 2, ...nb });
   if (tape === 2) {
     const ids = ['you stopped running in March', 'you wrote a lot', 'true. you make them.'];
-    props.notes2.children.forEach((m, i) => { const b = meshBox(m); if (b) out.push({ id: 'n' + i, text: ids[i], ...b, x1: Math.max(b.x1, b.x0 + 260) }); });
+    props.notes2.children.forEach((m, i) => { const b = meshBox(m, 180); if (b) out.push({ id: 'n' + i, text: ids[i], ...b }); });
   }
   if (props.qNote.visible || tape === 2 || t >= T.noteOn) {
     const b = meshBox(props.qNote);
