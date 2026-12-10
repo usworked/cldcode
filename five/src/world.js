@@ -125,7 +125,7 @@ export function buildStreet(art) {
     const desk = T([[[26.25, hy + 0.02], [26.25, dy], [27.6, dy], [27.6, hy + 0.02]]], 'ice', 'work.desk', { fil: 0.02, D: 0.013 });
     const chair = T([[[25.78, hy + 0.02], [25.82, hy + 0.25 * hs], [26.15, hy + 0.25 * hs], [26.17, hy + 0.02]], [[25.8, hy + 0.25 * hs], [25.72, hy + 0.62 * hs]]], 'ice', 'work.chair', { fil: 0.02, D: 0.012 });
     const lx = 26.55, lap = T([[[lx, dy + 0.012], [lx + 0.34, dy + 0.012], [lx + 0.42, dy + 0.3], [lx + 0.12, dy + 0.3], [lx + 0.04, dy + 0.02]]], 'warm', 'work.lap', { fil: 0.015, D: 0.012 });
-    const keys = []; for (let k = 0; k < 5; k++) keys.push(T([[[lx + 0.04 + k * 0.055, dy + 0.035], [lx + 0.075 + k * 0.055, dy + 0.035]]], 'warm', 'work.key' + k, { D: 0.007, ties: false }));
+    const keys = []; for (let k = 0; k < 5; k++) keys.push(T([[[lx + 0.06 + k * 0.058, dy + 0.04], [lx + 0.1 + k * 0.058, dy + 0.04]]], 'warm', 'work.key' + k, { D: 0.009, ties: false }));
     const cx = 27.3, cup = T([[[cx - 0.07, dy + 0.15], [cx - 0.06, dy + 0.02], [cx + 0.06, dy + 0.02], [cx + 0.07, dy + 0.15]], arcPts(cx + 0.09, dy + 0.09, 0.035, 90, -90, 20)], 'warm', 'work.cup', { fil: 0.01, D: 0.011 });
     const steam = [0, 1].map(k => T([[0, 1, 2, 3, 4, 5, 6].map(i => [cx - 0.03 + k * 0.05 + 0.018 * Math.sin(i * 1.3 + k * 2), dy + 0.2 + i * 0.03])], 'warm', 'work.steam' + k, { D: 0.007, ties: false }));
     board('work', [W.x0, W.y0, W.x1, W.y1], '#0c1018', '#2a3040', [desk, chair, lap, ...keys, cup, ...steam]);

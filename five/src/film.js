@@ -104,7 +104,7 @@ function circuit(name, t, tb) {
       return r;
     }
     case 'maghrib': {
-      const off = part === 'outer' ? b(11, 2) : part === 'name' ? b(11, 3) : b(12, 0.5);
+      const off = part === 'outer' ? b(11, 2) : part === 'name' ? b(11, 3) : b(12, 0.78);
       const r = onOff(t, K.maghribOn + (part === 'inner' ? 0.06 : part === 'name' ? 0.12 : 0), off, 12);
       if (t > off - 0.3) r.p *= fl(t, 17 + part.length, 0.4);
       return r;
@@ -331,7 +331,7 @@ const CAMS = {
   '2.01': () => fixed(CLK[0], CLK[1], 1.15),
   '2.02': () => keys([[0, POS.dhuhr.cx, 3.82, 1.95], [dur('2.02'), POS.dhuhr.cx, 3.82, 1.72]]),
   '2.03': () => fixed(DX + 0.55, 3.72, 1.45),
-  '2.04': () => fixed(DX + 0.32, DY + 0.42 * DS + 0.06, 0.34),
+  '2.04': () => fixed(26.74, 3.66, 0.27),
   '2.05': () => fixed(PH[0] + 0.09, PH[1] + 0.2, 0.82),
   '2.06': () => fixed(DX + 1.2, DY + 0.42 * DS + 0.17, 0.45),
   '2.07': () => fixed(POS.dhuhr.cx, 3.82, 1.8),
@@ -346,7 +346,7 @@ const CAMS = {
   '2.16': () => keys([[0, POS.maghrib.cx, 3.82, 1.95], [dur('2.16'), POS.maghrib.cx, 3.82, 1.72]]),
   '2.17': () => keys([[0, POS.sun.cx + 0.3, 3.78, 2.6], [dur('2.17'), POS.sun.cx + 0.3, 3.74, 2.45]]),
   '2.18': () => (dt, t) => cw(heroKey(t).x + 0.35, 0.72, 2.1, 0.95),
-  '2.19': () => (dt, t) => { const h = heroPos(t).head; return cw(h[0] + 0.07, h[1] - 0.06, 0.4); },
+  '2.19': () => (dt, t) => { const k = heroPos(t), h = k.head, p = k.hand; return cw((h[0] + p[0]) / 2 + 0.02, (h[1] + p[1]) / 2, 0.62); },
   '2.20': () => fixed(POS.maghrib.cx, 3.9, 1.15),
   '2.21': () => { const t0 = SHOT['2.21'].t0; return (dt, t) => { const u = (t - t0) / dur('2.21'), h = heroPos(t).head; return cw(h[0] - 0.05, lerp(0.75, h[1] - 0.12, eio(u)), lerp(2.2, 1.05, eio(u)), lerp(0.95, 1.0, u)); }; },
   '2.22': () => fixed(13.3, 5.12, 1.6),
@@ -714,6 +714,15 @@ function drawHero(c, t) {
     }
     for (const e of ht.eyes) drawTube(e, tf, { p: Math.min(1.2, L.p * 1.05) * h, col: mixc(GAS.heroEye, L.col, 0.3) }, pass, { noTies: true });
     for (const pr of ht.props) drawTube(pr, tf, { p: circuit(pr.circ, t).p * h }, pass, { noTies: true });
+  }
+  // the phone's screen: a pink glow that lights his face
+  for (const pr of ht.props) {
+    if (pr.circ !== 'prop.phone' || circuit(pr.circ, t).p < 0.5) continue;
+    const [x0, y0, x1, y1] = pr.bb, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = 0.2 * k.s;
+    setT(X.add, tf); X.add.globalCompositeOperation = 'lighter';
+    const g = X.add.createRadialGradient(cx, cy, 0, cx, cy, R); g.addColorStop(0, 'rgba(255,80,170,0.35)'); g.addColorStop(0.25, 'rgba(255,60,150,0.12)'); g.addColorStop(1, 'rgba(255,40,140,0)');
+    X.add.fillStyle = g; X.add.beginPath(); X.add.arc(cx, cy, R, 0, 6.3); X.add.fill(); X.add.globalCompositeOperation = 'source-over';
+    setE(tf); X.emit.fillStyle = 'rgba(255,60,160,0.9)'; X.emit.fillRect(x0, y0, x1 - x0, y1 - y0);
   }
   // light running through his outline, electrode to electrode (he comes alive)
   if (L.run != null) for (const tb of parts) { const s = tb.len * L.run; drawTube(tb, tf, { p: 1.6, col: [0.7, 1.0, 0.85], win: [s - 0.22, s] }, 1, { overlay: true, noProf: true }); }

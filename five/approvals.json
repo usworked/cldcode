@@ -2,7 +2,7 @@
  "1.01": {
   "scene": 1,
   "what": "puddle macro: the clock strikes in the reflection",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 03:36:42",
@@ -11,7 +11,7 @@
  "1.02": {
   "scene": 1,
   "what": "the clock, 04:59, rain on cold glass",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 03:36:42",
@@ -20,7 +20,7 @@
  "1.03": {
   "scene": 1,
   "what": "59 -> 00",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 03:36:42",
@@ -29,7 +29,7 @@
  "1.04": {
   "scene": 1,
   "what": "the phone alarm",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 03:36:42",
@@ -38,7 +38,7 @@
  "1.05": {
   "scene": 1,
   "what": "his eye, closed",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 03:36:42",
@@ -47,7 +47,7 @@
  "1.06": {
   "scene": 1,
   "what": "the FAJR door strikes",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 03:36:42",
@@ -56,7 +56,7 @@
  "1.07": {
   "scene": 1,
   "what": "asleep on the bed sign",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 03:36:42",
@@ -65,7 +65,7 @@
  "1.08": {
   "scene": 1,
   "what": "the hand slams the phone",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 03:36:42",
@@ -74,7 +74,7 @@
  "1.09": {
   "scene": 1,
   "what": "wide: the FAJR door closes",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 03:36:42",
@@ -83,7 +83,7 @@
  "1.10": {
   "scene": 1,
   "what": "an electrode dies",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 03:36:42",
@@ -92,163 +92,209 @@
  "2.01": {
   "scene": 2,
   "what": "clock 12:31",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.01.mp4"
  },
  "2.02": {
   "scene": 2,
   "what": "the DHUHR door strikes",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.02.mp4"
  },
  "2.03": {
   "scene": 2,
   "what": "typing at the desk",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.03.mp4"
  },
  "2.04": {
   "scene": 2,
   "what": "key chaser",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.04.mp4"
  },
  "2.05": {
   "scene": 2,
   "what": "phone +1",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.05.mp4"
  },
  "2.06": {
   "scene": 2,
   "what": "coffee steam",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.06.mp4"
  },
  "2.07": {
   "scene": 2,
   "what": "the DHUHR door closes",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.07.mp4"
  },
  "2.08": {
   "scene": 2,
   "what": "clock 15:47",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.08.mp4"
  },
  "2.09": {
   "scene": 2,
   "what": "the ASR door strikes",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.09.mp4"
  },
  "2.10": {
   "scene": 2,
   "what": "on the couch, the game",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.10.mp4"
  },
  "2.11": {
   "scene": 2,
   "what": "TV pixels",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.11.mp4"
  },
  "2.12": {
   "scene": 2,
   "what": "phone ringing",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.12.mp4"
  },
  "2.13": {
   "scene": 2,
   "what": "phone at his ear",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.13.mp4"
  },
  "2.14": {
   "scene": 2,
   "what": "the ASR door cracks and drains",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.14.mp4"
  },
  "2.15": {
   "scene": 2,
   "what": "clock 18:52",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.15.mp4"
  },
  "2.16": {
   "scene": 2,
   "what": "the MAGHRIB door strikes",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.16.mp4"
  },
  "2.17": {
   "scene": 2,
   "what": "the sun sinks level by level",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.17.mp4"
  },
  "2.18": {
   "scene": 2,
   "what": "he walks away, head down to the phone",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.18.mp4"
  },
  "2.19": {
   "scene": 2,
   "what": "phone light on his face",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.19.mp4"
  },
  "2.20": {
   "scene": 2,
   "what": "the last MAGHRIB level dies",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.20.mp4"
  },
  "2.21": {
   "scene": 2,
   "what": "slow push: he is fading",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.21.mp4"
  },
  "2.22": {
   "scene": 2,
   "what": "LATER strikes",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.22.mp4"
  },
  "2.23": {
   "scene": 2,
   "what": "pull back: the city of later",
-  "status": "not rendered",
-  "version": 0,
-  "notes": []
+  "status": "pending",
+  "version": 2,
+  "notes": [],
+  "rendered": "2026-12-10 03:50:49",
+  "file": "renders/shots/2.23.mp4"
  },
  "3.01": {
   "scene": 3,

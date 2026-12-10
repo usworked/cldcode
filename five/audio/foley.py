@@ -228,7 +228,7 @@ A += gush * lvl([(0, 0), (b(16), 0), (b(17), 0.25), (b(23), 0.3), (b(24), 0.12),
 # the city by day, through glass
 city = stereo_noise(lambda x: lp(np.cumsum(x) / 300, 500) * 1.0)
 city -= city.mean(axis=1, keepdims=True)
-A += city / (np.abs(city).max() + 1e-9) * lvl([(0, 0), (b(4) - 0.01, 0), (b(4), 0.18), (b(13), 0.18), (b(14), 0.1), (b(23), 0.08), (b(23) + 0.2, 0.0), (DUR + 1, 0)])[None, :]
+A += city / (np.abs(city).max() + 1e-9) * lvl([(0, 0), (b(4) - 0.01, 0), (b(4), 0.08), (b(13), 0.08), (b(14), 0.05), (b(23), 0.04), (b(23) + 0.2, 0.0), (DUR + 1, 0)])[None, :]
 for k in range(6):       # distant cars
     at = b(4) + 1.5 + k * 3.3 + rng.random(); d = 2.4
     x = lp(noise(d, rng), 700) * np.sin(np.pi * t_(d) / d) ** 2
