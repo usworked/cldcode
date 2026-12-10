@@ -140,8 +140,10 @@ void main() {
   }
   if (useNC) c = mix(c, uNC * (uShadow > 0.5 ? mix(vec3(1.0), vec3(0.8, 0.76, 0.92), sh) : vec3(1.0)), uNight);
   if (uNight > 0.0 && !emit && !useNC) {
+    // night: a luminance ramp from deep indigo to lilac, keeping a little of the hue (yellows never turn olive)
     float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
-    vec3 dark = mix(c * vec3(0.25, 0.26, 0.44), lum * vec3(0.24, 0.22, 0.46), 0.6) + vec3(0.008, 0.007, 0.024);
+    vec3 dark = mix(vec3(0.016, 0.013, 0.058), vec3(0.26, 0.21, 0.6), pow(clamp(lum, 0.0, 1.0), 0.85)) + (c - vec3(lum)) * 0.1;
+    dark = max(dark, vec3(0.0));
     dark = mix(dark, c * vec3(0.92, 0.55, 0.6) + vec3(0.05, 0.0, 0.03), uDusk);
     float pool = 0.0;
     for (int i = 0; i < 32; i++) {

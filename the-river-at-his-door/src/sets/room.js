@@ -104,6 +104,10 @@ export function buildRoom() {
   S(rbox(0.078, 0.009, 0.158, 0.012), flat('#25214A'), 0, 0, 0, phone);
   const screen = S(new THREE.PlaneGeometry(0.07, 0.148).rotateX(-Math.PI / 2), flat('#FFFFFF', { map: phoneTex, mapEmit: true, shadow: false }), 0, 0.0095, 0, phone);
   screen.castShadow = false;
+  const bedPhone = new THREE.Group(); bedPhone.position.set(0.33, 0.645, -0.42); bedPhone.rotation.set(-0.12, 0.5, 0.05); bed.add(bedPhone);
+  S(rbox(0.078, 0.009, 0.158, 0.012), flat('#25214A'), 0, 0, 0, bedPhone);
+  S(new THREE.PlaneGeometry(0.07, 0.148).rotateX(-Math.PI / 2), flat('#FFFFFF', { map: phoneTex, mapEmit: true, shadow: false }), 0, 0.0096, 0, bedPhone).castShadow = false;
+  bedPhone.visible = false;
   const clock = new THREE.Group(); clock.position.set(-0.13, NS_TOP, -0.06); clock.rotation.y = 0.42; ns.add(clock);
   S(rbox(0.17, 0.095, 0.075, 0.03), RM('#FF7EB3', { pat: 1, patCol: '#FFA5CB', patScale: 0.02 }), 0, 0, 0, clock);
   const cscr = S(new THREE.PlaneGeometry(0.135, 0.062), flat('#FFFFFF', { map: clockTex, mapEmit: true, shadow: false }), 0, 0.048, 0.0385, clock); cscr.castShadow = false;
@@ -173,7 +177,7 @@ export function buildRoom() {
   const matGeo = new THREE.PlaneGeometry(MAT_W, MAT_L).rotateX(-Math.PI / 2);
   const matG = new THREE.Group(); matG.position.copy(MAT_C); matG.rotation.y = QIBLA_YAW; scene.add(matG);
   const matFlat = S(matGeo, matFlatM, 0, 0.012, 0, matG); matFlat.castShadow = false;
-  for (const sz of [-1, 1]) { const fr = S(box(MAT_W, 0.006, 0.05), RM('#FFFFFF', { pat: 4, patCol: '#E9E4F7', patScale: 0.02 }), 0, 0.012, sz * (MAT_L / 2 + 0.025), matG); fr.castShadow = false; }
+  const fringes = [-1, 1].map((sz) => { const fr = S(box(MAT_W, 0.006, 0.05), RM('#FFFFFF', { pat: 4, patCol: '#E9E4F7', patScale: 0.02 }), 0, 0.012, sz * (MAT_L / 2 + 0.025), matG); fr.castShadow = false; return fr; });
   const backTex = canvasTex(256, 256); const drawBack = (dust) => {
     const g = backTex.userData.g; g.fillStyle = '#FFF1D6'; g.fillRect(0, 0, 256, 256);
     g.fillStyle = '#2F5BFF'; g.fillRect(0, 0, 256, 18); g.fillRect(0, 238, 256, 18);
@@ -221,7 +225,8 @@ export function buildRoom() {
     const turn = st.turn || 0;   // turning over: the lump squashes and rolls, the head turns
     lump.rotation.set(0, 0, 0.35 * Math.sin(Math.PI * turn)); lump.scale.set(1.15 + 0.12 * Math.sin(Math.PI * turn), 0.62 - 0.08 * Math.sin(Math.PI * turn), 1);
     sleeper.rotation.set(0, (st.headYaw ?? 0.4) + lerp(0, -1.2, sm(turn)), 0.2);
-    // phone + clock
+    // phone + clock (the phone is either on the nightstand or in bed with him)
+    bedPhone.visible = !!st.phoneOnBed; phone.visible = !st.phoneOnBed;
     phone.position.x = 0.07 + (st.buzz ? 0.0016 * Math.sin(t * 190) : 0); phone.rotation.y = 0.32 + (st.buzz ? 0.03 * Math.sin(t * 150) : 0);
     phone.position.y = NS_TOP + (st.buzz ? 0.0012 * Math.abs(Math.sin(t * 95)) : 0);
     // clock buzz squash
@@ -281,7 +286,8 @@ export function buildRoom() {
         d.m.visible = bt > 0 && bt < 1 && hash(i + 1) < dust + 0.15; d.m.scale.setScalar(1 - bt * 0.7);
       });
     }
-    if (mm2.mode === 'flat') { roll.visible = false; matFlat.visible = true;
+    fringes[0].visible = mm2.mode !== 'rolled' && unroll > 0.02; fringes[1].visible = mm2.mode === 'flat' || unroll > 0.97;
+    if (mm2.mode === 'flat') { roll.visible = false; matFlat.visible = true; fringes[0].visible = fringes[1].visible = true;
       const pos = matGeo.attributes.position, uv = matGeo.attributes.uv;
       for (let i = 0; i < pos.count; i++) { const front = i >= 2; pos.setZ(i, front ? MAT_L / 2 : -MAT_L / 2); uv.setY(i, front ? 0 : 1); }
       pos.needsUpdate = true; uv.needsUpdate = true; }
@@ -301,7 +307,7 @@ export function buildRoom() {
   }
   const eoQ = (x) => 1 - Math.pow(1 - c01(x), 3);
   const P = {   // anchor points for cameras
-    phone: () => phone.getWorldPosition(V3(0, 0, 0)), clock: () => clock.getWorldPosition(V3(0, 0, 0)),
+    phone: () => phone.getWorldPosition(V3(0, 0, 0)), clock: () => clock.getWorldPosition(V3(0, 0, 0)), bedPhone: () => bedPhone.getWorldPosition(V3(0, 0, 0)),
     tap: TAP_TIP, corner: CORNER, mat: MAT_C, win: V3(wx, (win.y0 + win.y1) / 2, WZ), door: V3((door.x0 + door.x1) / 2, 1, WZ),
   };
   return { scene, update, P, man, MAT_L, MAT_W };
