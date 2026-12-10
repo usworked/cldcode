@@ -219,12 +219,12 @@ ticks = np.zeros((2, N))
 for k in range(int(DUR * 220)):
     at = rng.random() * DUR; c = drip(0.3 + rng.random() * 0.7, 2500 + rng.random() * 4500)[:n_(0.03)]
     add(ticks, c, at, 0.05, rng.random() * 2 - 1)
-rainL = lvl([(0, 0.0), (0.3, 0.22), (b(4) - 0.05, 0.22), (b(4), 0.0), (b(13, 3), 0.0), (b(14, 2), 1.0), (b(23), 1.0), (b(23) + 0.3, 0.75), (b(28), 0.6),
+rainL = lvl([(0, 0.0), (0.3, 0.5), (b(4) - 0.05, 0.5), (b(4), 0.0), (b(13, 3), 0.0), (b(14, 2), 1.0), (b(23), 1.0), (b(23) + 0.3, 0.75), (b(28), 0.6),
              (b(36, 2), 0.25), (b(37), 0.0), (DUR + 1, 0.0)])
-A += (rain + ticks * 3) * rainL[None, :] * 0.5
+A += (rain + ticks * 3) * rainL[None, :] * 0.13
 # gutters and a drainpipe in the race
 gush = stereo_noise(lambda x: lp(x, 900) * (0.6 + 0.4 * lp(np.abs(x), 3)))
-A += gush * lvl([(0, 0), (b(16), 0), (b(17), 0.25), (b(23), 0.3), (b(24), 0.12), (b(28), 0.0), (DUR + 1, 0)])[None, :] * 0.5
+A += gush * lvl([(0, 0), (b(16), 0), (b(17), 0.25), (b(23), 0.3), (b(24), 0.12), (b(28), 0.0), (DUR + 1, 0)])[None, :] * 0.2
 # the city by day, through glass
 city = stereo_noise(lambda x: lp(np.cumsum(x) / 300, 500) * 1.0)
 city -= city.mean(axis=1, keepdims=True)

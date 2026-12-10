@@ -289,6 +289,9 @@ const dur = id => SHOT[id].t1 - SHOT[id].t0;
 const HX = t => heroPos(t).head[0], HY = t => heroPos(t).head[1];
 const eyeOf = t => { const k = heroKey(t), i = hkAt(t), A = ART[k.pose]; const e = A.eye[0]?.p; if (!e) return heroPos(t).head; const m = e[Math.floor(e.length / 2)]; return [k.x + m[0] * k.s * k.face, k.y + m[1] * k.s]; };
 const PH = [POS.phone[0], POS.phone[1] + 0.17];
+// a smooth x for following him while he runs (the figure itself still switches; the camera mustn't jump with it)
+const RX = t => (t >= K.run0 && t < K.stop) ? RUNX(t)[0] - 0.04 : heroKey(t).x;
+const stepped = c => ({ ...c, step: true });
 const CLK = [(POS.clock.x0 + POS.clock.x1) / 2, 3.52];
 // match cut: the sleeper's head and blanket dome land where the sujud's head and hips are
 const MATCH = (() => {
@@ -305,17 +308,17 @@ const MATCH = (() => {
 const FR = {
   clock: t => cw(CLK[0] + 0.25, CLK[1] + 0.02, 0.9),
   clockSec: t => cw(17.5, 3.32, 0.55),
-  run: t => cw(HX(t) - 0.15, 0.62, 1.75, 0.62),
-  runLow: t => cw(HX(t) - 0.35, 0.15, 2.3, 0.22),
-  splash: t => { const k = heroPos(t); return cw(Math.min(...k.feet.map(f => f[0])) + 0.05, 0.12, 0.42, 0.14); },
-  eye: t => { const e = eyeOf(t); return cw(e[0], e[1], 0.2); },
+  run: t => cw(RX(t) - 0.15, 0.62, 1.75, 0.62),
+  runLow: t => cw(RX(t) - 0.35, 0.15, 2.3, 0.22),
+  splash: t => { const k = heroPos(t); return stepped(cw(Math.min(...k.feet.map(f => f[0])) + 0.05, 0.12, 0.42, 0.14)); },
+  eye: t => { const e = eyeOf(t); return stepped(cw(e[0] - 0.02, e[1], 0.24)); },
   door: t => cw(POS.isha.cx, 1.75, 3.7, 1.75),
   phone: t => cw(PH[0], PH[1], 0.75),
   later: t => cw(13.3, 5.12, 1.35),
   glass: t => cw(12.55, 5.05, 0.3),
-  xf: t => cw(10.15, 3.45, 0.55),
-  electrode: t => cw(6.95, 3.32, 0.11),
-  puddle: t => cw(HX(t) - 0.2, -0.55, 2.4, 0.12),
+  xf: t => cw(POS.moon[0] + 0.02, POS.moon[1], 0.85),
+  electrode: t => cw(POS.isha.cx - POS.isha.w / 2 + 0.05, 2.05, 0.42),
+  puddle: t => cw(RX(t) - 0.2, -0.55, 2.4, 0.12),
 };
 const CAMS = {
   '1.01': () => keys([[0, CLK[0] - 0.2, -3.5, 3.1, 0.1], [dur('1.01'), CLK[0] - 0.2, -3.38, 2.9, 0.11]]),
@@ -357,12 +360,12 @@ const CAMS = {
   '3.04': () => keys([[0, 23.85, 0.68, 1.95, 0.85], [dur('3.04'), 23.8, 0.64, 1.8, 0.85]]),
   '3.05': () => (dt, t) => FR.splash(t),
   '3.06': () => fixed(CLK[0] + 0.5, CLK[1], 0.75),
-  '3.07': () => (dt, t) => cw(HX(t) - 0.42, 0.42, 2.5, 0.28),
-  '3.08': () => (dt, t) => { const h = heroPos(t).head; return cw(h[0] - 0.1, h[1] - 0.03, 0.45); },
+  '3.07': () => (dt, t) => cw(RX(t) - 0.42, 0.42, 2.5, 0.28),
+  '3.08': () => (dt, t) => { const h = heroPos(t).head; return stepped(cw(h[0] - 0.12, h[1] - 0.03, 0.5)); },
   '3.09': () => fixed(13.3, 5.12, 1.4),
-  '3.10': () => { const t0 = SHOT['3.10'].t0; return (dt, t) => cw(lerp(16.4, 11.2, (t - t0) / dur('3.10')), 2.5, 5.2, 1.6); },
+  '3.10': () => (dt, t) => cw(RX(t) - 0.6, 1.95, 4.1, 1.5),
   '3.11': () => (dt, t) => FR.eye(t),
-  '3.16': () => fixed(POS.isha.cx, 1.25, 2.9, 1.0),
+  '3.16': () => keys([[0, POS.isha.cx - 0.1, 1.05, 2.45, 1.0], [dur('3.16'), POS.isha.cx - 0.12, 1.0, 2.25, 1.0]]),
   '4.01': () => keys([[0, POS.isha.cx, 1.2, 2.8, 1.0], [0.35, POS.isha.cx, 1.0, 2.8, 0.9], [dur('4.01'), POS.isha.cx, -0.95, 2.6, 0.22]]),
   '4.02': () => (dt, t) => { const k = heroPos(t); return cw((k.hand[0] + k.hand2[0]) / 2 - 0.02, k.hand[1] + 0.02, 0.36); },
   '4.03': () => fixed(POS.isha.cx - 0.05, 0.95, 2.0, 0.95),
@@ -412,6 +415,7 @@ function cam(t) {
   else if (s.id === '5.08' && t < FLASH[1]) { c = { ...MATCH.sleep }; key += ':flash'; }
   else c = { ...s.cam(t - s.t0, t) };
   if (['3.07', '3.10', '2.18', '2.21', '3.01'].includes(s.id)) { c.lx += 0.008 * Math.sin(t * 1.7); c.ly += 0.006 * Math.sin(t * 2.3 + 1); }   // hand-held breath
+  if (c.step) key += ':k' + hkAt(t);
   c.D = F / c.K; c.shot = key; c.sid = s.id;
   return c;
 }
