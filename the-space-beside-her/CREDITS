@@ -1,0 +1,23 @@
+The Space Beside Her — credits for third-party material
+
+PICTURE
+- Everything on screen (town, people, props, sky) is built in code; no photographs, footage, maps, fonts or
+  generated images are used. The film has no on-screen text.
+- three.js r170 (https://threejs.org), MIT licence: rendering and post-processing passes (EffectComposer,
+  UnrealBloomPass, GTAOPass, OutputPass).
+- src/post.js (tilt-shift depth of field and grade) and src/geo.js (merged-geometry builder) are adapted from the
+  Tilt-Shift Miniature demo of the Lemo-Opuscar style library (https://github.com/lemomo-ai/lemo-opuscar),
+  MIT licence, Copyright (c) 2026 SecondFirst Pty Ltd. The page also uses that library's core/lib.js helpers and
+  its render, event and mux tools at build time (MIT).
+
+SOUND
+- Sampled instruments (marimba, vibraphone, bowed vibraphone, glockenspiel, frame drum, tubular bells: Versilian
+  Community Sample Library, Versilian Studios; kalimba, hang, glass harp: FreePats project), CC0 1.0:
+  Samples (CC0): FreePats project (freepats.zenvoid.org), Versilian Community Sample Library (Versilian Studios)
+- Music box: physically modelled synthesis (Lemo-Opuscar core/audio/pluck.py, MIT).
+- Ney (reed flute), drones, all foley and ambience: synthesized in audio/score.py and audio/fx.py (original).
+- Vocal stem: entirely synthesized (audio/voice.py, a glottal-pulse and formant synthesizer written for this film).
+  No voice actor, recording or text-to-speech engine was used. The call from the minaret is a wordless melisma on
+  an open vowel: no words of the adhan, or any other words, are spoken or sung in the film.
+
+Story, score, sound design and code: original to this film.

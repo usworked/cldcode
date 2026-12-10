@@ -1,0 +1,4 @@
+out/
+*.lock
+stills/
+__pycache__/
