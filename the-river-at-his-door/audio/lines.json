@@ -1,0 +1,150 @@
+[
+ {
+  "id": "L01",
+  "text": "Thirty-one minutes.",
+  "sub": "31 minutes.",
+  "speed": 0.82
+ },
+ {
+  "id": "L02",
+  "text": "Then the sun comes up. And the door closes.",
+  "sub": "Then the sun comes up. And the door closes.",
+  "speed": 0.84
+ },
+ {
+  "id": "L03",
+  "text": "He knows. He set the alarm himself.",
+  "sub": "He knows. He set the alarm himself.",
+  "speed": 0.84
+ },
+ {
+  "id": "L04",
+  "text": "Every dawn, the call tells him: prayer is better than sleep.",
+  "sub": "Every dawn, the call tells him: prayer is better than sleep.",
+  "speed": 0.84
+ },
+ {
+  "id": "L05",
+  "text": "Every dawn, sleep wins.",
+  "sub": "Every dawn, sleep wins.",
+  "speed": 0.82
+ },
+ {
+  "id": "L06",
+  "text": "He isn't faithless. He believes. He means to.",
+  "sub": "He isn't faithless. He believes. He means to.",
+  "speed": 0.84,
+  "asr": "He isn't faithless, he believes, he means too."
+ },
+ {
+  "id": "L07",
+  "text": "He always means to.",
+  "sub": "He always means to.",
+  "speed": 0.82,
+  "asr": "He always means too."
+ },
+ {
+  "id": "L08",
+  "text": "The call doesn't say God is great. It says: God is greater.",
+  "sub": "The call doesn't say God is great. It says: God is greater.",
+  "speed": 0.84
+ },
+ {
+  "id": "L09",
+  "text": "Greater than whatever is in your hands.",
+  "sub": "Greater than whatever is in your hands.",
+  "speed": 0.82
+ },
+ {
+  "id": "L10",
+  "text": "Five a day. Thirty-five a week.",
+  "sub": "5 a day. 35 a week.",
+  "speed": 0.9
+ },
+ {
+  "id": "L11",
+  "text": "One thousand, eight hundred and twenty-five a year.",
+  "sub": "1,825 a year.",
+  "speed": 0.9,
+  "asr": "1,825 a year."
+ },
+ {
+  "id": "L12",
+  "text": "And a reason for every one.",
+  "sub": "And a reason for every one.",
+  "speed": 0.84,
+  "asr": "and a reason for everyone."
+ },
+ {
+  "id": "L13",
+  "text": "The Prophet, peace be upon him, once asked:",
+  "sub": "The Prophet, peace be upon him, once asked:",
+  "speed": 0.8
+ },
+ {
+  "id": "L14",
+  "text": "If a river ran past your door, and you bathed in it five times a day,",
+  "sub": "If a river ran past your door, and you bathed in it five times a day…",
+  "speed": 0.8
+ },
+ {
+  "id": "L15",
+  "text": "would any dirt remain on you?",
+  "sub": "…would any dirt remain on you?",
+  "speed": 0.8
+ },
+ {
+  "id": "L16",
+  "text": "He has lived his whole life beside the river.",
+  "sub": "He has lived his whole life beside the river.",
+  "speed": 0.8
+ },
+ {
+  "id": "L17",
+  "text": "He takes one step.",
+  "sub": "He takes one step.",
+  "speed": 0.8
+ },
+ {
+  "id": "L18a",
+  "text": "And God says: whoever comes to Me walking,",
+  "sub": "And God says: whoever comes to Me walking…",
+  "speed": 0.82
+ },
+ {
+  "id": "L18b",
+  "text": "I come to him running.",
+  "sub": "…I come to him running.",
+  "speed": 0.86
+ },
+ {
+  "id": "L19",
+  "text": "The lowest his head has ever been.",
+  "sub": "The lowest his head has ever been.",
+  "speed": 0.78
+ },
+ {
+  "id": "L20",
+  "text": "The closest he has ever been.",
+  "sub": "The closest he has ever been.",
+  "speed": 0.78
+ },
+ {
+  "id": "L21",
+  "text": "He used to want rest from prayer.",
+  "sub": "He used to want rest from prayer.",
+  "speed": 0.8
+ },
+ {
+  "id": "L22",
+  "text": "Now he finds his rest in it.",
+  "sub": "Now he finds his rest in it.",
+  "speed": 0.8
+ },
+ {
+  "id": "L23",
+  "text": "There is a river at your door, too.",
+  "sub": "There is a river at your door, too.",
+  "speed": 0.78
+ }
+]
