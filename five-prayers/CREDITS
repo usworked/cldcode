@@ -1,0 +1,9 @@
+FIVE — a palette-knife (impasto) music-video loop, 105 BPM, 16 beats.
+
+Picture: painted entirely in code. Stroke renderer engine/impasto.js and engine/plate.js from the
+Lemo-Opuscar library (see the library's LICENSE). No generated images, no photos, no footage.
+Sound: everything synthesized in code with numpy/scipy (mix.py) — drums, sub bass, Karplus–Strong
+plucks, FM bells, pad, palette-knife scrapes, foley, room beds. Helper functions from the library's
+core/audio/sfx.py. No samples, no recordings.
+Type: Cormorant SC, by Christian Thalmann — SIL Open Font License 1.1 (fonts/OFL.txt),
+fetched from Google Fonts by tools/fonts.sh.
