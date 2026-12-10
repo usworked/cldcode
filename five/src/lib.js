@@ -1,4 +1,4 @@
-// Adapted from Lemo-Opuscar (neon-tubes demo), MIT License, (c) 2026 Lemomo (LemoLab). Changes for FIVE noted inline.
+// Adapted from the Lemo-Opuscar neon-tubes demo (MIT); notice and terms in CREDITS and LICENSE-MIT-lemo-opuscar.txt. Changes for FIVE noted inline.
 // Helpers shared by the film: easing, hashes, polyline geometry and the neon tube builder.
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const lerp = (a, b, t) => a + (b - a) * t;

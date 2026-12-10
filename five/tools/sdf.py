@@ -1,4 +1,4 @@
-# Adapted from Lemo-Opuscar (neon-tubes demo, tools/sdf.py), MIT License, (c) 2026 Lemomo (LemoLab).
+# Adapted from the Lemo-Opuscar neon-tubes demo (MIT); notice and terms in CREDITS and LICENSE-MIT-lemo-opuscar.txt.
 """Signed-distance and polyline helpers for tools/art.py: SDF primitives, smooth union, marching squares,
 Douglas-Peucker, fillets, resampling, smoothing and cubic Bezier curves. All in metres, y up."""
 import math

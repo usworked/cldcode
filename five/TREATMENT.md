@@ -83,8 +83,8 @@ Tempo **112.5 BPM**: beat = 16 frames = 0.5333 s, bar = 2.1333 s, and 8ths (8 fr
 | 2.13 | 9:0–9:1 | 19.20–19.73 | Medium | He stands with the phone at his ear | "After this call" |
 | 2.14 | 9:1–10:0 | 19.73–21.33 | Medium, locked | The ASR door **cracks**: white flash, a gap, pale, then drains level by level | Variation: this time it breaks |
 | 2.15 | 10:0–10:1 | 21.33–21.87 | Smash, insert | Clock **18:52** | Repetition |
-| 2.16 | 10:1–11:1 | 21.87–24.00 | Medium on the door | The **MAGHRIB** door strikes coral and holds | Read |
-| 2.17 | 11:1–11:3 | 24.00–25.07 | Wide | A red neon sun sign sinks as its levels go out one at a time | Sunset made of levels |
+| 2.16 | 10:1–11:1½ | 21.87–24.27 | Medium on the door | The **MAGHRIB** door strikes coral and holds | Read |
+| 2.17 | 11:1½–11:3 | 24.27–25.07 | Wide | A red neon sun sign sinks as its levels go out one at a time | Sunset made of levels |
 | 2.18 | 11:3–12:0 | 25.07–25.60 | Medium, truck | He walks screen‑right (away), head down to his phone | Screen direction: right means away |
 | 2.19 | 12:0–12:0½ | 25.60–25.87 | Insert | Phone light on his face in profile | Accent |
 | 2.20 | 12:0½–12:1 | 25.87–26.13 | Insert | The MAGHRIB door's last level dies | Accent |
@@ -131,11 +131,11 @@ Tempo **112.5 BPM**: beat = 16 frames = 0.5333 s, bar = 2.1333 s, and 8ths (8 fr
 | 5.04 | 30:2–30:3 | 65.07–65.60 | Insert | OPEN 24H off | |
 | 5.05 | 30:3–31:0 | 65.60–66.13 | Insert | The phone off: clear glass, unlit | |
 | 5.06 | 31:0–31:3 | 66.13–67.73 | Medium | **Ruku** | |
-| 5.07 | 31:3–32:2 | 67.73–69.87 | Wide | **I'tidal**. The rest of the street switches off one sign per beat, leaving only the ISHA door and him | One sign left, and it's a man |
-| 5.08 | 32:2–33:2 | 69.87–72.00 | **Match cut** at puddle level | Four frames of the hook's sleeping curl, then the **sujud** in the same place and size. His forehead meets its reflection | **Signature shot** |
-| 5.09 | 33:2–34:2 | 72.00–74.13 | Macro | Where his forehead meets the water a ripple ring spreads | "The lowest…" |
-| 5.10 | 34:2–35:2 | 74.13–76.27 | Rise from the reflection | Sujud seen whole, framed inside the ISHA arch on the wall behind him | "…the closest" |
-| 5.11 | 35:2–36:0 | 76.27–76.80 | Medium | Sitting (tashahhud) | |
+| 5.07 | 31:3–32:2 | 67.73–69.33 | Wide | **I'tidal**. The rest of the street switches off one sign per beat, leaving only the ISHA door and him | One sign left, and it's a man |
+| 5.08 | 32:2–33:2 | 69.33–71.47 | **Match cut** at puddle level | Four frames of the hook's sleeping curl, then the **sujud** in the same place and size. His forehead meets its reflection | **Signature shot** |
+| 5.09 | 33:2–34:2 | 71.47–73.60 | Macro | Where his forehead meets the water a ripple ring spreads | "The lowest…" |
+| 5.10 | 34:2–35:2 | 73.60–75.73 | Rise from the reflection | Sujud seen whole, framed inside the ISHA arch on the wall behind him | "…the closest" |
+| 5.11 | 35:2–36:0 | 75.73–76.80 | Medium | Sitting (tashahhud) | |
 | 5.12 | 36:0–36:2 | 76.80–77.87 | Close | **Salam** right (head turn, two circuits) | |
 | 5.13 | 36:2–37:0 | 77.87–78.93 | Close | **Salam** left. The rain stops; only drips | Peace |
 
@@ -152,27 +152,27 @@ Tempo **112.5 BPM**: beat = 16 frames = 0.5333 s, bar = 2.1333 s, and 8ths (8 fr
 
 ## 6. Narration (first person, one calm young male voice, lots of air)
 
-| # | ~start | Line |
+| # | start (s) | Line |
 |---|---|---|
-| L1 | 2.4 | Five times a day… a door opens. |
-| L2 | 6.1 | And most days… I let it close. |
-| L3 | 11.1 | Noon. After this email. |
-| L4 | 17.4 | Afternoon. After this game. |
-| L5 | 19.3 | After this call. |
-| L6 | 22.4 | Sunset. After… after. |
-| L7 | 25.9 | I never said no to Allah. I just kept saying… later. |
-| L8 | 29.2 | And later is a city that never closes. |
-| L9 | 31.6 | Night. The last door of the day. |
-| L10 | 35.3 | I'd been running all day. |
-| L11 | 38.0 | Just never toward Him. |
-| L12 | 51.5 | They say prayer is a river, running past your door. |
-| L13 | 54.8 | Five times a day, you can wash in it. |
-| L14 | 63.0 | I spent years trying to keep my prayers. |
-| L15 | 66.3 | I never noticed… they were keeping me. |
-| L16 | 72.1 | The lowest I've ever been. |
-| L17 | 74.4 | The closest I've ever felt. |
-| L18 | 82.4 | Five times a day, a door opens. |
-| L19 | 85.1 | This morning… I was already waiting. |
+| L1 | 2.35 | Five times a day… a door opens. |
+| L2 | 5.70 | And most days… I let it close. |
+| L3 | 11.05 | Noon. After this email. |
+| L4 | 17.20 | Afternoon. After this game. |
+| L5 | 19.35 | After this call. |
+| L6 | 21.30 | Sunset. After… after. |
+| L7 | 23.95 | I never said no to Allah. I just kept saying… later. |
+| L8 | 28.10 | And later is a city that never closes. |
+| L9 | 31.05 | Night. The last door of the day. |
+| L10 | 35.35 | I'd been running all day. |
+| L11 | 37.95 | Just never toward Him. |
+| L12 | 51.55 | They say prayer is a river, running past your door. |
+| L13 | 55.10 | Five times a day, you can wash in it. |
+| L14 | 62.95 | I spent years trying to keep my prayers. |
+| L15 | 66.00 | I never noticed… they were keeping me. |
+| L16 | 72.15 | The lowest I've ever been. |
+| L17 | 74.40 | The closest I've ever felt. |
+| L18 | 82.35 | Five times a day, a door opens. |
+| L19 | 85.10 | This morning… I was already waiting. |
 
 The river image (L12–13) and "closest in prostration" (L16–17) echo two well‑known hadith, voiced as "they say" and as feeling, not as quotation. The race (scene 3, 40–51 s) has **no** narration, so the picture and the drums carry it.
 
@@ -215,3 +215,24 @@ The river image (L12–13) and "closest in prostration" (L16–17) echo two well
 - **Per‑shot render:** the page reads `?shot=2.07` or `?scene=2`, sets `DUR` to that span and renders only it. `render.py --shot 2.07`, `--scene 2` or `--all` writes `renders/shots/2.07.mp4` with its own slice of the mixed audio.
 - **Approvals:** `approvals.json` holds each shot's state (`pending`, `approved` or `rejected` plus a note). `render.py --status` lists them, and `render.py --approve 2.07` / `--reject 2.07 "note"` updates them.
 - Built in code with Canvas 2D + WebGL2 (glass shading, bloom, wet street) and rendered headless through software WebGL.
+
+## 11. Against the style's demo (DIRECTOR.md §11)
+
+The style's demo is a cat's errand along a street (macro on cold glass to open, crack and drain at the turn, one sign left in a still puddle at the end). FIVE differs on:
+
+| | Demo | FIVE |
+|---|---|---|
+| Structure | an errand there and back | five doors that close, a race, a stop, a prayer, a bookend |
+| Opening | macro on a cold glass cat, pulling back | a black puddle where a clock's reflection lights upside down |
+| Signature shot | the run home, puddle level | the match cut from the sleeping curl to the sujud, doubled in the water |
+| Camera path | one long journey down the street | 75 cuts: inserts, montage on beats → 8ths → 16ths, locked mediums for the prayer |
+| Score | city pop throughout, a break for the crack | drone + heartbeat, city pop, a driven race, silence, a call tone in D hijaz, a D-major dawn |
+| Ending | closing time, one sign left in a puddle | dawn: the street dark, FAJR and the young man lit, FIVE strikes on the roof |
+
+Six of six differ in substance; the shared grammar is the style's own (strike, crack and drain, chasers, puddle reflections).
+
+## 12. As built
+
+- Every time above is read from `src/timeline.js` (112.5 BPM; one beat = 16 frames).
+- Narration: Kokoro `am_michael` at 0.86 speed, each line split at its "…" so the pause is placed by hand; every fragment passed a speech-to-text check.
+- The four stems are separate files in `stems/`; `render.py` renders one shot, one scene or the whole film and keeps `approvals.json`.

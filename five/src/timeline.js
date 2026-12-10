@@ -103,7 +103,7 @@ export const K = {
   maghribOn: b(10, 1), sunSink0: b(11, 1.5), sunSink1: b(11, 3), laterOn: b(13), city: [b(13, 1), b(13, 2), b(13, 3)],
   rainIn: b(13, 3), night: b(14), clock2341: b(14, 2), ishaOn: b(14, 3.5), lookUp: b(15, 3), crouch: b(16, 0), run0: b(16, 1),
   flick0: b(19, 3), stop: b(23), look: b(24), wudu: b(25), refill: b(26, 2), alive: b(27), hush: b(27, 3),
-  takbir: b(28), laterOff: b(29), qiyam: b(29), openOff: b(30, 2), phoneOff: b(30, 3), ruku: b(31), itidal: b(31, 3),
+  takbir: b(28), laterOff: b(29, 0.5), qiyam: b(29), openOff: b(30, 2.5), phoneOff: b(30, 3.5), ruku: b(31), itidal: b(31, 3),
   cityOff: [b(32, 0), b(32, 0.5), b(32, 1), b(32, 1.5)], sujud: b(32, 2), sit: b(35, 2), salamR: b(36), salamL: b(36, 2), rainStop: b(36, 2),
   dawn: b(37), dawnRefl: b(37, 1), minute2: b(38), off2: b(38, 1.5), mat: b(38, 2), fajrStay: b(39), wide: b(39, 3), titleOn: b(41),
 };
@@ -116,7 +116,7 @@ export const NARR = [
   { id: 'L04', t: 17.2, text: 'Afternoon. After this game.' },
   { id: 'L05', t: 19.35, text: 'After this call.' },
   { id: 'L06', t: 21.3, gap: 0.25, text: 'Sunset. After... after.' },
-  { id: 'L07', t: 23.95, gap: 0.2, text: 'I never said no to Allah. I just kept saying... later.' },
+  { id: 'L07', t: 23.95, gap: 0.1, text: 'I never said no to Allah. I just kept saying... later.' },
   { id: 'L08', t: 28.05, text: 'And later is a city that never closes.' },
   { id: 'L09', t: 31.05, text: 'Night. The last door of the day.' },
   { id: 'L10', t: 35.35, text: "I'd been running all day." },

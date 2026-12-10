@@ -299,7 +299,7 @@
  "3.01": {
   "scene": 3,
   "what": "the pink street at night, rain",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -308,7 +308,7 @@
  "3.02": {
   "scene": 3,
   "what": "clock 23:41",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -317,7 +317,7 @@
  "3.03": {
   "scene": 3,
   "what": "whip pan to the ISHA door",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -326,7 +326,7 @@
  "3.04": {
   "scene": 3,
   "what": "he looks up, crouches",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -335,7 +335,7 @@
  "3.05": {
   "scene": 3,
   "what": "sneaker splash",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -344,7 +344,7 @@
  "3.06": {
   "scene": 3,
   "what": "clock 23:42",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -353,7 +353,7 @@
  "3.07": {
   "scene": 3,
   "what": "puddle-level chase",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -362,7 +362,7 @@
  "3.08": {
   "scene": 3,
   "what": "breath",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -371,7 +371,7 @@
  "3.09": {
   "scene": 3,
   "what": "LATER flickers",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -380,7 +380,7 @@
  "3.10": {
   "scene": 3,
   "what": "lateral truck past the city",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -389,7 +389,7 @@
  "3.11": {
   "scene": 3,
   "what": "his eye, wide",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -398,7 +398,7 @@
  "3.12": {
   "scene": 3,
   "what": "montage on the beat",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -407,7 +407,7 @@
  "3.13": {
   "scene": 3,
   "what": "montage on 8ths",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -416,7 +416,7 @@
  "3.14": {
   "scene": 3,
   "what": "montage on 8ths and 16ths",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -425,7 +425,7 @@
  "3.15": {
   "scene": 3,
   "what": "montage on 16ths, smash to the dying door",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -434,7 +434,7 @@
  "3.16": {
   "scene": 3,
   "what": "he stops. Silence",
-  "status": "pending",
+  "status": "approved",
   "version": 3,
   "notes": [],
   "rendered": "2026-12-10 04:14:05",
@@ -443,183 +443,209 @@
  "4.01": {
   "scene": 4,
   "what": "tilt down into the puddle: his reflection",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/4.01.mp4"
  },
  "4.02": {
   "scene": 4,
   "what": "rain on his open hands",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/4.02.mp4"
  },
  "4.03": {
   "scene": 4,
   "what": "wudu in the rain",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/4.03.mp4"
  },
  "4.04": {
   "scene": 4,
   "what": "his tube refills",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/4.04.mp4"
  },
  "4.05": {
   "scene": 4,
   "what": "light runs through him",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/4.05.mp4"
  },
  "4.06": {
   "scene": 4,
   "what": "cold glass. Silence",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/4.06.mp4"
  },
  "5.01": {
   "scene": 5,
   "what": "takbir: strike = life",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.01.mp4"
  },
  "5.02": {
   "scene": 5,
   "what": "LATER off",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.02.mp4"
  },
  "5.03": {
   "scene": 5,
   "what": "qiyam",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.03.mp4"
  },
  "5.04": {
   "scene": 5,
   "what": "OPEN 24H off",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.04.mp4"
  },
  "5.05": {
   "scene": 5,
   "what": "the phone off",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.05.mp4"
  },
  "5.06": {
   "scene": 5,
   "what": "ruku",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.06.mp4"
  },
  "5.07": {
   "scene": 5,
   "what": "wide: i'tidal, the city goes dark",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.07.mp4"
  },
  "5.08": {
   "scene": 5,
   "what": "match cut: sleep -> sujud",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.08.mp4"
  },
  "5.09": {
   "scene": 5,
   "what": "forehead and ripple",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.09.mp4"
  },
  "5.10": {
   "scene": 5,
   "what": "rise: sujud inside the arch",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.10.mp4"
  },
  "5.11": {
   "scene": 5,
   "what": "sitting",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.11.mp4"
  },
  "5.12": {
   "scene": 5,
   "what": "salam right",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.12.mp4"
  },
  "5.13": {
   "scene": 5,
   "what": "salam left, the rain stops",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/5.13.mp4"
  },
  "6.01": {
   "scene": 6,
   "what": "the still puddle: 04:59",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/6.01.mp4"
  },
  "6.02": {
   "scene": 6,
   "what": "his eye, already open",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/6.02.mp4"
  },
  "6.03": {
   "scene": 6,
   "what": "05:00, the buzz",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/6.03.mp4"
  },
  "6.04": {
   "scene": 6,
   "what": "he switches it off, gently",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/6.04.mp4"
  },
  "6.05": {
   "scene": 6,
   "what": "on the mat: the FAJR door stays",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/6.05.mp4"
  },
  "6.06": {
   "scene": 6,
   "what": "pull back and rise: the street at dawn",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/6.06.mp4"
  },
  "6.07": {
   "scene": 6,
   "what": "title: FIVE",
-  "status": "not rendered",
+  "status": "approved",
   "version": 0,
-  "notes": []
+  "notes": [],
+  "file": "renders/shots/6.07.mp4"
  }
 }

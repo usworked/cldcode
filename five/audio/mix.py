@@ -42,22 +42,22 @@ for L in NARR:
 json.dump(place, open(os.path.join(HERE, 'voice_place.json'), 'w'), indent=1)
 # voice chain: compressor, a little presence, a small room
 V = compress(V, thr_db=-22, ratio=3.0, att=0.003, rel=0.15)
-V = V + 0.25 * np.array([bp(c, 2500, 6000, 2) for c in V])
+V = V + 0.4 * np.array([bp(c, 2000, 6000, 2) for c in V])
 V = reverb(V, dur=0.9, wet=0.12, tone=5000, seed=21)
 V = V / (np.abs(V).max() + 1e-9) * 0.7
 
 # ---------------------------------------------------------------- balance and ducking
 env = follow(V, rel=0.35); env = env / (env.max() + 1e-9)
 speech = env > 0.05
-duck_m = 1 - (1 - db(-9)) * np.clip(env * 4, 0, 1)
-duck_a = 1 - (1 - db(-3)) * np.clip(env * 4, 0, 1)
+duck_m = 1 - (1 - db(-12)) * np.clip(env * 4, 0, 1)
+duck_a = 1 - (1 - db(-7)) * np.clip(env * 4, 0, 1)
 sfx_env = follow(sfx, rel=0.2); sfx_env = sfx_env / (sfx_env.max() + 1e-9)
 duck_m *= 1 - (1 - db(-4)) * np.clip((sfx_env - 0.35) * 3, 0, 1)      # key foley sits above the music
 def rms(x, m): return np.sqrt(np.mean((x[:, m] ** 2))) + 1e-12
 gm = 1.0
 Mt = music * duck_m[None, :]
-gm = 10 ** ((20 * np.log10(rms(V, speech)) - 11 - 20 * np.log10(rms(Mt, speech))) / 20)    # voice ~11 dB over the ducked music
-STEMS = {'vocal': V * 1.0, 'music': Mt * gm, 'ambience': amb * duck_a[None, :] * 1.0, 'sfx': sfx * 0.9}
+gm = 10 ** ((20 * np.log10(rms(V, speech)) - 14 - 20 * np.log10(rms(Mt, speech))) / 20)    # voice ~14 dB over the ducked music
+STEMS = {'vocal': V * 1.25, 'music': Mt * gm, 'ambience': amb * duck_a[None, :] * 1.0, 'sfx': sfx * 0.9 * (1 - (1 - db(-3)) * np.clip(env * 4, 0, 1))[None, :]}
 # low end: keep 20-120 Hz about 3 dB under the rest
 pre = sum(STEMS.values())
 def band(x, lo, hi): return np.sqrt(np.mean(np.array([bp(c, lo, hi, 2) for c in x]) ** 2)) + 1e-12
@@ -72,11 +72,11 @@ if lowr > -3:
 L0 = lufs(pre)
 g = db(-14.0 - L0)
 for k in STEMS: STEMS[k] = STEMS[k] * g
-mix = limiter(pre * g, ceil_db=-1.3)
+mix = limiter(pre * g, ceil_db=-2.0)
 for it in range(3):
     Lm = lufs(mix)
     if abs(Lm + 14) < 0.15: break
-    mix = limiter(mix * db(-14 - Lm), ceil_db=-1.3)
+    mix = limiter(mix * db(-14 - Lm), ceil_db=-2.0)
 tp = true_peak_db(mix)
 print(f'  pre-master {L0:.1f} LUFS -> master {lufs(mix):.2f} LUFS, true peak {tp:.2f} dBTP, music gain {20*np.log10(gm):.1f} dB')
 os.makedirs(os.path.join(ROOT, 'stems'), exist_ok=True)

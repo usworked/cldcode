@@ -1,0 +1,26 @@
+FIVE · a neon-tube film · third-party material, sources and licences
+
+Picture
+- Everything on screen is drawn by code (Canvas 2D + WebGL2): the tubes, the street, the rain, the young man's poses,
+  the lettering. No photographs, no footage, no fonts, no generated images.
+- src/lib.js, src/gl.js and tools/sdf.py are adapted from the Lemo-Opuscar library's Neon Tubes demo
+  (https://github.com/lemomo-ai/lemo-opuscar), MIT License, Copyright (c) 2026 Lemomo (LemoLab) / SecondFirst Pty Ltd.
+  Full notice: LICENSE-MIT-lemo-opuscar.txt. Rendering tools (headless capture) are the same library's core/ (MIT).
+
+Voice
+- Narration synthesised offline with Kokoro-82M v1.0 (hexgrad, https://huggingface.co/hexgrad/Kokoro-82M), Apache License 2.0,
+  voice "am_michael", run through kokoro-onnx (MIT; ONNX export credited to Taylor Chu). The voice is synthetic.
+- Each line was checked with faster-whisper (MIT) speech-to-text; Whisper is not part of the film.
+
+Music, ambience, foley
+- Nothing third-party. The score, the rain, the transformer hum and every effect are synthesised in audio/*.py (numpy, scipy).
+  No samples, no recordings.
+
+Words
+- The narration is original. Two images in it echo well-known hadith, voiced as "they say" and as feeling, not quoted:
+  prayer as a river at the door in which one washes five times a day (Sahih al-Bukhari 528, Sahih Muslim 667), and the
+  servant being closest to his Lord in prostration (Sahih Muslim 482).
+- No scripture and no recited or sung adhan appear in the film; the "call" is a synthesised tone.
+
+Invented for the film
+- The street, every sign, the times on the clock and the young man.

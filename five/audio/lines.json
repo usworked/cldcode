@@ -64,10 +64,11 @@
  },
  {
   "id": "L07a",
-  "text": "I never said no to Allah. I just kept saying",
+  "text": "I never said no to Al-lah. I just kept saying",
   "voice": "am_michael",
   "speed": 0.86,
-  "lang": "en-us"
+  "lang": "en-us",
+  "asr": "I never said no to Allah. I just kept saying"
  },
  {
   "id": "L07b",

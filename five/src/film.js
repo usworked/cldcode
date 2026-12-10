@@ -302,7 +302,8 @@ const MATCH = (() => {
   const sc = Math.abs(dS[0] - hS[0]) / Math.abs(dL[0] - hL[0]);          // wall metres of sujud per metre of sleeper
   const Kl = camS.K * sc;
   const pxH = [(hS[0] - camS.lx) * camS.K, (hS[1] - camS.ly) * camS.K];
-  return { sujud: camS, sleep: { lx: hL[0] - pxH[0] / Kl, ly: hL[1] - pxH[1] / Kl, K: Kl, E: hL[1] - pxH[1] / Kl } };
+  const ly = hL[1] - pxH[1] / Kl - 110 / Kl;                              // split the difference in height between the two domes
+  return { sujud: camS, sleep: { lx: hL[0] - pxH[0] / Kl, ly, K: Kl, E: ly } };
 })();
 // montage fragments: [length in 16ths, camera(t), options]
 const FR = {

@@ -4,7 +4,8 @@
   python3 render.py --scene 1                 render scene 1 once, cut it into its shots: renders/shots/<id>.mp4 (+ its slice of the mix)
                                               and renders/scenes/scene_1.mp4; every shot of the scene goes back to "pending"
   python3 render.py --shot 2.07 [3.11 ...]    render single shots only (?shot=<id>)
-  python3 render.py --all                     the whole film -> five.mp4 + poster.jpg (warns about shots that aren't approved)
+  python3 render.py --all [--cut]             the whole film -> five.mp4 + poster.jpg (warns about shots that aren't approved);
+                                              --cut also cuts every scene and shot clip from that one render
   python3 render.py --audio                   rebuild the sound: cue list -> score -> ambience + foley -> voice placement, mix, master
   python3 render.py --contact [scene]         one still from the middle of every shot, tiled per scene (renders/contact/)
   python3 render.py --status                  what is approved, rejected or waiting
@@ -117,8 +118,17 @@ def do_all():
     render_video('', tmp)
     out = os.path.join(ROOT, 'five.mp4')
     mux(tmp, 0.0, TL['DUR'], out)
+    if '--cut' in sys.argv:          # every scene and shot clip, cut from this one render
+        for n, sc in SCENES.items():
+            mux(tmp, sc['t0'], sc['t1'] - sc['t0'], os.path.join(ROOT, 'renders', 'scenes', f'scene_{n}.mp4'), vstart=sc['t0'])
+        for sid, s in SHOTS.items():
+            mux(tmp, s['t0'], s['t1'] - s['t0'], os.path.join(ROOT, 'renders', 'shots', f'{sid}.mp4'), vstart=s['t0'])
+        for sid in SHOTS:
+            if ap[sid]['status'] != 'approved': ap[sid]['status'] = 'pending'
+            ap[sid]['file'] = f'renders/shots/{sid}.mp4'
+        save_ap(ap)
     # poster: the signature frame (sujud doubled in the water)
-    run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f"{SHOTS['5.08']['t0'] + 1.2:.3f}", '-i', out, '-frames:v', '1', '-q:v', '2', os.path.join(ROOT, 'poster.jpg')])
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f"{SHOTS['5.08']['t0'] + 0.6:.3f}", '-i', tmp, '-frames:v', '1', '-q:v', '2', os.path.join(ROOT, 'poster.jpg')])
     print('film -> five.mp4, poster.jpg')
 
 

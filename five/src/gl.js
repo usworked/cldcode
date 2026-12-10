@@ -1,4 +1,4 @@
-// Adapted from Lemo-Opuscar (neon-tubes demo), MIT License, (c) 2026 Lemomo (LemoLab). Changes for FIVE noted inline.
+// Adapted from the Lemo-Opuscar neon-tubes demo (MIT); notice and terms in CREDITS and LICENSE-MIT-lemo-opuscar.txt. Changes for FIVE noted inline.
 // WebGL2 back end. Canvas 2D layers come in as textures:
 //   prof  (W x 2H, extended): tube cross-section height in R (0.1 + 0.9 h, 0 = no tube), material in G (0 clear, 85 coated, 170 black paint, 255 metal)
 //   tcol  (W x 2H): emitted colour of the gas column (already x power)
