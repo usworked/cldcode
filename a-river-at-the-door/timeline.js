@@ -80,3 +80,29 @@ export const CITES = [
 ];
 // colour of the world through the day: 0 = full colour, 1 = grey
 export const GREY = { morning: .5, noon: .62, after0: .66, after1: .86, dusk: .86, night: 1 };
+
+// ---- named shots and scenes (the edit in film.js follows this list one to one; the page checks it)
+// [name, scene, start]; a shot ends where the next one starts
+export const SHOTS = [
+  ['open', 'hook', 0], ['phone', 'hook', T.phoneIn], ['black', 'hook', T.black],
+  ['title', 'title', T.title], ['dawn', 'dawn', T.dawn],
+  ['late', 'rush', T.late], ['bolt', 'rush', T.bolt], ['street', 'rush', T.street], ['train', 'rush', T.train],
+  ['office', 'noon', T.office], ['step', 'noon', T.stepCut], ['meeting', 'noon', T.backWide],
+  ['lapse', 'afternoon', T.lapse],
+  ['door1', 'doors', T.doorCut[0]], ['door2', 'doors', T.doorCut[1]], ['door3', 'doors', T.doorCut[2]],
+  ['face', 'face', T.face],
+  ['roof', 'sunset', T.roof], ['fastcuts', 'sunset', T.fast], ['sundown', 'sunset', T.fastEnd],
+  ['night', 'night', T.night], ['tap', 'water', T.tap], ['hands', 'water', T.hands], ['river', 'river', T.river],
+  ['prayer', 'prayer', T.room], ['city', 'city', T.city], ['end', 'end', T.end], ['endtitle', 'end', T.endTitle],
+].map(([name, scene, t0], i, a) => ({ n: i + 1, name, scene, t0, t1: i + 1 < a.length ? a[i + 1][2] : DUR }));
+export const SCENES = [...new Set(SHOTS.map(s => s.scene))].map(scene => {
+  const s = SHOTS.filter(x => x.scene === scene); return { name: scene, t0: s[0].t0, t1: s[s.length - 1].t1, shots: s.map(x => x.name) };
+});
+// a shot, scene or 'all' by number or name -> [from, to] in seconds, snapped to the frame grid
+export function span(key, fps = 24) {
+  const k = String(key).toLowerCase(), f = x => Math.round(x * fps) / fps;
+  if (k === 'all') return [0, DUR];
+  const s = SHOTS.find(x => String(x.n) === k || x.name === k) || SCENES.find(x => x.name === k);
+  if (!s) throw new Error(`no shot or scene "${key}": try ${SHOTS.map(x => x.name).join(', ')} or ${SCENES.map(x => x.name).join(', ')}`);
+  return [f(s.t0), f(s.t1)];
+}

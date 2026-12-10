@@ -1,6 +1,6 @@
 // A River at the Door: director's timeline. Every frame is repainted from knife strokes.
 import { Impasto, Strokes, hex, shade, mixc, KNIFE, BRUSH, DAB, LINE, F as SF, S as SO } from './engine/impasto.js';
-import { T, DUR, LINES, CITES, GREY, G132, beat, rampBeats } from './timeline.js';
+import { T, DUR, LINES, CITES, GREY, G132, beat, rampBeats, SHOTS } from './timeline.js';
 import * as Hm from './scenes/home.js';
 import * as Wd from './scenes/world.js';
 import { man, person, POSE, gait, mixPose, track, joints } from './scenes/figure.js';
@@ -563,6 +563,8 @@ const EDIT = [
   [T.city, shotCity, .9, 'night'], [T.end, shotEnd, .8, 'dawn'], [T.endTitle, shotTitle, 0, 'card'],
 ];
 export const CUTS = EDIT.map(e => e[0]);
+// the named shot list in timeline.js must match this edit one to one (per-shot renders rely on it)
+if (SHOTS.length !== EDIT.length || SHOTS.some((s, i) => Math.abs(s.t0 - EDIT[i][0]) > 1e-9)) throw new Error('timeline.js SHOTS and the EDIT in film.js disagree: update both');
 
 function frame(t) {
   let i = 0; while (i < EDIT.length - 1 && t >= EDIT[i + 1][0]) i++;

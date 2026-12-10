@@ -281,6 +281,175 @@ for e in EV:
 add(fx, buzz(.5, 1, True), 5.6, .06, .2); add(fx, buzz(.5, 1, True), 6.4, .05, .2)
 for t in (143.0, 149.2, 153.0): add(fx, lp(noise(1.2), 700) * np.sin(np.pi * t_(1.2) / 1.2), t, .05, 0)
 
+# ---------------------------------------------------------------- more foley, scene by scene
+def env(d, a=.01, r=.05):
+    tt = t_(d); return np.minimum(1, np.minimum(tt / max(a, 1e-4), (d - tt) / max(r, 1e-4))).clip(0, 1)
+def glass_tap(v=1.):
+    d = .12; tt = t_(d)
+    return norm(sum(a * np.sin(2 * np.pi * f * tt) * env_exp(d, tau) for f, a, tau in [(3100, .5, .01), (5200, .3, .006)]) + bp(noise(d), 200, 900) * env_exp(d, .015) * .6) * v
+def breath(d=1.0, out=True, v=1.):
+    tt = t_(d); x = bp(noise(d), 350, 2600, 2) * .7 + bp(noise(d), 900, 1400, 2) * .5 + hp(noise(d), 3500) * .15
+    shape = (np.sin(np.pi * tt / d) ** (1.5 if out else .7)) * ((1 - tt / d * .5) if out else (.5 + tt / d * .5))
+    return norm(x * shape) * v
+def gasp(v=1.):
+    d = .35; tt = t_(d); x = bp(noise(d), 600, 3200, 2) * np.minimum(1, tt / .04) * np.exp(-tt / .12)
+    return norm(x + bp(noise(d), 1100, 1500, 2) * np.exp(-tt / .1) * .6) * v
+def spring(v=1.):
+    d = .7; tt = t_(d)
+    x = sum(a * np.sin(2 * np.pi * f * (1 + .02 * np.sin(2 * np.pi * 9 * tt)) * tt) * env_exp(d, tau) for f, a, tau in [(640, .5, .18), (930, .35, .12), (1420, .25, .08)])
+    c = creak(1); n = min(len(c), len(tt)); x[:n] += c[:n] * .4
+    return norm(x) * v
+def splash(v=1.):
+    d = .35; tt = t_(d); x = hp(noise(d), 900) * env_exp(d, .05) * 1.0
+    for k in range(4):
+        f = 1400 + rng.random() * 2600; s0 = int((.03 + rng.random() * .15) * SR); dd = d - s0 / SR
+        x[s0:] += np.sin(2 * np.pi * f * t_(dd)) * env_exp(dd, .02) * .3
+    return norm(x) * v
+def vehicle(d=4.0, p0=-1., p1=1., v=1.):
+    """a bus passing close: engine + tyres on a wet road, louder at the centre, pitch falling (doppler), panned across"""
+    tt = t_(d); u = tt / d; f = 52 * (1.06 - .12 * u)
+    eng = lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) + .5 * np.sin(4 * np.pi * np.cumsum(f) / SR), 500)
+    tyre = bp(noise(d), 600, 5000) * 1.2
+    a = np.exp(-((u - .5) ** 2) / .03) + .15
+    m = norm((eng * .7 + tyre) * a)
+    out = np.zeros((len(tt), 2), np.float32); pan = p0 + (p1 - p0) * u
+    out[:, 0] = m * np.cos((pan + 1) * np.pi / 4) * 1.414; out[:, 1] = m * np.sin((pan + 1) * np.pi / 4) * 1.414
+    return out * v
+def horn(v=1.):
+    d = .7; tt = t_(d); x = sum(np.sign(np.sin(2 * np.pi * f * tt)) * .5 + np.sin(2 * np.pi * f * tt) for f in (392, 494))
+    return norm(lp(x, 1400) * env(d, .02, .08)) * v
+def murmur(d, rate=5., v=1.):
+    """voices too far away to understand: noise through two moving formants, chopped into syllables"""
+    tt = t_(d); x = np.zeros(len(tt))
+    for k in range(5):
+        syl = (np.sin(2 * np.pi * (rate + k * .7) * tt + rng.random() * 6) > .2).astype(float); syl = lp(syl, 18)
+        x += (bp(noise(d), 300 + 90 * k, 900 + 120 * k) + bp(noise(d), 1400 + 200 * k, 2600 + 150 * k) * .5) * syl * (.6 + .4 * np.sin(2 * np.pi * (.2 + .07 * k) * tt + k))
+    return norm(x) * v
+def chuckle(v=1.):
+    d = .9; tt = t_(d); pulses = lp((np.sin(2 * np.pi * 5.2 * tt) > .3).astype(float), 25) * np.exp(-tt / .5)
+    return norm((bp(noise(d), 500, 1300, 2) + bp(noise(d), 1700, 2600, 2) * .5) * pulses) * v
+def swell_noise(d=.6, lo=400, hi=5000, v=1., rev=False):
+    tt = t_(d); e = np.sin(np.pi * tt / d) ** 2
+    x = bp(noise(d), lo, hi) * e
+    return norm(x[::-1] if rev else x) * v
+def squeal(d=1.8, v=1.):
+    tt = t_(d); f = 2350 + 60 * np.sin(2 * np.pi * 6 * tt) + 120 * tt / d
+    return norm(lp(np.sin(2 * np.pi * np.cumsum(f) / SR) + .3 * np.sin(4 * np.pi * np.cumsum(f) / SR), 6000) * (tt / d) ** 1.5 * env(d, .02, .15)) * v
+def paper(v=1.):
+    d = .35; tt = t_(d); x = hp(noise(d), 1500) * (lp(np.abs(noise(d)), 40) * 6) * np.sin(np.pi * tt / d)
+    return norm(x) * v
+def typing(d, rate=9., v=1.):
+    out = np.zeros(int(d * SR)); t = 0.
+    while t < d - .06:
+        k = tick(.6 + rng.random() * .4); s0 = int(t * SR); out[s0:s0 + len(k)] += k[:len(out) - s0] * (.5 + rng.random() * .5)
+        t += rng.exponential(1 / rate) + .03
+    return out * v
+def clink(v=1.):
+    d = .6; tt = t_(d)
+    return norm(sum(a * np.sin(2 * np.pi * f * tt) * env_exp(d, tau) for f, a, tau in [(2480, .6, .12), (4130, .4, .07), (6210, .25, .04)])) * v
+def blip(v=1.):
+    out = np.zeros(int(.25 * SR))
+    for k, f in enumerate((1180, 1580)):
+        d = .07; tt = t_(d); b = np.sin(2 * np.pi * f * tt) * env(d, .004, .03); s0 = int(k * .08 * SR); out[s0:s0 + len(b)] += b
+    return norm(out) * v
+def latch(v=1.):
+    d = .1; tt = t_(d); return norm(sum(np.sin(2 * np.pi * f * tt) * env_exp(d, .012) for f in (2900, 4300)) + bp(noise(d), 1000, 5000) * env_exp(d, .005)) * v
+def motor(d=1.0, v=1.):
+    tt = t_(d); x = sum(np.sin(2 * np.pi * 118 * h * tt) / h for h in (1, 2, 3, 4)) + bp(noise(d), 200, 800) * .6
+    return norm(x * env(d, .15, .2)) * v
+def hiss(d=.6, v=1.):
+    tt = t_(d); return norm(hp(noise(d), 2200) * env(d, .01, .3) * np.exp(-tt / (d * .7))) * v
+def flutter(v=1.):
+    d = .7; tt = t_(d); return norm(bp(noise(d), 300, 2200) * (np.sin(2 * np.pi * 13 * tt) > 0) * np.exp(-tt / .4)) * v
+def shutter(v=1.):
+    out = np.zeros(int(.2 * SR)); k = tick(1); out[:len(k)] += k; s0 = int(.07 * SR); out[s0:s0 + len(k)] += k * .7
+    return out * v
+def swipe(v=1.):
+    d = .16; tt = t_(d); return norm(bp(noise(d), 2000, 6500) * np.sin(np.pi * tt / d)) * v
+def plop(v=1.):
+    d = .25; tt = t_(d); f = 700 * np.exp(-tt * 14) + 180
+    return norm(np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(d, .05) + bp(noise(d), 500, 3000) * env_exp(d, .01) * .4) * v
+def train_horn(v=1.):
+    d = 2.2; tt = t_(d); x = sum(np.sign(np.sin(2 * np.pi * f * tt)) * .4 + np.sin(2 * np.pi * f * tt) for f in (233, 277))
+    return norm(lp(x, 900) * env(d, .15, .6)) * v
+def kneel(v=1.):
+    return norm(thump(1, 95)[:int(.2 * SR)] + rustle(.2, 1)[:int(.2 * SR)] * .5) * v
+
+FX = lambda t, x, g, p=0.: add(fx, x, t, g, p)
+AM = lambda t, x, g, p=0.: add(amb, x, t, g, p)
+# hook: the alarm vibrating on the duvet, a hand on the sheet, a held breath, the thumb on glass
+for k in range(4): FX(T['phoneIn'] + k * .85, buzz(.45, 1, True), .05, .15)
+FX(T['hover1'] - .25, rustle(.4, 1), .06, .3)
+FX(T['lift'] - .15, breath(.5, False, 1), .07, 0)
+FX(T['snooze'], glass_tap(1), .2, .1)
+# dawn: a car far off, the sleeper turning under the duvet
+AM(T['dawn'] + 1.5, lp(seg_noise(3.5), 700) * np.sin(np.pi * t_(3.5) / 3.5), .04, -.5)
+FX(T['dawn'] + 3.2, rustle(.8, 1), .05, -.4)
+# 7:41: the phone buzzing against the mattress; the bed springs and a gasp as he sits up
+for k in range(2): FX(T['late'] + .1 + k * .8, buzz(.5, 1), .09, .2)
+FX(T['bolt'] + .05, spring(1), .14, -.1); FX(T['bolt'] + .02, gasp(1), .12, 0)
+# street: splashes under some steps, his breath, a bus passing, a horn, voices, other people's steps
+runs = [e['t'] for e in EV if e['type'] == 'run']
+for i, t in enumerate(runs):
+    if i % 3 == 1: FX(t, splash(1), .12, 0)
+    if i % 2 == 0: FX(t + .05, breath(.28, True, 1), .06, 0)
+_v = vehicle(4.5, -1, 1, 1); _s = int((T['street'] + 1.6) * SR); amb[_s:_s + len(_v)] += _v * .1   # already panned in stereo
+AM(T['street'] + 5.0, horn(1), .03, .7)
+AM(T['street'] + .1, lp(murmur(7.3, 4.5, 1), 2500), .025, 0)
+for k in range(14): AM(T['street'] + .2 + k * .5 + rng.random() * .2, footstep(.6, .8), .035, rng.random() * 1.6 - .8)
+# train: tunnel lamps whoosh past, a page turns, a passenger's phone, the straps creak, the brakes as the train slows
+for k in range(int((T['office'] - T['train']) / 2.3)): AM(T['train'] + .6 + k * 2.3, swell_noise(.7, 300, 3000, 1), .05, (-1) ** k * .4)
+FX(T['train'] + 4.2, paper(1), .06, -.5); FX(T['train'] + 9.1, paper(1), .05, -.5)
+for k in range(5): FX(T['train'] + 2 + k * 2.6 + rng.random(), swipe(1), .03, .5)
+for k in range(6): FX(T['train'] + 1.2 + k * 2.4, lp(creak(1), 2500), .03, .1)
+AM(T['office'] - 2.4, squeal(2.4, 1), .03, .3)
+# office at noon: his typing, a mouse, a cup somewhere, a colleague's footsteps, the chair rolling back
+FX(T['office'] + .1, typing(T['buzz'] - T['office'] + 1.8, 9, 1), .06, -.1)
+for t in (T['office'] + 1.0, T['office'] + 3.2): FX(t, tick(.8), .04, -.1)
+AM(T['office'] + 1.7, clink(1), .03, .6)
+for k in range(5): FX(43.2 + k * .26, footstep(.7, .2), .07, .5 - k * .1)
+FX(T['stand'], swell_noise(.5, 150, 1200, 1), .08, .1); FX(T['stand'] + .1, rustle(.4, 1), .06, 0)
+AM(T['stepCut'] + .3, motor(2.5, 1), .015, -.6)
+for t in (49.4, 50.0): FX(t, rustle(.3, 1), .03, .4)
+# afternoon time-lapse: each jump of time is a short reverse whoosh; typing comes in bursts; notifications
+RB = TL['rampBeats']
+for i in range(0, len(RB), 2): FX(RB[i] - .25, swell_noise(.3, 800, 7000, 1, rev=True), .05, (-1) ** i * .3)
+for i in range(1, len(RB), 3): FX(RB[i], typing(.35, 14, 1), .05, -.1)
+for t in (57.8, 61.9, 64.4, 66.7): FX(t, blip(1), .035, .4)
+# doors: the latch before the wooden door, the lift's motor and its two tones, the train's hiss
+FX(T['slam'][0] - .04, latch(1), .12, 0)
+AM(T['doorCut'][1] + .1, motor(1.6, 1), .05, 0); FX(T['doorCut'][1] + .2, blip(1), .05, 0)
+FX(T['slam'][2] - .55, hiss(.7, 1), .1, 0)
+# his face: slow breaths, the office murmuring behind him
+FX(T['face'] + 2.0, breath(1.3, True, 1), .06, 0); FX(80.75, breath(1.4, True, 1), .07, 0)
+AM(T['face'], lp(murmur(T['roof'] - T['face'], 4, 1), 1800), .012, .4)
+# the rooftop: friends' voices and laughter, bottles, a pigeon, a phone camera, traffic horns below
+AM(T['roof'] - .3, lp(murmur(T['coin'] - T['roof'] + .3, 5.5, 1), 3000), .05, -.2)
+for t in (83.4, 86.2, 88.9, 91.6, 94.4, 96.7): FX(t, chuckle(1), .06, rng.random() * .8 - .6)
+for t in (84.6, 88.0, 95.2): FX(t, clink(1), .05, -.3)
+FX(86.0, flutter(1), .05, .8); FX(89.3, shutter(1), .05, .3)
+for t in (85.3, 92.5, 97.9): AM(t, horn(1), .015, rng.random() * 1.4 - .7)
+# night: the wall clock, the phone scrolled and put down, the bed, a sigh
+for k in range(int(T['tap'] - .9 - T['night'] - .5)): FX(T['night'] + .5 + k, tick(.5), .02, -.6)
+FX(T['night'] + .4, lp(creak(1), 2000), .05, .1)
+for k in range(6): FX(T['night'] + 1.0 + k * 1.6 + rng.random() * .4, swipe(1), .04, .2)
+FX(114.9, breath(1.6, True, 1), .08, 0); FX(116.4, thump(.4, 150), .06, .2)
+# the hands under the water: sleeves, splashes
+FX(T['hands'] + .1, rustle(.5, 1), .05, 0)
+for k in range(8): FX(T['hands'] + .6 + k * .6 + rng.random() * .2, splash(1), .05, rng.random() - .5)
+# the river: water lapping at the steps, the reeds in the wind
+for k in range(14): AM(T['river'] + .5 + k * .95 + rng.random() * .3, plop(1), .03, rng.random() * 1.4 - .7)
+for t in (130.0, 135.5, 139.5): AM(t, rustle(1.4, 1), .03, -.7)
+# prayer: bare feet onto the mat, the knees, the palms, his breath; after the prostration he sits back
+for t in (142.55, 143.05): FX(t, footstep(.4, 0), .06, 0)
+for t in (154.3, 154.55): FX(t, kneel(1), .1, 0)
+FX(154.95, rustle(.2, 1), .06, 0)   # palms on the mat
+FX(157.6, rustle(.6, 1), .06, 0); FX(158.3, breath(1.6, True, 1), .06, 0)
+# the city: a train's horn far away
+AM(T['city'] + 2.0, train_horn(1), .02, -.5)
+# dawn again: he lifts his face to the light: cloth, a breath in, a breath out
+FX(T['salamR'] - .1, rustle(.5, 1), .05, 0); FX(T['salamR'] + .2, breath(1.2, False, 1), .06, 0); FX(T['salamR'] + 1.8, breath(1.8, True, 1), .06, 0)
+
 # ---------------------------------------------------------------- voice: compressed, placed, and the music ducked under it
 dur = json.load(open(os.path.join(HERE, 'voice', 'dur.json')))
 duck = np.ones(N, np.float32)
@@ -293,12 +462,9 @@ for lid, t0 in TL['LINES']:
     add(vox, x, t0, 1.0, 0)
     a, b = int((t0 - .15) * SR), int((t0 + len(x) / SR + .35) * SR); duck[max(0, a):b] = db(-12)
 k = int(.12 * SR); duck = np.convolve(duck, np.ones(k) / k, mode='same').astype(np.float32)   # smooth the ducking edges
-# a touch of room on the narrator
-from scipy.signal import fftconvolve
-ir = (np.random.default_rng(5).standard_normal(int(.5 * SR)) * np.exp(-np.arange(int(.5 * SR)) / (.12 * SR))).astype(np.float32) * .02
-for c in range(2): vox[:, c] += fftconvolve(vox[:, c], ir)[:N] * (.6 if c else .5)
+# the narrator stays dry: no room, no echo
 spk = np.concatenate([vox[int(t0 * SR):int((t0 + dur[lid]) * SR)] for lid, t0 in TL['LINES']])
-vox *= db(-18.0) / (np.sqrt(np.mean(spk ** 2)) + 1e-12)   # speech level fixed after the room
+vox *= db(-18.0) / (np.sqrt(np.mean(spk ** 2)) + 1e-12)   # speech level
 
 # ---------------------------------------------------------------- silences: digital zero
 def zero(t0, t1):
@@ -317,19 +483,38 @@ music = room(music, .18); fx = room(fx, .12)
 shape = curve([(0, 1.5), (T['snooze'], 1.8), (T['title'], 1.0), (T['late'], 1.3), (T['office'], 1.2), (T['lapse'], 1.3), (T['doors'], 1.9),
                (T['face'], 1.3), (T['roof'], 1.6), (T['fast'], 2.1), (T['coin'], 2.4), (T['coin'] + .5, 1.0), (T['hands'], 1.1), (T['sujood'], 1.3), (DUR, 1.0)])
 music *= shape[:, None]
-mix = music * duck[:, None] + amb * duck[:, None] + fx + vox
+# the four stems, exactly as they sit in the mix (ducking included), so music + ambience + voice + sfx = the mix
+STEMS = {'music': music * duck[:, None], 'ambience': amb * duck[:, None], 'voice': vox, 'sfx': fx}
+mix = sum(STEMS.values())
 for a, b in ((0, 4.2), (15, 40), (55, 68), (68.4, 73.8), (82, 90), (94.2, 100.2), (122, 141), (155, 165)):
-    sl = slice(int(a * SR), int(b * SR)); print(f'{a:6.1f}-{b:6.1f}  music {20*np.log10(np.sqrt(np.mean((music[sl]*duck[sl,None])**2))+1e-12):6.1f}  voice {20*np.log10(np.sqrt(np.mean(vox[sl]**2))+1e-12):6.1f}  all {20*np.log10(np.sqrt(np.mean(mix[sl]**2))+1e-12):6.1f}')
-for c in range(2): mix[:, c] = limit(mix[:, c], .95)
-os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
-sf.write(os.path.join(HERE, 'out', 'mix.wav'), mix.astype(np.float32), SR, subtype='FLOAT')
-for name, b in (('music', music), ('amb', amb), ('fx', fx), ('vox', vox)):
-    r = np.sqrt(np.mean(b ** 2)); print(f'{name:6s} rms {20 * np.log10(r + 1e-12):6.1f} dBFS  peak {20 * np.log10(np.abs(b).max() + 1e-12):6.1f}')
+    sl = slice(int(a * SR), int(b * SR)); print(f'{a:6.1f}-{b:6.1f}  music {20*np.log10(np.sqrt(np.mean(STEMS["music"][sl]**2))+1e-12):6.1f}  voice {20*np.log10(np.sqrt(np.mean(vox[sl]**2))+1e-12):6.1f}  all {20*np.log10(np.sqrt(np.mean(mix[sl]**2))+1e-12):6.1f}')
+# master gain to -14 LUFS (measured by ffmpeg's EBU R128 meter), applied to the mix and every stem alike
+import subprocess, tempfile, re
+FF = os.environ.get('FFMPEG', '/root/ffmpeg7/ffmpeg' if os.path.exists('/root/ffmpeg7/ffmpeg') else 'ffmpeg')
+def lufs(x):
+    with tempfile.NamedTemporaryFile(suffix='.wav') as f:
+        sf.write(f.name, x.astype(np.float32), SR, subtype='FLOAT')
+        out = subprocess.run([FF, '-hide_banner', '-nostats', '-i', f.name, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[0-9.]+) LUFS', out)[-1])
+g = db(-14.0 - lufs(mix))
+for k in STEMS:   # each stem at the master gain, its own peaks held under -1 dBFS, so the files never clip
+    STEMS[k] = STEMS[k] * g
+    for c in range(2): STEMS[k][:, c] = limit(STEMS[k][:, c], db(-1.0))
+mix = sum(STEMS.values())
+print(f'master gain {20 * np.log10(g):+.1f} dB')
+master = mix.copy()
+for c in range(2): master[:, c] = limit(master[:, c], db(-1.5))
+os.makedirs(os.path.join(HERE, 'out'), exist_ok=True); os.makedirs(os.path.join(HERE, 'stems'), exist_ok=True)
+sf.write(os.path.join(HERE, 'out', 'mix.wav'), master.astype(np.float32), SR, subtype='FLOAT')
+for i, (name, b) in enumerate(STEMS.items(), 1):
+    sf.write(os.path.join(HERE, 'stems', f'{i}-{name}.flac'), np.clip(b, -1, 1).astype(np.float32), SR, subtype='PCM_24')
+    r = np.sqrt(np.mean(b ** 2)); print(f'stems/{i}-{name}.flac  rms {20 * np.log10(r + 1e-12):6.1f} dBFS  peak {20 * np.log10(np.abs(b).max() + 1e-12):6.1f}')
+d = master - sum(STEMS.values()); print(f'stems sum vs mix: largest difference {20 * np.log10(np.abs(d).max() + 1e-12):.1f} dBFS (the true-peak limiter)')
 print('out/mix.wav', mix.shape[0] / SR, 's')
 
 # speech clarity per line: the voice against everything else under it
 worst = []
 for lid, t0 in TL['LINES']:
-    sl = slice(int(t0 * SR), int((t0 + dur[lid]) * SR)); rest = (mix - vox)[sl]
-    worst.append((20 * np.log10(np.sqrt(np.mean(vox[sl] ** 2)) / (np.sqrt(np.mean(rest ** 2)) + 1e-12)), lid))
+    sl = slice(int(t0 * SR), int((t0 + dur[lid]) * SR)); rest = (mix - STEMS['voice'])[sl]
+    worst.append((20 * np.log10(np.sqrt(np.mean(STEMS['voice'][sl] ** 2)) / (np.sqrt(np.mean(rest ** 2)) + 1e-12)), lid))
 worst.sort(); print('voice over the rest, dB (lowest five):', ' '.join(f'{lid} {v:.1f}' for v, lid in worst[:5]))

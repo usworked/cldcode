@@ -164,3 +164,5 @@ Every cut and posture sits on these hit times; `timeline.js` holds them and the 
 - Narration timings are locked to the generated voice (`timeline.js`, `LINES`); every subtitle holds at least max(1.8 s, line + 0.6 s).
 - The city seen from above gained a river (the title, once more, at the consequence).
 - The ending has no taslim turn of the head (it does not read in strict profile); he sits on the mat and lifts his face to the sun.
+- Second pass on the sound: the narrator is dry (no room, no echo); about sixty more effects (the alarm vibrating on the duvet, a held breath before SNOOZE, splashes and breath on the run, a bus passing, the train's tunnel lamps and brakes, typing, a colleague's steps, time-lapse whooshes, the latch, the lift motor, the doors' hiss, the friends' voices and laughter, bottles, a pigeon, the night room's clock, bare feet on the mat, the knees and palms going down, breath at dawn).
+- The soundtrack is delivered as four stems (`stems/`: music, ambience, voice, sfx) that add up to the mix, and as separate tracks in `a-river-at-the-door_multitrack.mp4`.

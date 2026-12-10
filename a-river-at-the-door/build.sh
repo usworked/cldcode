@@ -19,8 +19,10 @@ node core/render/events.mjs "$HERE"                                             
 node core/render/readcheck.mjs "$HERE" --step 0.1                                    # on-screen text stays long enough to read
 "$PY" "$HERE/tools/subs.py"                                                          # subtitle cues
 "$PY" core/render/srt.py "$HERE/out/cues.json" "$HERE/subtitles_en.srt"
-"$PY" "$HERE/mix.py"                                                                 # score, foley, ambience, voice -> out/mix.wav
+"$PY" "$HERE/mix.py"                                                                 # score, foley, ambience, voice -> out/mix.wav + stems/*.flac
 sh "$HERE/tools/render_segments.sh" 1 2 3 4 5 6 7                                    # picture -> out/video.mp4
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/a-river-at-the-door.mp4" 24 0   # no grain: keeps the knife edges
+sh "$HERE/tools/multitrack.sh"                                                      # the film with Mix, Music, Ambience, Voice, SFX as separate tracks
 ffmpeg -y -loglevel error -ss 156.5 -i "$HERE/a-river-at-the-door.mp4" -frames:v 1 -q:v 2 "$HERE/poster.jpg"
 echo "done: $HERE/a-river-at-the-door.mp4"
+# one shot or one scene at a time: sh tools/render_shot.sh list | <shot> | <scene> | shots | scenes [--cut] [--stems]
