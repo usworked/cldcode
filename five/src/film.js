@@ -92,20 +92,20 @@ function circuit(name, t, tb) {
       return r;
     }
     case 'dhuhr': {
-      const r = onOff(t, K.dhuhrOn + (part === 'inner' ? 0.06 : part === 'name' ? 0.12 : 0), part === 'name' ? K.dhuhrClose1 : null, 5);
+      const r = onOff(t, K.dhuhrOn + (part === 'inner' ? 0.06 : part === 'name' ? 0.03 : 0), part === 'name' ? K.dhuhrClose1 : null, 5);
       if (part !== 'name' && t >= K.dhuhrClose0) { const f = 1 - Math.floor(seg(t, K.dhuhrClose0, K.dhuhrClose1 - (part === 'inner' ? 0.15 : 0)) * 8) / 8; r.fill = f; if (f <= 0) r.p = 0; }
       if (part === 'name' && t > K.dhuhrClose1 - 0.45) r.p *= fl(t, 13, 0.4);
       return r;
     }
     case 'asr': {
       const off = part === 'outer' ? K.crack + 0.53 : part === 'inner' ? K.crack + 1.07 : K.crack + 1.33;
-      const r = onOff(t, K.asrOn + (part === 'inner' ? 0.06 : part === 'name' ? 0.12 : 0), off, 9);
+      const r = onOff(t, K.asrOn + (part === 'inner' ? 0.06 : part === 'name' ? 0.03 : 0), off, 9);
       if (t >= K.crack) { r.col = mixc(GAS.gold, GAS.leak, seg(t, K.crack + 0.05, K.crack + 0.4)); r.p *= fl(t, part.length * 3, 0.3); }
       return r;
     }
     case 'maghrib': {
       const off = part === 'outer' ? b(11, 2) : part === 'name' ? b(11, 3) : b(12, 0.78);
-      const r = onOff(t, K.maghribOn + (part === 'inner' ? 0.06 : part === 'name' ? 0.12 : 0), off, 12);
+      const r = onOff(t, K.maghribOn + (part === 'inner' ? 0.06 : part === 'name' ? 0.03 : 0), off, 12);
       if (t > off - 0.3) r.p *= fl(t, 17 + part.length, 0.4);
       return r;
     }
@@ -354,7 +354,7 @@ const CAMS = {
   '2.20': () => fixed(POS.maghrib.cx, 3.9, 1.15),
   '2.21': () => { const t0 = SHOT['2.21'].t0; return (dt, t) => { const u = (t - t0) / dur('2.21'), h = heroPos(t).head; return cw(h[0] - 0.05, lerp(0.75, h[1] - 0.12, eio(u)), lerp(2.2, 1.05, eio(u)), lerp(0.95, 1.0, u)); }; },
   '2.22': () => fixed(13.3, 5.12, 1.6),
-  '2.23': () => keys([[0, 13.0, 4.6, 2.9, 3.0], [dur('2.23'), 11.3, 4.1, 7.6, 2.4]]),
+  '2.23': () => keys([[0, 13.0, 4.6, 2.9, 3.0], [0.7, 11.4, 4.12, 7.4, 2.45], [dur('2.23'), 11.3, 4.1, 7.6, 2.4]]),
   '3.01': () => keys([[0, 11.6, 3.6, 7.4, 1.6], [dur('3.01'), 10.9, 3.6, 7.2, 1.6]]),
   '3.02': () => fixed(CLK[0], CLK[1], 1.1),
   '3.03': () => { const d = dur('3.03'); return keys([[0, 19.5, 3.4, 5.4, 1.7], [0.08, 19.0, 3.4, 5.4, 1.7], [0.34, 4.2, 2.9, 5.6, 1.7], [0.5, 3.2, 2.85, 5.5, 1.7], [d, 3.0, 2.8, 5.0, 1.7]]); },
@@ -881,7 +881,7 @@ window.renderAbs = renderAbs;
 // ================================================================== readable text (readcheck) and sound cues
 const READ = {      // shots where a sign is meant to be read: id -> text ids
   '1.09': ['fajr'], '2.02': ['dhuhr'], '2.09': ['asr'], '2.16': ['maghrib'], '2.22': ['later'], '2.23': ['later', 'open24', 'next'], '3.01': ['later', 'open24', 'next'],
-  '5.07': ['isha'], '6.05': ['fajr'], '6.06': ['fajr'], '6.07': ['title'],
+  '5.07': ['isha'], '3.10': ['next'], '6.05': ['fajr'], '6.06': ['fajr'], '6.07': ['title'],
 };
 const NAMEC = { isha: 'isha.name', fajr: 'fajr.name', dhuhr: 'dhuhr.name', asr: 'asr.name', maghrib: 'maghrib.name', later: 'later', open24: 'open24', next: 'next', title: 'title.3' };
 function textsAbs(T) {
@@ -890,8 +890,8 @@ function textsAbs(T) {
   const s = shotAt(T), want = READ[s.id] || [];
   for (const sg of ST.signs) {
     if (!sg.name) continue;
-    const st = circuit(NAMEC[sg.id] || sg.id, t, sg.tubes[0]);
-    if ((st.p ?? 0) < 0.5) continue;
+    const lit = dt => (circuit(NAMEC[sg.id] || sg.id, t - dt, sg.tubes[0]).p ?? 0) >= 0.5;
+    if (!(lit(0) && lit(0.1))) continue;
     const [x0, y0, x1, y1] = sg.name.bb, a = proj(tf, x0, y1), b2 = proj(tf, x1, y0);
     if (b2[0] < 0 || a[0] > W || b2[1] < 0 || a[1] > H) continue;
     out.push({ id: sg.id, text: sg.name.text, x0: a[0], y0: a[1], x1: b2[0], y1: b2[1], ...(want.includes(sg.id) ? {} : { pass: true }) });
