@@ -18,7 +18,7 @@ export const L = {                        // landmarks
   winA: { x0: -12, x1: -2, y0: FLOOR + 4.8, y1: FLOOR + 13.2 }, winB: { x0: 17, x1: 24, y0: FLOOR + 5.2, y1: FLOOR + 12.4 },
   doorAB: { z0: -4.5, z1: .5, h: 11.2 }, doorCA: { z0: 1, z1: 5, h: 11.2 }, doorOut: { x0: 9, x1: 13.5, h: 11.2 },
   matHer: { x: -9.3, z: -8.2 }, matHis: { x: -3.6, z: -8.4 },
-  clock: { x: 2.2, y: FLOOR + 10.2, z: -13.45 }, sink: { x: -26.5, z: -12 }, table: { x: -16.6, z: -9.5 },
+  clock: { x: 2.2, y: FLOOR + 10.2, z: -13.45 }, sink: { x: -26.5, z: -12 }, table: { x: -16.8, z: -2.2 },
   bed: { x: 25.6, z: -7 }, night: { x: 20.6, z: -12.2 }, tv: { x: 29, z: 4.2 }, cushion: { x: 19.6, z: 4.2 }, rug: { x: 16, z: -3.5 },
   stool: { x: -9.3, z: -6.8 }, lamp: { x: -14, z: 5.5 },
 };
@@ -105,7 +105,7 @@ export async function buildSet(scene) {
   const softKey = new THREE.RectAreaLight('#fff6ee', 4, 60, 40); softKey.position.set(-30, 50, 70); softKey.lookAt(-5, 4, 0); scene.add(softKey);
   const softRim = new THREE.RectAreaLight('#e4eeff', 5, 60, 30); softRim.position.set(30, 40, -60); softRim.lookAt(0, 6, -10); scene.add(softRim);
   const lamp = new THREE.PointLight('#ffb36b', 0, 60, 1.6); lamp.position.set(L.lamp.x, FLOOR + 10.5, L.lamp.z); scene.add(lamp);
-  const hall = new THREE.PointLight('#ffc98a', 0, 40, 1.6); hall.position.set(1, FLOOR + 9, -2); scene.add(hall);
+  const hall = new THREE.PointLight('#ffc98a', 0, 40, 1.6); hall.position.set(.5, FLOOR + 13.5, -2.5); scene.add(hall);
   const tvL = new THREE.PointLight('#7fb6ff', 0, 30, 1.8); tvL.position.set(27.5, FLOOR + 4.5, 4.2); scene.add(tvL);
   const amb1 = new THREE.PointLight('#ff2a2a', 0, 70, 1.3), amb2 = new THREE.PointLight('#2a5bff', 0, 70, 1.3); scene.add(amb1, amb2);
   const winGlow = new THREE.RectAreaLight('#ffd7a0', 0, 10, 8.4); winGlow.position.set(-7, FLOOR + 9, -13.4); winGlow.lookAt(-7, FLOOR + 6, 0); scene.add(winGlow);

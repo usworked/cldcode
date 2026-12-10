@@ -19,6 +19,8 @@ const cocShader = {
       float z = -perspectiveDepthToViewZ(d, near, far);
       float c = clamp(aper * (1.0/focus - 1.0/z), -maxCoc, maxCoc);   // negative = foreground, positive = background (pixels)
       vec3 col = texture2D(tColor, vUv).rgb;
+      if (!(col.r >= 0.) || !(col.g >= 0.) || !(col.b >= 0.) || col.r > 6e4 || col.g > 6e4 || col.b > 6e4) col = vec3(0.);   // NaN/Inf guard (software GL)
+      col = min(col, vec3(40.));
       if (aoAmt > 0.) col *= mix(1., pow(texture2D(tAO, vUv).r, 1.6), aoAmt);
       if (aoDebug > .5) col = vec3(pow(texture2D(tAO, vUv).r, 1.6));
       gl_FragColor = vec4(col, c);

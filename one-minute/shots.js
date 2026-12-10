@@ -64,7 +64,8 @@ export function SHOTS(ctx) {
     const hp = mom.handW(0);
     cam({ pos: hp.clone().add(V(5.2, .9, -3.6)), at: hp.clone().add(V(-.6, -.2, .2)), fov: 30, focus: hp, aper: 220, span: 8 });
   };
-  const boyBed = (o = {}) => boy.pose({ ...pz(null, { hip: [-.05, -.05], sh: [[0, .15], [0, .15]] }), ...BED, face: o.face ?? 'sleep', head: o.head ?? [0, .9, 0], ...o.extra });
+  const boyBed = (o = {}) => boy.pose({ ...pz(null, { hip: [-.05, -.05], sh: [[0, .15], [0, .15]] }), ...BED, face: o.face ?? 'sleep', head: o.head ?? [0, -1.45, 0], ...o.extra });
+  const faceCam = (p, o = {}) => { const h = p.headW(1.2), f = p.world(p.head, 0, 1.2, 1).sub(h).normalize(); return { pos: h.clone().addScaledVector(f, o.dist ?? 6).add(V(o.dx ?? 0, o.up ?? 0, o.dz ?? 0)), at: h.clone().add(V(0, o.atUp ?? 0, 0)), fov: o.fov ?? 30, focus: h.clone().addScaledVector(f, .9), aper: o.aper ?? 200, span: o.span ?? 10 }; };
   const blanket = (overHead, extra = {}) => { const b = PR.blanket; b.position.set(BED.x + .4, FLOOR + 2.0, -.7 + (extra.dz ?? 0)); PR.duvShort.visible = !overHead; PR.duvLong.visible = !!overHead; PR.duvShort.scale.y = PR.duvLong.scale.y = extra.puff ?? 1; };
   const momPray = (pose, o = {}) => mom.pose({ ...pose, ...HER, ...o });
   const boyPray = (pose, o = {}) => boy.pose({ ...pose, ...HIS, kufi: true, ...o });
@@ -75,7 +76,7 @@ export function SHOTS(ctx) {
   // the tasbih: a strand draped from her left hand onto the mat (her left hand is world -x when facing -z, so use the hand nearer his mat: arm 0)
   const strand = (h, n = 33) => {
     const c = h.clone().add(V(.55, 0, 1.15)), pts = [];
-    for (let i = 0; i < n; i++) { const a = PI + .35 + i / (n - 1) * (2 * PI - .7); const x = c.x + Math.cos(a) * 1.55, z = c.z + Math.sin(a) * 1.35; pts.push(V(x, MATF(x, z) + .17, z)); }
+    for (let i = 0; i < n; i++) { const a = .35 + i / (n - 1) * (2 * PI - .7); const x = c.x + Math.cos(a) * 1.55, z = c.z + Math.sin(a) * 1.35; pts.push(V(x, MATF(x, z) + .17, z)); }
     pts[0].y = Math.max(pts[0].y, h.y - .3);
     return pts;
   };
@@ -124,12 +125,12 @@ export function SHOTS(ctx) {
   S(3, 4, 'a bead hits the floor', (lt) => {
     coldLook(); const B = beadFall(); momPray(SUJ, { face: 'peace' });
     const p = B.sim(lt); PR.setBeads([p], null, null);
-    const q = B.sim(.6); cam({ pos: q.clone().add(V(.3, 8.5, .9)), at: q.clone().add(V(0, -.1, 0)), fov: 32, focus: q, aper: 150, span: 8 });
+    const q = B.sim(.6); cam({ pos: q.clone().add(V(.2, 4.6, .6)), at: q.clone().add(V(0, -.1, 0)), fov: 32, focus: q, aper: 150, span: 6 });
   }, { moving: false, ev: [[.06, 'beadfall', { v: 1 }], [.29, 'beadbounce', { v: .6 }], [.45, 'beadbounce', { v: .35 }]] });
   S(4, 5.5, 'rolls to an empty mat', (lt, u) => {
     coldLook(); const B = beadFall(); momPray(SUJ, { face: 'peace' });
     const p = B.sim(1 + lt); PR.setBeads([p], null, null);
-    const q = B.sim(3), edge = V(L.matHis.x - 2, MAT_Y, q.z); cam({ pos: edge.clone().add(V(1.6, .9, 3.4)), at: q.clone().add(V(-1.2, -.1, -.6)), fov: 32, focus: p, focus2: edge.clone().add(V(0, .1, .6)), rack: ss(seg(lt, .8, 1.3)), aper: 130, span: 6 });
+    const q = B.sim(3), edge = V(L.matHis.x - 2, MAT_Y, q.z); cam({ pos: q.clone().add(V(2.4, .75, 2.6)), at: q.clone().add(V(-.5, .05, -.5)), fov: 30, focus: p, focus2: edge.clone().add(V(.1, .1, .3)), rack: ss(seg(lt, .8, 1.3)), aper: 140, span: 6 });
   }, { moving: true, ev: [[0, 'roll', { d: .9, v: .5 }], [.9, 'bead', { v: .4 }]] });
   S(5.5, 6, 'black', () => { ctx.black = true; }, { black: true });
 
@@ -153,19 +154,19 @@ export function SHOTS(ctx) {
     look('predawn', { hall: 420 }); boyBed(); blanket(true);
     const w = seg(la, .25, 1.15), p = V(lerp(-.5, DOOR.x, w), FLOOR, DOOR.z);
     mom.pose({ ...pz(null, w < 1 ? walkPose(w * 2.4 * PI, .4) : {}), ...DOOR, x: p.x, face: blink('softSmile', la, 2) });
-    cam({ pos: [27.6, 4.3, -9.4], pos2: [26.4, 4.5, -8.6], at: [5.5, 6.2, -1.2], fov: 38, focus: [5, 7, -.6], aper: 300, span: 26 }, eio(u));
+    cam({ pos: [27.4, 6.6, -9.8], pos2: [26.2, 6.8, -9.0], at: [5.0, 7.4, -1.0], fov: 36, focus: [4.5, 8, -.6], aper: 260, span: 26 }, eio(u));
   }, { moving: true, ev: [[.4, 'step', { v: .25 }], [.75, 'step', { v: .25 }], [1.1, 'step', { v: .25 }]] });
   S(10, 10.5, 'knock 1', (lt, u, la) => knuckle(la, [0]), { ev: [[0, 'knock', { v: .8 }]] });
   S(10.5, 11, 'the lump', (lt, u, la) => {
     look('predawn', { hall: 420 }); boyBed(); blanket(true); if (la > .1 && la < .25) PR.hump.scale.y *= 1.04;
-    cam({ pos: [18.6, 7.4, -1.8], at: [23.6, 4.2, -7.8], fov: 34, focus: [23.6, 4.6, -7.4], aper: 220, span: 10 });
+    cam({ pos: [16.4, 7.6, 1.8], at: [24.4, 4.2, -7.0], fov: 34, focus: [24.4, 4.8, -6.6], aper: 200, span: 12 });
   }, { ev: [[0, 'knock', { v: .8 }]] });
   S(11, 11.5, 'knock 3', (lt, u, la) => knuckle(la, [0]), { ev: [[0, 'knock', { v: 1.1 }]] });
   S(11.5, 13, 'one finger', (lt, u, la) => {
     look('predawn', { hall: 420 }); blanket(true);
     const r = ss(seg(la, .35, .75));
     boyBed({ face: 'sleep', extra: { sh: [[lerp(0, -95 * D, r), .2], [0, .15]], elbow: [0, .3], finger: r > .6 } });
-    cam({ pos: [18.8, 8.2, -2.6], at: [23.6, 5.4, -7.6], fov: 32, focus: [24.6, 6, -7.8], aper: 220, span: 10 });
+    const hp = boy.handW(0); cam({ pos: hp.clone().add(V(-6.6, 1.6, 6.2)), at: hp.clone().add(V(-.4, -1.2, .2)), fov: 30, focus: hp, aper: 200, span: 12 });
   }, { ev: [[.4, 'rustle', { v: .35 }]] });
   S(13, 14.5, 'her patience, her pain', (lt, u, la) => {
     look('predawn', { hall: 420 });
@@ -194,8 +195,8 @@ export function SHOTS(ctx) {
     const h = mom.headW(1.1); cam({ pos: h.clone().add(V(9.6, 1.4, 2.6)), at: h.clone().add(V(0, -1.2, 0)), fov: 34, focus: h, aper: 200, span: 12 });
   }, { ev: [[.5, 'pain_m', { v: .25 }], [.0, 'tick', { v: .6 }]] });
   S(21, 22, 'he sleeps', (lt, u, la) => {
-    look('predawn'); boyBed({ face: 'sleepOpen', head: [0, .95, 0] }); blanket(false);
-    const h = boy.headW(1.2); cam({ pos: h.clone().add(V(-5.4, 3.2, 3.6)), at: h.clone().add(V(0, -.2, .6)), fov: 30, focus: h.clone().add(V(-.7, .4, 0)), aper: 200, span: 10 });
+    look('predawn'); boyBed({ face: 'sleepOpen', head: [0, -1.45, 0] }); blanket(false);
+    const h = boy.headW(1.2); cam({ pos: h.clone().add(V(4.2, 1.9, .6)), at: h.clone().add(V(0, -.2, 0)), fov: 30, focus: h.clone().add(V(.9, 0, 0)), aper: 200, span: 10 });
   }, { ev: [[.2, 'breath_b', { v: .4 }]] });
   // match cut: her forehead to the mat  ↔  his face into the pillow — same lens, same screen place
   const MC = (h) => ({ pos: h.clone().add(V(-8.4, 1.2, 1.6)), at: h.clone().add(V(0, -.1, 1.4)), fov: 32, focus: h, aper: 180, span: 10 });
@@ -220,11 +221,12 @@ export function SHOTS(ctx) {
     const up = ss(seg(lt, 0, 1.3)); winCard(lt < .25 ? 'dawn' : 'sunrise', -30, lerp(2.2, 6.5, up), 1, '#ffc24a');
   }, { moving: true, ev: [[.2, 'swell', { d: 1.6, v: .7 }]] });
   S(27.5, 29, 'he wakes too late', (lt, u, la) => {
-    look('sunrise', { k: 3.4 }); blanket(false);
-    const lift = ss(seg(la, .2, .45)), turn = ss(seg(la, .55, .85));
-    boyBed({ face: la < .2 ? 'sleep' : la < .55 ? 'alert' : la < .95 ? { ...FACES.alert, lookX: -.8, lookY: -.6 } : 'guilty', head: [-1.1 * lift, .3 + .5 * turn, 0], extra: { sh: [[0, .15], [0, .15]] } });
-    cam({ pos: [17.4, 6.0, -8.4], at: [23.4, 4.4, -10.8], fov: 34, focus: boy.headW(1.2), aper: 200, span: 10 });
-  }, { ev: [[.25, 'rustle', { v: .3 }], [.3, 'gasp_b', { v: .25 }]] });
+    look('sunrise', { k: 3.6 }); blanket(false, { puff: .42, dz: -1.2 });
+    const up = ss(seg(la, .1, .3)), turn = ss(seg(la, .45, .7)) * (1 - ss(seg(la, 1.0, 1.2)));
+    const face = la < .1 ? 'sleep' : la < .45 ? { ...FACES.alert, eye: 1.3 } : la < 1.0 ? { ...FACES.alert, lookX: -.8, lookY: -.5 } : 'guilty';
+    boy.pose({ ...pz('sitFloor', { waist: lerp(-1.2, 0, up), sh: [[20 * D, .15], [20 * D, .15]], elbow: [30 * D, 30 * D] }), x: BED.x, y: FLOOR + 2.0, z: -9.4, ry: 0, ground: true, face, head: [lerp(-.2, .05, up), turn * 1.5, 0] });
+    const h = boy.headW(1.2); cam({ pos: h.clone().add(V(.7, .5, 6.4)), at: h.clone().add(V(0, -.5, 0)), fov: 32, focus: h.clone().add(V(0, 0, .9)), aper: 200, span: 10 });
+  }, { ev: [[.12, 'rustle', { v: .4 }], [.15, 'gasp_b', { v: .3 }]] });
   S(29, 31, 'her salam: right, to his empty mat… then left', (lt, u, la) => {
     look('sunrise', { k: 3.6 });
     const r = ss(seg(la, .3, .55)), l = ss(seg(la, 1.55, 1.8));
@@ -314,7 +316,7 @@ export function SHOTS(ctx) {
   }, { moving: true, ev: [[.3, 'cupclack', { v: 1 }]] });
   S(44, 45, 'she grips the basin', (lt, u, la) => {
     look('noon'); mom.pose({ ...pz(null, { sh: [[45 * D, .25], [45 * D, .25]], elbow: [30 * D, 30 * D], waist: .2 }), ...SINK, z: SINK.z + .2, face: { eye: 0, brow: .9, smile: -.5, open: .15 }, head: [.35, 0, 0] });
-    cam(closeOn(mom, { dist: 7.6, up: -.3, fov: 30, side: .4, push: .8, atUp: -.4 }), u);
+    cam(closeOn(mom, { dist: 5.6, up: .2, fov: 32, side: -1.25, push: .6, atUp: -.5 }), u);
   }, { moving: true, ev: [[.1, 'breath_m', { v: .9 }], [.6, 'breath_m', { v: .7 }]] });
   S(45, 46, 'a pill', (lt, u, la) => {
     look('noon'); const T = V(L.table.x, FLOOR + 3.62, L.table.z);
@@ -339,7 +341,7 @@ export function SHOTS(ctx) {
   }, { ev: [[.05, 'groan_b', { v: .8 }], [.7, 'btn']] });
   S(49.5, 50.5, 'her hand trembles in sujood', (lt, u, la) => {
     look('noon'); const h = sujoodHand(); mom.arms[0].el.rotation.x += (hash(Math.floor(la * 24)) - .5) * .05;
-    cam({ pos: h.clone().add(V(-4.2, 1.8, 4.0)), at: h.clone().add(V(0, -.2, 0)), fov: 30, focus: h, aper: 150, span: 8 });
+    cam({ pos: h.clone().add(V(5.2, 1.7, 5.4)), at: h.clone().add(V(1.0, -.25, .9)), fov: 32, focus: h.clone().add(V(.3, 0, .2)), aper: 150, span: 7 });
   }, { ev: [[0, 'tick', { v: .5 }]] });
   S(50.5, 52, 'the clock runs; whip', (lt, u, la) => {
     look('noon');
@@ -395,7 +397,7 @@ export function SHOTS(ctx) {
   };
   S(59, 61, 'through the window: he plays', (lt, u, la) => {
     look('asr'); kids(la);
-    cam({ pos: [20.8, 11.8, -11.8], pos2: [20.6, 11.2, -13.0], at: [19.6, 2, -27], fov: 34, focus: [19.5, 3, -27], aper: 160, span: 22 }, eio(u));
+    cam({ pos: [20.8, 11.8, -11.8], pos2: [20.6, 11.2, -13.0], at: [19.6, 2, -27], fov: 34, focus: boy.headW(1), aper: 120, span: 22 }, eio(u));
   }, { moving: true, ev: [[.3, 'kick', { v: .35 }], [1.3, 'kick', { v: .3 }], [.8, 'kids_laugh', { v: .35 }]] });
   S(61, 62, 'his foot kicks the ball', (lt, u, la) => {
     look('asr'); kids(la + 1);
@@ -417,11 +419,12 @@ export function SHOTS(ctx) {
     cam(closeOn(mom, { dist: 7.2, up: -.4, fov: 30, side: .5, shake: .05, atUp: -.4 }));
   }, { moving: true, ev: [[0, 'cough_m', { v: 1 }]] });
   S(64.5, 65, 'the cloth: a red speck', () => {
-    look('asr'); const c = V(L.matHer.x - .6, MAT_Y + 4.2, L.matHer.z + 3.5);
+    look('asr');
+    mom.pose({ ...pz('sitChair', { sh: [[38 * D, -.1], [0, .05]], elbow: [80 * D, .2], shYaw: [.5, 0] }), x: L.matHer.x, y: MAT_Y, z: L.matHer.z + 2.9, ry: PI, ground: true, face: 'pain', head: [.5, 0, 0] });
+    const c = mom.handW(0, -.05).add(V(0, .5, 0));
     PR.cloth.visible = true; PR.cloth.position.copy(c); PR.cloth.rotation.set(0, .3, 0);
-    mom.pose({ ...pz('sitChair', { sh: [[50 * D, -.1], [0, .05]], elbow: [70 * D, .2] }), x: L.matHer.x, y: MAT_Y, z: L.matHer.z + 2.9, ry: PI, ground: true });
     PR.stool.visible = true; PR.stool.position.set(L.matHer.x, MAT_Y, L.matHer.z + 2.4);
-    cam({ pos: c.clone().add(V(.9, 5.0, 2.2)), at: c, fov: 28, focus: c, aper: 180, span: 7 });
+    cam({ pos: c.clone().add(V(.6, 4.2, -2.2)), at: c, fov: 28, focus: c, aper: 180, span: 7 });
   }, { ev: [[0, 'sting', { v: .55 }]] });
   S(65, 66, 'she hides it, composes her face', (lt, u, la) => {
     look('asr'); PR.stool.visible = true; PR.stool.position.set(L.matHer.x, MAT_Y, L.matHer.z + 2.4);
@@ -493,7 +496,7 @@ export function SHOTS(ctx) {
     [82, 83, 'M1 second hand', M_clock(22), []], [83, 84, 'M1 her bow, wince', M_ruku, [[.5, 'pain_m', { v: .3 }]]], [84, 85, 'M1 thumb on the remote', M_remote, [[.2, 'remote', { v: .7 }]]],
     [85, 86, 'M1 she sways', M_sway, [[.2, 'breath_m', { v: .6 }]]], [86, 87, 'M1 the sun half gone', M_sun(4.4), []],
     [87, 87.5, 'M2 her sujood', M_sujood, []], [87.5, 88, 'M2 TV', M_tv, []], [88, 88.5, 'M2 beads beside her hand', M_beads, []], [88.5, 89, 'M2 he laughs', M_laugh, [[0, 'laugh_b', { v: .5 }]]],
-    [89, 89.5, 'M2 her eyes closed', M_herEyes, []], [89.5, 90, 'M2 clock', M_clock(31), []], [90, 90.5, 'M2 a quarter of the sun', M_sun(2.4), []], [90.5, 91, 'M2 her face, peaceful', M_peace, []],
+    [89, 89.5, 'M2 her back, still', (lt, u, la) => { look('sunset'); sun(16, 2.6, 1.3, '#ff5a22'); momPray(SUJ, { face: 'peace' }); cam({ ...THESIS, pos: [-8.2, 7.6, 3.4], at: [-8.6, 3.0, -9.0], fov: 34 }); }, []], [89.5, 90, 'M2 clock', M_clock(31), []], [90, 90.5, 'M2 a quarter of the sun', M_sun(2.4), []], [90.5, 91, 'M2 the beads beside her hand', M_beads, []],
     [91, 91.25, 'M3 TV', M_tv, []], [91.25, 91.5, 'M3 sun', M_sun(1.6), []], [91.5, 91.75, 'M3 clock', M_clock(33), []], [91.75, 92, 'M3 her hand', M_hand, []],
     [92, 92.25, 'M3 his eyes', M_tvEyes, []], [92.25, 92.5, 'M3 a bead', M_bead, []], [92.5, 92.75, 'M3 a sliver of sun', M_sun(.8), []], [92.75, 93, 'M3 her hand, still', M_hand, []],
   ];
@@ -534,7 +537,7 @@ export function SHOTS(ctx) {
     look('dusk', { lamp: 30 }); momPray(SUJ, { face: 'peace' });
     const r = ss(seg(la, .1, .8));
     boyPray(pz('julus', { sh: [[lerp(30, 70, r) * D, .05], [30 * D, .05]], elbow: [lerp(55, 20, r) * D, 55 * D], shYaw: [lerp(0, -.6, r), 0], twist: -.35 * r }), { kufi: false, face: { eye: .9, brow: .3 }, head: [.25, .6, 0] });
-    const s = mom.world(mom.torso, 1.4, 2.2, 0); cam({ pos: s.clone().add(V(4.2, 4.6, 6.2)), at: s.clone().add(V(1.2, 0, 0)), fov: 32, focus: s, aper: 180, span: 10 });
+    const s = mom.world(mom.torso, 1.4, 2.2, 0); cam({ pos: [-5.6, 5.4, 2.6], at: [-6.6, 2.2, -8.2], fov: 32, focus: boy.handW(0), aper: 180, span: 12 });
   }, { ev: [[.85, 'cloth', { v: .25 }]] });
   // she tips over, rigid as a toy; the beads scatter
   let SCAT = null;
@@ -554,15 +557,15 @@ export function SHOTS(ctx) {
   S(104, 105, 'his face', (lt, u, la) => {
     look('dusk', { lamp: 30 }); const S2 = scatter(); momFallen(.5 + lt); PR.setBeads(S2.map(s => s(.5 + lt)), null, null);
     boyPray(pz('julus', { sh: [[60 * D, .2], [50 * D, .2]], elbow: [40 * D, 40 * D] }), { kufi: false, face: { ...FACES.shock, lookX: .6, lookY: .5 }, head: [.35, .7, 0] });
-    const e = boy.eyesW(); cam({ pos: e.clone().add(V(2.0, .1, 4.4)), at: e.clone().add(V(0, -.4, 0)), fov: 26, focus: e.clone().add(V(0, 0, .9)), aper: 190, span: 7 });
+    const e = boy.eyesW(); cam({ pos: e.clone().add(V(-3.4, .2, -3.0)), at: e.clone().add(V(0, -.4, 0)), fov: 26, focus: e.clone().add(V(-.6, 0, -.6)), aper: 190, span: 7 });
   }, { ev: [[.15, 'gasp_b', { v: 1 }]] });
   // smash cut: red/blue fragments
   const flash = (red, f) => { const on = f % 4 < 3; set.amb1.intensity = red && on ? 1200 : 0; set.amb2.intensity = !red && on ? 1200 : 0; set.amb1.position.set(-7, 12, -18); set.amb2.position.set(-2, 12, -18); };
   const frags = [
-    ['F his face, red', true, (la) => { boyPray(pz('julus'), { kufi: false, face: 'shock', head: [.2, .5, 0] }); const e = boy.eyesW(); cam({ pos: e.clone().add(V(1.3, 0, 3.8)), at: e, fov: 26, focus: e.clone().add(V(0, 0, .9)), aper: 190, span: 7 }); }],
+    ['F his face, red', true, (la) => { boyPray(pz('julus'), { kufi: false, face: 'shock', head: [.2, .5, 0] }); const e = boy.eyesW(); cam({ pos: e.clone().add(V(-2.8, 0, -2.6)), at: e, fov: 26, focus: e.clone().add(V(-.6, 0, -.6)), aper: 190, span: 7 }); }],
     ['F the doorway', false, () => { cam({ pos: [-3, 6.5, 2], at: [6, 6, -2], fov: 34, focus: [6, 6, -2], aper: 200, span: 12, shake: .2 }); }],
     ['F beads on the floor', true, () => { const S2 = scatter(); PR.setBeads(S2.map(s => s(6)), null, null); cam({ pos: [-6.5, 3.6, -4.5], at: [-6.8, FLOOR, -8], fov: 34, focus: [-6.8, FLOOR, -7.6], aper: 180, span: 8 }); }],
-    ['F her slipper', false, () => { PR.slipper.visible = true; PR.slipper.position.set(-7.2, FLOOR + .5, -2.4); PR.slipper.rotation.set(0, .6, PI / 2); cam({ pos: [-4.4, 3.0, 1.4], at: [-7.2, FLOOR + .4, -2.4], fov: 30, focus: [-7.2, FLOOR + .5, -2.4], aper: 180, span: 8 }); }],
+    ['F her slipper', false, () => { PR.slipper.visible = true; PR.slipper.position.set(-7.2, FLOOR, -2.4); PR.slipper.rotation.set(0, .6, .25); cam({ pos: [-4.4, 3.0, 1.4], at: [-7.2, FLOOR + .4, -2.4], fov: 30, focus: [-7.2, FLOOR + .5, -2.4], aper: 180, span: 8 }); }],
     ['F a stretcher wheel', true, (la) => { PR.wheel.visible = true; const x = lerp(-2, -10, la * 4); PR.wheel.position.set(x, FLOOR + 1.55, -1.5); PR.tire.rotation.z = la * 20; cam({ pos: [-6, 2.4, 3.5], at: [-6, 1.8, -1.5], fov: 34, focus: [-6, 1.8, -1.5], aper: 160, span: 8 }); }],
     ['F his face, crying', false, () => { boyPray(pz('julus', { sh: [[40 * D, .2], [40 * D, .2]], elbow: [60 * D, 60 * D] }), { kufi: false, face: 'cry', head: [.1, .3, 0] }); cam(closeOn(boy, { dist: 5.2, fov: 30, side: .25 })); }],
     ['F the clock', true, () => { clockInsert(41, 9, 6, { dist: 7.4 }); }],
@@ -639,7 +642,7 @@ export function SHOTS(ctx) {
     nightLook({ lamp: 110 }); const d = ss(seg(la, .1, .55));
     boy.pose({ ...pz(null, { sh: [[150 * D, .2], [150 * D, .2]], elbow: [95 * D, 95 * D] }), x: -6.2, y: FLOOR, z: -2.6, ry: PI * .85, ground: true, face: { eye: .7, brow: .6, smile: -.1, lookY: -.3 }, kufi: true });
     boy.kufi.position.y = 2.1 + (1 - d) * .7;
-    const h = boy.headW(1.6); cam({ pos: h.clone().add(V(-1.6, .9, -5.0)), at: h, fov: 30, focus: h, aper: 220, span: 6 });
+    const h = boy.headW(1.4); cam({ pos: h.clone().add(V(-1.0, .3, -6.6)), at: h.clone().add(V(0, -.2, 0)), fov: 30, focus: h, aper: 200, span: 8 });
   }, { ev: [[.3, 'cloth', { v: .4 }]] });
   S(123, 124, 'he lays the beads on her mat', (lt, u, la) => {
     nightLook({ lamp: 110 }); const r = ss(seg(la, 0, .6));

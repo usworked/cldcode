@@ -1,4 +1,5 @@
 one-minute/out/
+one-minute/out_render.log
 one-minute/stills/
-one-minute/frames/
 *.tmp
+__pycache__/

@@ -4,6 +4,7 @@
 //         matches the previous frame (stop-motion holds on twos, black) are copied instead of rendered.
 //   node tools/render.mjs stills  [--mid | t t t …] [--workers 3] [--out DIR]   → review stills (--mid: the middle of every shot)
 //   node tools/render.mjs list                                                   → the shot list
+//   node tools/render.mjs span [--shot N | --scene NAME]                          → prints "from to" in film seconds
 // Run from anywhere; LIB must point at the Lemo-Opuscar library.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
 const LIB = process.env.LIB; if (!LIB) { console.error('set LIB to the library folder'); process.exit(2); }
@@ -22,6 +23,7 @@ const probe = await openDemo(FILM, { q });
 const info = await probe.page.evaluate(() => ({ dur: window.DUR, span: window.SPAN, shots: window.SHOTS }));
 await probe.browser.close();
 
+if (mode === 'span') { console.log(info.span.map(x => +x.toFixed(4)).join(' ')); closeServer(); process.exit(0); }
 if (mode === 'list') {
   for (const s of info.shots) console.log(String(s.n).padStart(3), s.t0.toFixed(2).padStart(7), s.t1.toFixed(2).padStart(7), s.scene.padEnd(8), s.name);
   closeServer(); process.exit(0);
@@ -42,10 +44,11 @@ if (mode === 'stills') {
   let times = args.slice(1).filter(a => /^[0-9.]+$/.test(a) && !['--workers'].includes(args[args.indexOf(a) - 1])).map(Number);
   if (has('--mid')) times = info.shots.map(s => +((s.t0 + s.t1) / 2 - info.span[0]).toFixed(3));
   if (has('--start')) times = info.shots.map(s => +(s.t0 - info.span[0] + .02).toFixed(3));
+  if (opt('--shots')) { const want = opt('--shots').split(',').map(Number); times = info.shots.filter(s => want.includes(s.n)).map(s => +((s.t0 + s.t1) / 2 - info.span[0]).toFixed(3)); }
   const t0 = Date.now();
   await pool(times, async (page, t) => {
     await page.evaluate(t => window.render(t), t);
-    const name = has('--mid') || has('--start') ? `s_${String(info.shots.find(s => s.t0 - info.span[0] <= t + 1e-6 && s.t1 - info.span[0] > t).n).padStart(3, '0')}.jpg` : `t_${t}.jpg`;
+    const name = has('--mid') || has('--start') || opt('--shots') ? `s_${String(info.shots.find(s => s.t0 - info.span[0] <= t + 1e-6 && s.t1 - info.span[0] > t).n).padStart(3, '0')}.jpg` : `t_${t}.jpg`;
     await page.screenshot({ path: path.join(out, name), type: 'jpeg', quality: 90 });
   });
   console.log('stills', times.length, ((Date.now() - t0) / 1000).toFixed(0) + 's', out);

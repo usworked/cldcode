@@ -1,0 +1,30 @@
+ONE MINUTE — a Brick Toy film
+Made entirely in code: no video generation, no stock footage, no recorded voices.
+
+PICTURE
+  3D scene, characters, props and animation   built procedurally in code (bricks.js, actors.js, set.js, props.js, shots.js)
+                                              Generic interlocking-brick shapes only; no brand names, logos or trademarked figure designs.
+  Brick geometry/material and post pass       bricks.js and post.js adapted from the Lemo-Opuscar library (MIT),
+                                              © 2026 Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar
+  Rendering pipeline                          Lemo-Opuscar core/render (page server, headless browser, events export) — MIT
+  3D engine                                   three.js — MIT
+  HDRI, desk texture, tea set, desk lamp      Poly Haven, CC0 1.0 (https://polyhaven.com):
+                                              photo_studio_loft_hall (HDRI), american_walnut_veneer (texture),
+                                              tea_set_01, desk_lamp_arm_01 (models)
+
+SOUND
+  Score                                       original, written for this film (audio/score.py)
+  Sampled instruments (CC0 1.0)               VS Chamber Orchestra: Community Edition (Versilian Studios / Sam Gossner),
+                                              https://github.com/sgossner/VSCO-2-CE — strings, horn, timpani, gong
+                                              Versilian Community Sample Library (Versilian Studios),
+                                              https://github.com/sgossner/VCSL — glockenspiel, hand chimes, harp, frame drum, bass drum
+  Sampler                                     Lemo-Opuscar core/audio/sampler.py — MIT
+  Music box, drones                           synthesized in code (audio/foley.py, audio/score.py)
+  Foley and ambience                          synthesized in code (audio/foley.py, mix.py; helpers from Lemo-Opuscar core/audio/sfx.py — MIT)
+  Vocal sounds (hums, breaths, sighs, cough,  synthesized in code by formant synthesis (audio/voice.py). No speech, no TTS, no recordings.
+    gasp, sobs, laughter)
+
+TYPE
+  None. The film has no titles, subtitles or on-screen text.
+
+The person who publishes this film is responsible for the materials used in it.

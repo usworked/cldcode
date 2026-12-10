@@ -118,7 +118,7 @@ export function makeProps(scene) {
   const knob = mesh(sphereGeo(.25), COL.yellow); knob.position.set(3.8, 5.4, .4); door.add(knob);
   door.position.set(L.doorOut.x0 + .05, FLOOR, -14.5); scene.add(door); P.door = shadow(door);
   // window pane for the boy's room (the ball hits it)
-  P.pane = new THREE.Mesh(new THREE.PlaneGeometry(L.winB.x1 - L.winB.x0 - .4, L.winB.y1 - L.winB.y0 - .2), new THREE.MeshPhysicalMaterial({ color: '#dfefff', transparent: true, opacity: .1, roughness: .03, clearcoat: 1, metalness: 0 }));
+  P.pane = new THREE.Mesh(new THREE.PlaneGeometry(L.winB.x1 - L.winB.x0 - .4, L.winB.y1 - L.winB.y0 - .2), new THREE.MeshPhysicalMaterial({ color: '#dfefff', transparent: true, opacity: .1, roughness: .03, clearcoat: 1, metalness: 0, depthWrite: false }));
   P.pane.position.set((L.winB.x0 + L.winB.x1) / 2, (L.winB.y0 + L.winB.y1) / 2, -14.4); scene.add(P.pane);
   // duvet: a puffy rounded cover in two lengths (to the shoulders / over the head)
   const bl = G();

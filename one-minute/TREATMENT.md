@@ -279,3 +279,20 @@ None, by request: no title card, no subtitles, no end card. All information is i
 ## 10. Rendering per shot
 
 The page reads `?shot=<n>` or `?scene=<name>` (or `?from=<s>&to=<s>`) and renders only that span; `build.sh --shot 27`, `--scene maghrib` and `--list` drive it, and the audio stems are cut to the same span.
+
+---
+
+## 11. Production notes (what changed between this treatment and the cut)
+
+- **Knock shots**: the knuckle inserts are shot from the boy's room, through the doorway, so the hand is in front and her face behind it. The noon taps land at 39.0 / 39.5 / 40.0 and the finger follows at 40.5–41.5.
+- **Fajr, 32–34**: the peek became two shots: his head round the doorframe seen past her shoulder (32–33), then her smile while he ducks back (33–34).
+- **He wakes too late (27.5–29)**: he sits bolt upright in bed, backlit by the sunrise, looks back at the window, then at us, guilty.
+- **Noon game**: he plays sitting on the rug, not lying on it.
+- **Montage II**: her face can't be seen in prostration, so 89.0 is her still back in the red light and 90.5 is the beads beside her hand.
+- **The shoulder touch (102.5–103.5)** is a two-shot from behind his side of the mats.
+- **Look**: rendered on a CPU-only machine (software WebGL), so frames are drawn at 1× with 4× multisampling, depth of field, ambient occlusion and bloom, instead of the style's 2× supersampling. Light film grain is added at encode.
+- **Sound**: every row of section 8 is in the mix. The vocal stem holds only non-verbal sounds; the mother hums her lullaby at the sink (42.4) and the boy hums it over the final crane (144–150). The score's five hard silences sit at 5.5–6, 72–73.5, 94.5–105, 108–115 and 132–136.
+
+## 12. Compared with the style's demo
+
+The demo (*Rocket from Spare Parts*) is a linear build–collapse–rebuild with a tracking launch and a pull-back reveal. This film differs in structure (flash-forward ring), opening (a still hand and prayer beads, not a brick), camera grammar (locked inserts and hard cuts, an accelerating montage, a single long take), score (an original lullaby with five hard silences, cut dead on a bead) and its last beat (three knocks over black). It shares one idea, the closing scale reveal of the house on the desk, kept because it lands the film's meaning: a small house, an enormous loss.
