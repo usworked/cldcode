@@ -1,0 +1,7 @@
+renders/
+stems/_*_raw.wav
+tools/bin/
+__pycache__/
+*.lock
+stems/*.wav
+audio/voice/*.wav

@@ -1,0 +1,547 @@
+{
+ "1.01": {
+  "scene": 1,
+  "what": "puddle macro: the clock strikes in the reflection",
+  "status": "pending",
+  "version": 3,
+  "notes": [],
+  "rendered": "2026-12-10 03:36:42",
+  "file": "renders/shots/1.01.mp4"
+ },
+ "1.02": {
+  "scene": 1,
+  "what": "the clock, 04:59, rain on cold glass",
+  "status": "pending",
+  "version": 3,
+  "notes": [],
+  "rendered": "2026-12-10 03:36:42",
+  "file": "renders/shots/1.02.mp4"
+ },
+ "1.03": {
+  "scene": 1,
+  "what": "59 -> 00",
+  "status": "pending",
+  "version": 3,
+  "notes": [],
+  "rendered": "2026-12-10 03:36:42",
+  "file": "renders/shots/1.03.mp4"
+ },
+ "1.04": {
+  "scene": 1,
+  "what": "the phone alarm",
+  "status": "pending",
+  "version": 3,
+  "notes": [],
+  "rendered": "2026-12-10 03:36:42",
+  "file": "renders/shots/1.04.mp4"
+ },
+ "1.05": {
+  "scene": 1,
+  "what": "his eye, closed",
+  "status": "pending",
+  "version": 3,
+  "notes": [],
+  "rendered": "2026-12-10 03:36:42",
+  "file": "renders/shots/1.05.mp4"
+ },
+ "1.06": {
+  "scene": 1,
+  "what": "the FAJR door strikes",
+  "status": "pending",
+  "version": 3,
+  "notes": [],
+  "rendered": "2026-12-10 03:36:42",
+  "file": "renders/shots/1.06.mp4"
+ },
+ "1.07": {
+  "scene": 1,
+  "what": "asleep on the bed sign",
+  "status": "pending",
+  "version": 3,
+  "notes": [],
+  "rendered": "2026-12-10 03:36:42",
+  "file": "renders/shots/1.07.mp4"
+ },
+ "1.08": {
+  "scene": 1,
+  "what": "the hand slams the phone",
+  "status": "pending",
+  "version": 3,
+  "notes": [],
+  "rendered": "2026-12-10 03:36:42",
+  "file": "renders/shots/1.08.mp4"
+ },
+ "1.09": {
+  "scene": 1,
+  "what": "wide: the FAJR door closes",
+  "status": "pending",
+  "version": 3,
+  "notes": [],
+  "rendered": "2026-12-10 03:36:42",
+  "file": "renders/shots/1.09.mp4"
+ },
+ "1.10": {
+  "scene": 1,
+  "what": "an electrode dies",
+  "status": "pending",
+  "version": 3,
+  "notes": [],
+  "rendered": "2026-12-10 03:36:42",
+  "file": "renders/shots/1.10.mp4"
+ },
+ "2.01": {
+  "scene": 2,
+  "what": "clock 12:31",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.02": {
+  "scene": 2,
+  "what": "the DHUHR door strikes",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.03": {
+  "scene": 2,
+  "what": "typing at the desk",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.04": {
+  "scene": 2,
+  "what": "key chaser",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.05": {
+  "scene": 2,
+  "what": "phone +1",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.06": {
+  "scene": 2,
+  "what": "coffee steam",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.07": {
+  "scene": 2,
+  "what": "the DHUHR door closes",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.08": {
+  "scene": 2,
+  "what": "clock 15:47",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.09": {
+  "scene": 2,
+  "what": "the ASR door strikes",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.10": {
+  "scene": 2,
+  "what": "on the couch, the game",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.11": {
+  "scene": 2,
+  "what": "TV pixels",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.12": {
+  "scene": 2,
+  "what": "phone ringing",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.13": {
+  "scene": 2,
+  "what": "phone at his ear",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.14": {
+  "scene": 2,
+  "what": "the ASR door cracks and drains",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.15": {
+  "scene": 2,
+  "what": "clock 18:52",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.16": {
+  "scene": 2,
+  "what": "the MAGHRIB door strikes",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.17": {
+  "scene": 2,
+  "what": "the sun sinks level by level",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.18": {
+  "scene": 2,
+  "what": "he walks away, head down to the phone",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.19": {
+  "scene": 2,
+  "what": "phone light on his face",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.20": {
+  "scene": 2,
+  "what": "the last MAGHRIB level dies",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.21": {
+  "scene": 2,
+  "what": "slow push: he is fading",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.22": {
+  "scene": 2,
+  "what": "LATER strikes",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "2.23": {
+  "scene": 2,
+  "what": "pull back: the city of later",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.01": {
+  "scene": 3,
+  "what": "the pink street at night, rain",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.02": {
+  "scene": 3,
+  "what": "clock 23:41",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.03": {
+  "scene": 3,
+  "what": "whip pan to the ISHA door",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.04": {
+  "scene": 3,
+  "what": "he looks up, crouches",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.05": {
+  "scene": 3,
+  "what": "sneaker splash",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.06": {
+  "scene": 3,
+  "what": "clock 23:42",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.07": {
+  "scene": 3,
+  "what": "puddle-level chase",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.08": {
+  "scene": 3,
+  "what": "breath",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.09": {
+  "scene": 3,
+  "what": "LATER flickers",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.10": {
+  "scene": 3,
+  "what": "lateral truck past the city",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.11": {
+  "scene": 3,
+  "what": "his eye, wide",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.12": {
+  "scene": 3,
+  "what": "montage on the beat",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.13": {
+  "scene": 3,
+  "what": "montage on 8ths",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.14": {
+  "scene": 3,
+  "what": "montage on 8ths and 16ths",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.15": {
+  "scene": 3,
+  "what": "montage on 16ths, smash to the dying door",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "3.16": {
+  "scene": 3,
+  "what": "he stops. Silence",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "4.01": {
+  "scene": 4,
+  "what": "tilt down into the puddle: his reflection",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "4.02": {
+  "scene": 4,
+  "what": "rain on his open hands",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "4.03": {
+  "scene": 4,
+  "what": "wudu in the rain",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "4.04": {
+  "scene": 4,
+  "what": "his tube refills",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "4.05": {
+  "scene": 4,
+  "what": "light runs through him",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "4.06": {
+  "scene": 4,
+  "what": "cold glass. Silence",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.01": {
+  "scene": 5,
+  "what": "takbir: strike = life",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.02": {
+  "scene": 5,
+  "what": "LATER off",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.03": {
+  "scene": 5,
+  "what": "qiyam",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.04": {
+  "scene": 5,
+  "what": "OPEN 24H off",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.05": {
+  "scene": 5,
+  "what": "the phone off",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.06": {
+  "scene": 5,
+  "what": "ruku",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.07": {
+  "scene": 5,
+  "what": "wide: i'tidal, the city goes dark",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.08": {
+  "scene": 5,
+  "what": "match cut: sleep -> sujud",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.09": {
+  "scene": 5,
+  "what": "forehead and ripple",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.10": {
+  "scene": 5,
+  "what": "rise: sujud inside the arch",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.11": {
+  "scene": 5,
+  "what": "sitting",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.12": {
+  "scene": 5,
+  "what": "salam right",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "5.13": {
+  "scene": 5,
+  "what": "salam left, the rain stops",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "6.01": {
+  "scene": 6,
+  "what": "the still puddle: 04:59",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "6.02": {
+  "scene": 6,
+  "what": "his eye, already open",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "6.03": {
+  "scene": 6,
+  "what": "05:00, the buzz",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "6.04": {
+  "scene": 6,
+  "what": "he switches it off, gently",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "6.05": {
+  "scene": 6,
+  "what": "on the mat: the FAJR door stays",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "6.06": {
+  "scene": 6,
+  "what": "pull back and rise: the street at dawn",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ },
+ "6.07": {
+  "scene": 6,
+  "what": "title: FIVE",
+  "status": "not rendered",
+  "version": 0,
+  "notes": []
+ }
+}
