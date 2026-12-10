@@ -21,7 +21,7 @@ node "$HERE/tools/shotlist.mjs" --out "$HERE/shotlist.json" >/dev/null 2>&1 || t
 range() { "$PY" -c "import json,sys; d=json.load(open('$HERE/shotlist.json')); k,i=sys.argv[1],sys.argv[2]; L=d['shots'] if k=='shot' else d['sections']; r=[x for x in L if x['id']==i]; print(r[0]['t0'], r[0]['t1']) if r else sys.exit(1)" "$1" "$2"; }
 FFV=$(ffmpeg -version 2>/dev/null | sed -n '1s/^ffmpeg version n\{0,1\}\([0-9][0-9]*\)\..*/\1/p')
 mux() {   # video audio out
-  if [ -n "$FFV" ] && [ "$FFV" -ge 7 ]; then sh core/render/mux.sh "$1" "$2" "$3" 24 2; else sh "$HERE/tools/master.sh" "$1" "$2" "$3" 24 3; fi
+  if [ -n "$FFV" ] && [ "$FFV" -ge 7 ]; then sh core/render/mux.sh "$1" "$2" "$3" 24 0; else sh "$HERE/tools/master.sh" "$1" "$2" "$3" 24 0; fi
 }
 one() {   # kind id
   K=$1; I=$2; set -- $(range "$K" "$I") || { echo "no $K '$I' (see: sh build.sh --list)"; exit 1; }
