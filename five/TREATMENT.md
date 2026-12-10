@@ -69,15 +69,15 @@ Tempo **112.5 BPM**: beat = 16 frames = 0.5333 s, bar = 2.1333 s, and 8ths (8 fr
 | # | bar:beat | s | Framing / move | What | Why |
 |---|---|---|---|---|---|
 | 2.01 | 4:0–4:1 | 8.53–9.07 | Smash, insert | Clock **12:31** strikes. The beat drops | A new section, a new time |
-| 2.02 | 4:1–5:1 | 9.07–11.20 | Medium on the door, slow push | The **DHUHR** door strikes warm white and holds | Read the name |
-| 2.03 | 5:1–5:3 | 11.20–12.27 | Medium | He types at a laptop sign, with poses switching on 8ths | "After this email" |
+| 2.02 | 4:1–5:1½ | 9.07–11.47 | Medium on the door, slow push | The **DHUHR** door strikes warm white and holds | Read the name |
+| 2.03 | 5:1½–5:3 | 11.47–12.27 | Medium | He types at a laptop sign, with poses switching on 8ths | "After this email" |
 | 2.04 | 5:3–5:3½ | 12.27–12.53 | Insert | A key chaser | Accent |
 | 2.05 | 5:3½–6:0 | 12.53–12.80 | Insert | Phone "+1" pops | Accent |
 | 2.06 | 6:0–6:1 | 12.80–13.33 | Insert | Coffee cup, its steam switching between two circuits | Texture |
 | 2.07 | 6:1–7:0 | 13.33–14.93 | Medium, locked | The DHUHR door closes: glow retreats to the electrodes | Consequence |
 | 2.08 | 7:0–7:1 | 14.93–15.47 | Smash, insert | Clock **15:47** | Repetition |
-| 2.09 | 7:1–8:1 | 15.47–17.60 | Medium on the door | The **ASR** door strikes gold and holds | Read |
-| 2.10 | 8:1–8:3 | 17.60–18.67 | Medium | On the sofa with a controller, button‑mash poses on 8ths, TV pixels chasing | "After this game" |
+| 2.09 | 7:1–8:1½ | 15.47–17.87 | Medium on the door | The **ASR** door strikes gold and holds | Read |
+| 2.10 | 8:1½–8:3 | 17.87–18.67 | Medium | On the sofa with a controller, button‑mash poses on 8ths, TV pixels chasing | "After this game" |
 | 2.11 | 8:3–8:3½ | 18.67–18.93 | Insert | Controller buttons flicker | Accent |
 | 2.12 | 8:3½–9:0 | 18.93–19.20 | Insert | Phone ring arcs | Accent |
 | 2.13 | 9:0–9:1 | 19.20–19.73 | Medium | He stands with the phone at his ear | "After this call" |
@@ -130,8 +130,8 @@ Tempo **112.5 BPM**: beat = 16 frames = 0.5333 s, bar = 2.1333 s, and 8ths (8 fr
 | 5.03 | 29:2–30:2 | 62.93–65.07 | Medium | **Qiyam** | Stillness |
 | 5.04 | 30:2–30:3 | 65.07–65.60 | Insert | OPEN 24H off | |
 | 5.05 | 30:3–31:0 | 65.60–66.13 | Insert | The phone off: clear glass, unlit | |
-| 5.06 | 31:0–31:3 | 66.13–67.73 | Medium | **Ruku** | |
-| 5.07 | 31:3–32:2 | 67.73–69.33 | Wide | **I'tidal**. The rest of the street switches off one sign per beat, leaving only the ISHA door and him | One sign left, and it's a man |
+| 5.06 | 31:0–31:2½ | 66.13–67.47 | Medium | **Ruku** | |
+| 5.07 | 31:2½–32:2 | 67.47–69.33 | Wide | **I'tidal**. The rest of the street switches off one sign per beat, leaving only the ISHA door and him | One sign left, and it's a man |
 | 5.08 | 32:2–33:2 | 69.33–71.47 | **Match cut** at puddle level | Four frames of the hook's sleeping curl, then the **sujud** in the same place and size. His forehead meets its reflection | **Signature shot** |
 | 5.09 | 33:2–34:2 | 71.47–73.60 | Macro | Where his forehead meets the water a ripple ring spreads | "The lowest…" |
 | 5.10 | 34:2–35:2 | 73.60–75.73 | Rise from the reflection | Sujud seen whole, framed inside the ISHA arch on the wall behind him | "…the closest" |
@@ -161,8 +161,8 @@ Tempo **112.5 BPM**: beat = 16 frames = 0.5333 s, bar = 2.1333 s, and 8ths (8 fr
 | L5 | 19.35 | After this call. |
 | L6 | 21.30 | Sunset. After… after. |
 | L7 | 23.95 | I never said no to Allah. I just kept saying… later. |
-| L8 | 28.10 | And later is a city that never closes. |
-| L9 | 31.05 | Night. The last door of the day. |
+| L8 | 28.18 | And later is a city that never closes. |
+| L9 | 31.07 | Night. The last door of the day. |
 | L10 | 35.35 | I'd been running all day. |
 | L11 | 37.95 | Just never toward Him. |
 | L12 | 51.55 | They say prayer is a river, running past your door. |
