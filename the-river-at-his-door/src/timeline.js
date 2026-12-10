@@ -103,7 +103,7 @@ export const SHOTS = [
   [37.00, 'cafeTerrace', { tod: 'afternoon', ev: [[0.3, 'cup']] }],
   [38.00, 'cafePhone', { tod: 'afternoon', screen: { mode: 'game', seed: 5, level: 41, over: true, clock: '16:52' }, tapAt: 0.86, text: 'one more game?', ev: [[0, 'gameover'], [2.15, 'tap']] }],
   [40.50, 'shadowTip', { tod: 'afternoon', shadow: [0.72, 0.8] }],
-  [41.00, 'paperSun', { field: 'cream', sunZ: [-6, 8], ev: [[0, 'whoosh']] }],
+  [41.00, 'paperSun', { field: 'cream', sunZ: [-6, 8], ev: [[0, 'whoosh'], [0.7, 'horn']] }],
   // ===== MAGHRIB =====
   [42.00, 'sunHills', { tod: 'dusk', side: 'west', el: [0.35, 0.25], ev: [[0, 'cut']] }],
   [43.00, 'bridgeCar', { tod: 'dusk', creep: [0, 1.2], ev: [[0, 'idle', 2], [1.2, 'horn']] }],
@@ -191,7 +191,7 @@ SHOTS.push(
   [111.00, 'sujoodTop', { tod: 'night', drain: 0, rise: [2.0, 7.5] }],
   [112.50, 'roofTop', { tod: 'night', rise: [14, 48] }],
   [114.00, 'townTop', { tod: 'night', h: [60, 260], lit: true }],
-  [115.50, 'planet', { rise: true, ev: [[0, 'planet']] }],
+  [115.50, 'planet', { rise: true, ev: [[0, 'planet'], [4.25, 'buzz', 0.25]] }],
   // ===== CODA =====
   [120.00, 'phone', { tod: 'dawn', screen: A('05:12', 'Fajr', { sub: 'Sunrise 05:43' }), buzz: true, drain: 0, dust: 0, ev: [[0, 'buzz', 3.0], [0.02, 'alarm', 3.0]] }],
   [120.50, 'roomWide', { tod: 'dawn', bed: 'made', buzz: true, drain: 0, dust: 0, mat: 'flat', manAt: 'mat', pan: 0.08, emptyBed: true }],
