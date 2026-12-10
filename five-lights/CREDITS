@@ -1,0 +1,18 @@
+FIVE LIGHTS — credits and third-party material
+
+Everything you see and hear in this film was generated from code in this folder:
+  · picture: flat vector drawing on an HTML canvas (src/*.js), one frame per 1/24 s
+  · music, ambience, wordless vocals (calls, hum, breaths, cough, gasp, sob) and sound effects:
+    synthesized with numpy/scipy (audio/lib.py, audio/mix.py); no samples, no recordings, no text-to-speech
+  · no fonts, images, footage, samples, voices or music by anyone else are used in the film
+
+Third-party assets in the film: none.
+
+Tools used to make it (not part of the film):
+  · Lemo-Opuscar style library: "Rhythm Game Show" style guide and render tools (core/render)
+    by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar. Films made with the library need no credit.
+  · Chromium headless via Playwright (rendering), FFmpeg (encoding, muxing),
+    NumPy, SciPy, SoundFile, Pillow (audio synthesis, mastering, contact sheets)
+
+The wordless "call" in the score is an original melodic phrase in a Hijaz-like mode; it is not a recording
+or transcription of any existing call to prayer.
