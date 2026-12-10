@@ -1,3 +1,6 @@
 # render intermediates (rebuilt by build.sh)
 out/
 stills/
+
+# the full-quality master (175 MB) is over GitHub's 100 MB file limit; the web copy is committed instead
+a-river-at-the-door.mp4
