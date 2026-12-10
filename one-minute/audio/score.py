@@ -33,7 +33,7 @@ def shimmer(d, f=1174.7, amp=1.0):
 def score(dur=156.0):
     ev = []; N = int(dur * SR); syn = np.zeros((N, 2))
     E = lambda t, inst, p, d, v, pan=0, g=1: ev.append((t, inst, p, d, v, pan, g))
-    mb = lambda t, m, v=.5, pan=0: add(syn, music_box(m, 2.2, 1), t, v * .55, pan)
+    mb = lambda t, m, v=.5, pan=0: add(syn, music_box(m, 2.2, 1), t, v * .27, pan)
 
     def knockbeat(t, v=.7, acc=1.25):   # the mother's knock as a heartbeat on the frame drum: da · da · DUM
         E(t, 'frame_drum', 'large_muted', None, v * .8, 0); E(t + .5, 'frame_drum', 'large_muted', None, v * .8, 0); E(t + 1.0, 'frame_drum', 'large', None, min(1, v * acc), 0)

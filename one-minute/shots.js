@@ -316,7 +316,7 @@ export function SHOTS(ctx) {
   }, { moving: true, ev: [[.3, 'cupclack', { v: 1 }]] });
   S(44, 45, 'she grips the basin', (lt, u, la) => {
     look('noon'); mom.pose({ ...pz(null, { sh: [[45 * D, .25], [45 * D, .25]], elbow: [30 * D, 30 * D], waist: .2 }), ...SINK, z: SINK.z + .2, face: { eye: 0, brow: .9, smile: -.5, open: .15 }, head: [.35, 0, 0] });
-    cam(closeOn(mom, { dist: 5.6, up: .2, fov: 32, side: -1.25, push: .6, atUp: -.5 }), u);
+    cam(closeOn(mom, { dist: 5.0, up: .3, fov: 34, side: -.6, push: .5, atUp: -.3 }), u);
   }, { moving: true, ev: [[.1, 'breath_m', { v: .9 }], [.6, 'breath_m', { v: .7 }]] });
   S(45, 46, 'a pill', (lt, u, la) => {
     look('noon'); const T = V(L.table.x, FLOOR + 3.62, L.table.z);
@@ -546,16 +546,16 @@ export function SHOTS(ctx) {
     SCAT = pts.map((p, i) => { const a = R() * PI * 2, sp = 4 + R() * 12; return beadSim(p.clone().add(V(0, .05, 0)), V(Math.cos(a) * sp + 3, 6 + R() * 10, Math.sin(a) * sp), 8); });
     return SCAT;
   };
-  const fallAngle = t => { if (t < 0) return 0; const a = .5 * 9 * t * t; if (a < 1.32) return a; const tb = Math.sqrt(2 * 1.32 / 9), d = t - tb; return 1.32 - Math.max(0, Math.sin(d * 14) * .12 * Math.exp(-d * 9)); };
+  const fallAngle = t => { if (t < 0) return 0; const a = .5 * 24 * t * t; if (a < 1.32) return a; const tb = Math.sqrt(2 * 1.32 / 24), d = t - tb; return 1.32 - Math.max(0, Math.sin(d * 14) * .12 * Math.exp(-d * 9)); };
   const momFallen = (t) => { momPray(SUJ, { face: { eye: 0, brow: 0, smile: 0 }, roll: -fallAngle(t), ground: true }); };
   S(103.5, 104, 'she tips over; the beads scatter', (lt, u, la) => {
-    look('dusk', { lamp: 30 }); const S2 = scatter(); momFallen(lt);
-    PR.setBeads(S2.map(s => s(lt)), null, { p: S2[0](lt).clone().add(V(.2, 0, 0)), rz: 1.4 });
+    look('dusk', { lamp: 30 }); const S2 = scatter(); momFallen(lt); const tb = Math.max(0, lt - .33);
+    PR.setBeads(S2.map(s => s(tb)), null, { p: S2[0](tb).clone().add(V(.2, 0, 0)), rz: 1.4 });
     boyPray(pz('julus', { sh: [[70 * D, .05], [30 * D, .05]], elbow: [20 * D, 55 * D], shYaw: [-.6, 0], twist: -.35 }), { kufi: false, face: 'shock', head: [.25, .6, 0] });
     cam({ pos: [-14.6, 3.1, 2.8], at: [-3.2, 3.4, -6.2], fov: 40, focus: [-6.4, 2.8, -7], aper: 200, span: 18, shake: lt > .08 ? .3 : 0 });
-  }, { moving: true, ev: [[.1, 'thud', { v: 1 }], [.12, 'scatter', { v: 1 }]] });
+  }, { moving: true, ev: [[.33, 'thud', { v: 1 }], [.35, 'scatter', { v: 1 }]] });
   S(104, 105, 'his face', (lt, u, la) => {
-    look('dusk', { lamp: 30 }); const S2 = scatter(); momFallen(.5 + lt); PR.setBeads(S2.map(s => s(.5 + lt)), null, null);
+    look('dusk', { lamp: 30 }); const S2 = scatter(); momFallen(.5 + lt); PR.setBeads(S2.map(s => s(.17 + lt)), null, null);
     boyPray(pz('julus', { sh: [[60 * D, .2], [50 * D, .2]], elbow: [40 * D, 40 * D] }), { kufi: false, face: { ...FACES.shock, lookX: .6, lookY: .5 }, head: [.35, .7, 0] });
     const e = boy.eyesW(); cam({ pos: e.clone().add(V(-3.4, .2, -3.0)), at: e.clone().add(V(0, -.4, 0)), fov: 26, focus: e.clone().add(V(-.6, 0, -.6)), aper: 190, span: 7 });
   }, { ev: [[.15, 'gasp_b', { v: 1 }]] });
