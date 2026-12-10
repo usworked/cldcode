@@ -40,7 +40,7 @@ const roomBase = (p, t, W, extra = {}) => {
 };
 const roomLamps = (st, W, extra = []) => {
   const L = [...extra];
-  if (st.phoneGlow) { const p = W.room.P.phone(); L.push([p.x, 0.6, p.z, 0.55]); }
+  if (st.phoneGlow) { const p = st.phoneOnBed ? W.room.P.bedPhone() : W.room.P.phone(); L.push([p.x, 0.6, p.z, 0.3]); }
   if (st.lamp) L.push([-0.77, 0.8, -1.9, 1.5]);
   setLamps(L);
 };
@@ -49,7 +49,7 @@ const look = (pos, lk, fov = 30, o = {}) => ({ pos, look: lk, fov, near: o.near 
 export const KINDS = {
   // ---------------- ROOM ----------------
   phone(p, tl, u, t, W) {
-    const st = roomBase(p, t, W, { buzz: p.buzz === true || (typeof p.buzz === 'number' && u < p.buzz), clockBuzz: false, phoneGlow: true, bed: p.bed || 'sleep' });
+    const st = roomBase(p, t, W, { buzz: p.buzz === true || (typeof p.buzz === 'number' && u < p.buzz), clockBuzz: false, phoneGlow: false, bed: p.bed || 'sleep' });
     if (p.tod === 'dawn') st.bed = t > 119 ? 'made' : 'sleep';
     drawPhone(ph(p, tl, u)); drawClock(p.screen.clock || p.screen.time || '05:12', true, true);
     W.room.update(st, t); roomLamps(st, W);
@@ -77,7 +77,7 @@ export const KINDS = {
     const st = roomBase(p, t, W, { dripPh: c01((p.drip || 0) + u * 0.5 / 1) });
     W.room.update(st, t); roomLamps(st, W, [[-2.0, 1.0, 0.9, 0.8]]);
     const c = W.room.P.tap;
-    return { set: 'room', cam: look(c.clone().add(V3(0.42, 0.06, 0.3)), c.clone().add(V3(0, -0.08, 0)), 28, { near: 0.01, far: 12 }), sh: [c, 0.8], ht: 0.06 };
+    return { set: 'room', cam: look(c.clone().add(V3(0.02, 0.05, 0.3)), c.clone().add(V3(-0.06, -0.035, 0)), 30, { near: 0.01, far: 12 }), sh: [c, 0.6], ht: 0.04 };
   },
   window(p, tl, u, t, W) {
     const st = roomBase(p, t, W, { sun: p.sun !== undefined ? p.sun + 0.15 * u : undefined });
@@ -137,9 +137,9 @@ export const KINDS = {
     }
     st.man = { pose, x: pos.x, z: pos.z, yaw, kufi: !!p.kufi };
     W.room.update(st, t); roomLamps(st, W);
-    if (p.cam === 'side') return { set: 'room', cam: look(V3(2.0, 1.35, -0.3), V3(MAT_C.x - 0.1, 0.45, MAT_C.z), 34), sh: [MAT_C, 1.8], ht: 0.15 };
-    if (p.cam === 'dawn') return { set: 'room', cam: look(V3(1.95, 1.7, 1.35).lerp(V3(1.6, 1.45, 0.9), io(u)), V3(MAT_C.x - 0.15, 0.55, MAT_C.z - 0.35), 32), sh: [MAT_C, 2], ht: 0.15 };
-    return { set: 'room', cam: look(V3(2.25, 1.85, 1.6), V3(MAT_C.x + 0.15, 0.55, MAT_C.z + 0.1), 34), sh: [MAT_C, 2.2], ht: 0.18 };
+    if (p.cam === 'side') return { set: 'room', cam: look(V3(3.1, 1.75, 0.2), V3(MAT_C.x - 0.15, 0.55, MAT_C.z - 0.1), 34), sh: [MAT_C, 2.4], ht: 0.2 };
+    if (p.cam === 'dawn') return { set: 'room', cam: look(V3(2.9, 2.3, 2.3).lerp(V3(2.55, 2.05, 1.9), io(u)), V3(MAT_C.x - 0.25, 0.65, MAT_C.z - 0.45), 32), sh: [MAT_C, 2.4], ht: 0.2 };
+    return { set: 'room', cam: look(V3(3.35, 2.6, 2.95), V3(MAT_C.x - 0.1, 0.72, MAT_C.z - 0.15), 34), sh: [MAT_C, 2.8], ht: 0.22 };
   },
   roomWave(p, tl, u, t, W) {   // the colour comes back, from the mat outward
     const st = roomBase(p, t, W, { bed: 'empty', lamp: true, mat: { mode: 'flat' }, dust: 0 });
@@ -191,11 +191,11 @@ export const KINDS = {
     const st = { tod: p.tod, camTarget: WIN, myWindow: false };
     if (p.ring !== undefined) st.ring = ringAt(t - p.ring);
     W.town.update(st, t);
-    return { set: 'town', cam: look(WIN.clone().add(V3(1.4, 0.5, 4.6)).lerp(WIN.clone().add(V3(1.1, 0.4, 3.8)), u), WIN.clone().add(V3(0.1, 0.1, 0)), 30, { near: 0.1, far: 1400 }), sh: [WIN, 7], ht: 0.25 };
+    return { set: 'town', cam: look(WIN.clone().add(V3(2.6, 1.4, 7.6)).lerp(WIN.clone().add(V3(2.2, 1.2, 6.6)), u), WIN.clone().add(V3(-0.6, 0.3, 0)), 30, { near: 0.1, far: 1400 }), sh: [WIN, 8], ht: 0.25 };
   },
   sunHills(p, tl, u, t, W) {
     const east = p.side !== 'west';
-    const pos = east ? V3(-34, 3.2, -3) : V3(44, 3.2, 4), dir = east ? V3(1, 0.035, -0.08).normalize() : V3(-1, 0.035, 0.1).normalize();
+    const pos = east ? V3(-34, 3.6, -3) : V3(19, 3.6, 1.0), dir = east ? V3(1, 0.06, -0.08).normalize() : V3(-1, 0.06, 0.05).normalize();
     const el = lerp(p.el[0], p.el[1], u);
     const sunPos = pos.clone().addScaledVector(dir, 330); sunPos.y = 18 + el * 30;
     W.town.update({ tod: p.tod, sunPos, sunEl: el, camTarget: pos, boat: false }, t);
@@ -224,10 +224,10 @@ export const KINDS = {
     const k = lerp(p.shadow[0], p.shadow[1], u);
     W.town.update({ tod: p.tod, minShadow: k, camTarget: MINARET }, t);
     const tip = W.town.P.shadowTip(k);
-    return { set: 'town', cam: look(V3(tip.x - 0.5, 4.2, tip.z + 1.6), V3(tip.x + 0.4, 0, tip.z), 34, { near: 0.1, far: 1400 }), sh: [tip, 6], ht: 0.15 };
+    return { set: 'town', cam: look(V3(tip.x - 1.2, 11, tip.z + 0.01), V3(tip.x - 1.2, 0, tip.z), 34, { near: 0.1, far: 1400, up: V3(0.2, 0, -1) }), sh: [tip, 8], ht: 0.2 };
   },
   cafeRing(p, tl, u, t, W) {
-    W.town.update({ tod: p.tod, ring: ringAt(t - p.ring, 40), faithful: t - p.faithful, camTarget: CAFE }, t);
+    W.town.update({ tod: p.tod, ring: ringAt(t - p.ring, 60), faithful: t - p.faithful, camTarget: CAFE }, t);
     return { set: 'town', cam: look(CAFE.clone().add(V3(-9, 9.5, -17)).lerp(CAFE.clone().add(V3(-8, 8.8, -15.5)), u), CAFE.clone().add(V3(0.5, 1.6, -1)), 32, { near: 0.1, far: 1400 }), sh: [CAFE, 16], ht: 0.5 };
   },
   cafePhone(p, tl, u, t, W) {
@@ -242,7 +242,7 @@ export const KINDS = {
     drawPhone({ mode: 'game', seed: 2, level: 41, clock: '16:48' });
     W.town.update({ tod: p.tod, camTarget: CAFE }, t);
     const c = W.town.P.myTable;
-    return { set: 'town', cam: look(c.clone().add(V3(2.8, 1.5, -2.9)).lerp(c.clone().add(V3(2.2, 1.3, -2.4)), io(u)), c.clone().add(V3(-0.45, -0.05, 0)), 30, { near: 0.05, far: 900 }), sh: [c, 4], ht: 0.12 };
+    return { set: 'town', cam: look(c.clone().add(V3(3.6, 2.1, -3.8)).lerp(c.clone().add(V3(3.1, 1.85, -3.3)), io(u)), c.clone().add(V3(-0.5, -0.1, 0)), 30, { near: 0.05, far: 900 }), sh: [c, 4.5], ht: 0.15 };
   },
   bridgeCar(p, tl, u, t, W) {
     const creep = lerp(0, -1.4, sm(seg(tl, p.creep[0], p.creep[1])));
@@ -254,7 +254,7 @@ export const KINDS = {
   brakeLight(p, tl, u, t, W) {
     W.town.update({ tod: p.tod, jam: true, brakePulse: 0.65 + 0.35 * Math.sin(tl * 9), camTarget: V3(BRIDGE_X, 0, -6) }, t);
     const car = W.town.P.myCar.position, L = car.clone().add(V3(0.66, 0.68, 2.08));
-    return { set: 'town', cam: look(L.clone().add(V3(0.45, 0.2, 1.0)), L.clone().add(V3(-0.15, 0, 0)), 30, { near: 0.02, far: 900 }), sh: [L, 2], ht: 0.08 };
+    return { set: 'town', cam: look(L.clone().add(V3(0.7, 0.45, 1.9)), L.clone().add(V3(-0.45, 0.1, 0)), 30, { near: 0.02, far: 900 }), sh: [L, 2.5], ht: 0.08 };
   },
   turnSignal(p, tl, u, t, W) {
     W.town.update({ tod: p.tod, jam: true, blink: Math.floor(tl * 4) % 2 === 0, camTarget: V3(BRIDGE_X, 0, -6) }, t);
@@ -269,11 +269,11 @@ export const KINDS = {
   riverBank(p, tl, u, t, W) {
     W.town.update({ tod: p.tod, camTarget: HOUSE }, t);
     const x = lerp(HOUSE.x + 13, HOUSE.x + 1, io(u) * 0.8 + u * 0.2);
-    return { set: 'town', cam: look(V3(x, 3.4, -1.2), V3(x - 8, 0.9, -10.5), 32, { near: 0.1, far: 1400 }), sh: [V3(x - 6, 0, -8), 12], ht: 0.4 };
+    return { set: 'town', cam: look(V3(x, 2.2, 0.8), V3(x - 8, 0.9, -9.5), 32, { near: 0.1, far: 1400 }), sh: [V3(x - 6, 0, -7), 12], ht: 0.4 };
   },
   waterStep(p, tl, u, t, W) {
     W.town.update({ tod: p.tod, camTarget: STEP }, t);
-    return { set: 'town', cam: look(STEP.clone().add(V3(1.6, 1.05, 1.9)).lerp(STEP.clone().add(V3(1.3, 0.9, 1.6)), u), STEP.clone().add(V3(0, -0.05, 0.6)), 30, { near: 0.05, far: 900 }), sh: [STEP, 4], ht: 0.12 };
+    return { set: 'town', cam: look(STEP.clone().add(V3(3.2, 1.7, 3.9)).lerp(STEP.clone().add(V3(2.8, 1.5, 3.4)), u), STEP.clone().add(V3(0, 0, 0.6)), 32, { near: 0.05, far: 900 }), sh: [STEP, 5], ht: 0.15 };
   },
   houseDoorOut(p, tl, u, t, W) {
     const open = lerp(p.open[0], p.open[1], sm(seg(u, 0.1, 0.8)));
@@ -282,8 +282,8 @@ export const KINDS = {
   },
   riverSurface(p, tl, u, t, W) {
     W.town.update({ tod: p.tod, camTarget: STEP }, t);
-    const c = V3(STEP.x + 2.5 + 1.2 * u, 0.1, zr(STEP.x) - 1.5);
-    return { set: 'town', cam: look(c.clone().add(V3(-0.6, 3.6, 2.2)), c, 34, { near: 0.05, far: 900 }), sh: [c, 6], ht: 0.2 };
+    const c = V3(STEP.x + 0.6 + 0.8 * u, 0.1, STEP.z + 3.2);
+    return { set: 'town', cam: look(c.clone().add(V3(1.2, 2.2, -3.6)), c.clone().add(V3(-0.3, 0, 0.8)), 36, { near: 0.05, far: 900 }), sh: [c, 6], ht: 0.2 };
   },
   houseRiverWide(p, tl, u, t, W) {
     W.town.update({ tod: p.tod, myWindow: false, camTarget: HOUSE }, t);
@@ -301,8 +301,8 @@ export const KINDS = {
   },
   ripple(p, tl, u, t, W) {
     W.town.update({ tod: p.tod, doorOpen: 0.9, myWindow: true, ripple: tl - (p.at || 0), rippleWide: !!p.wide, man: { pose: POSE.crouch, x: STEP.x, z: STEP.z - 0.35, y: 0, yaw: 0 }, camTarget: STEP }, t);
-    const c = STEP.clone().add(V3(0, 0, 0.95));
-    return { set: 'town', cam: look(c.clone().add(V3(0.5, p.wide ? 2.4 : 1.4, 1.0)), c.clone().add(V3(0, 0, 0.15)), 32, { near: 0.05, far: 900 }), sh: [c, 3], ht: 0.1 };
+    const c = STEP.clone().add(V3(0, 0, 1.75));
+    return { set: 'town', cam: look(c.clone().add(V3(0.7, p.wide ? 2.6 : 1.6, 1.6)), c.clone().add(V3(0, 0, -0.1)), 32, { near: 0.05, far: 900 }), sh: [c, 3], ht: 0.1 };
   },
   townWave(p, tl, u, t, W) {
     const r = 6 + 175 * eo(seg(tl, p.wave[0], p.wave[1]));
@@ -323,14 +323,14 @@ export const KINDS = {
   },
   riverDoor(p, tl, u, t, W) {
     W.town.update({ tod: p.tod, myWindow: false, camTarget: STEP, boat: false }, t);
-    return { set: 'town', cam: look(V3(DOOR.x + 6.4, 3.1, 5.6), V3(DOOR.x - 0.3, 0.8, -7.4), 32, { near: 0.1, far: 1400 }), sh: [V3(DOOR.x, 0, -7), 9], ht: 0.3 };
+    return { set: 'town', cam: look(V3(DOOR.x - 3.2, 2.9, 4.6), V3(DOOR.x + 0.6, 0.9, -7.6), 32, { near: 0.1, far: 1400 }), sh: [V3(DOOR.x, 0, -7), 9], ht: 0.3 };
   },
   // ---------------- OFFICE ----------------
   officeDesk(p, tl, u, t, W) {
     drawLaptop({ subject: 'Q3 report — final', cursor: (tl * 0.8) % 1 });
     W.office.update({ tod: 'noon' }, t);
-    const pos = V3(1.95, 1.75, 1.15).lerp(V3(1.55, 1.55, 0.7), io(u) * (p.push || 0.1) * 3);
-    return { set: 'office', cam: look(pos, V3(0.15, 0.95, -1.75), 32), sh: [V3(0, 0, -1.2), 3], ht: 0.25 };
+    const pos = V3(2.7, 2.3, 1.9).lerp(V3(2.3, 2.05, 1.45), io(u) * (p.push || 0.1) * 3);
+    return { set: 'office', cam: look(pos, V3(0.05, 1.0, -1.85), 32), sh: [V3(0, 0, -1.2), 3.2], ht: 0.25 };
   },
   coffee(p, tl, u, t, W) {
     W.office.update({ tod: 'noon', rippleT: tl - (p.ripple || 0) }, t);
@@ -346,7 +346,7 @@ export const KINDS = {
   bag(p, tl, u, t, W) {
     W.office.update({ tod: 'noon' }, t);
     const c = W.office.P.bag;
-    return { set: 'office', cam: look(c.clone().add(V3(0.6, 0.35, 0.55)).lerp(c.clone().add(V3(0.5, 0.3, 0.45)), u), c.clone().add(V3(0, 0.05, 0)), 30, { near: 0.01 }), sh: [c, 1], ht: 0.08 };
+    return { set: 'office', cam: look(c.clone().add(V3(0.35, 0.75, 0.95)).lerp(c.clone().add(V3(0.3, 0.66, 0.82)), u), c.clone().add(V3(0, 0.25, 0)), 30, { near: 0.01 }), sh: [c, 1], ht: 0.08 };
   },
   officeWindow(p, tl, u, t, W) {
     W.office.update({ tod: 'noon', viewRing: p.ring ? c01(u * 1.2) : 0 }, t);
@@ -368,18 +368,18 @@ export const KINDS = {
     drawPhone(ph(p, tl, u));
     W.dash.update({ sun: 0.3 - 0.2 * u }, t);
     const c = W.dash.P.phone;
-    return { set: 'dash', cam: look(c.clone().add(V3(-0.05, 0.04, 0.33)).lerp(c.clone().add(V3(-0.04, 0.03, 0.28)), u), c.clone(), 28, { near: 0.01 }), sh: [c, 1.2], ht: 0.06 };
+    return { set: 'dash', cam: look(c.clone().add(V3(-0.08, 0.06, 0.46)).lerp(c.clone().add(V3(-0.07, 0.05, 0.4)), u), c.clone().add(V3(0, 0, 0)), 30, { near: 0.01 }), sh: [c, 1.2], ht: 0.06 };
   },
   // ---------------- PLANET ----------------
   planet(p, tl, u, t, W) {
     const T = ll(...HOMETOWN).normalize(), Mk = ll(...MAKKAH).normalize();
-    const mid = T.clone().lerp(Mk, 0.42).normalize();
-    const k = eo(seg(tl, 0, 3.6));
+    const mid = T.clone().lerp(Mk, 0.56).normalize();
+    const k = eo(seg(tl, 0, 3.8));
     const dir = T.clone().lerp(mid, k).normalize();
-    const alt = lerp(0.35, 13.5, Math.pow(k, 1.3));
+    const alt = lerp(0.35, 16, Math.pow(k, 1.3));
     const north = V3(0, 1, 0).sub(dir.clone().multiplyScalar(dir.y)).normalize();
-    const pos = dir.clone().multiplyScalar(R_EARTH + alt).addScaledVector(north, -alt * 0.35 * k);
-    const lk = dir.clone().multiplyScalar(R_EARTH * (1 - 0.1 * k));
+    const pos = dir.clone().multiplyScalar(R_EARTH + alt).addScaledVector(north, -alt * 0.12 * k);
+    const lk = dir.clone().multiplyScalar(R_EARTH * (1 - 0.05 * k));
     const ringT = Math.max(0, (tl - 0.6) * 0.32);
     const ang = Math.acos(T.dot(Mk)); const m = ((ringT - ang) % 0.11 + 0.11) % 0.11;
     W.planet.update({ ringT, ringK: sm(seg(tl, 0.6, 1.4)), townFlash: ringT > ang && m < 0.03 ? 1 - m / 0.03 : 0, night: 1 }, t);

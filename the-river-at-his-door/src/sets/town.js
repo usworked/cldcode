@@ -57,6 +57,7 @@ export function buildTown() {
   // squiggles drifting downstream (+x)
   const squigGeo = (() => { const pts = []; for (let i = 0; i <= 8; i++) pts.push(V3((i - 4) * 0.26, 0, Math.sin(i * 1.5) * 0.14)); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 28, 0.065, 5); })();
   const squigM = new THREE.MeshBasicMaterial({ color: '#FFFFFF' }), moonSquigM = new THREE.MeshBasicMaterial({ color: '#FFE38A' });
+  const MOONPATH = Array.from({ length: 14 }, (_, i) => { const m = new THREE.Mesh(squigGeo, moonSquigM); m.userData.noOutline = true; W.add(m); return { m, i, ph: hash(i * 9.1) }; });
   const GLINTS = Array.from({ length: 150 }, (_, i) => { const m = new THREE.Mesh(squigGeo, squigM); m.userData.noOutline = true; W.add(m); return { m, x0: rr(-150, 150), off: rr(-0.85, 0.85), sp: rr(1.2, 2.2), ph: R() }; });
 
   // ---------- trees ----------
@@ -175,7 +176,7 @@ export function buildTown() {
   for (let x = -60; x <= 60; x += 11) for (const sd of [-1, 1]) {
     if (sd > 0 && x > -12 && x < 26) continue;
     const z = zr(x) + sd * (RW + 2.3);
-    if (Math.abs(x - BRIDGE_X) < 6 || Math.abs(x - FB) < 3) continue;
+    if (Math.abs(x - BRIDGE_X) < 6 || Math.abs(x - FB) < 3 || (sd < 0 && Math.abs(x - DOOR.x) < 2.5)) continue;
     S(new THREE.CylinderGeometry(0.08, 0.11, 3.6, 8).translate(0, 1.8, 0), M('#25214A'), x, 0, z);
     const head = S(new THREE.SphereGeometry(0.32, 12, 10), flat('#FFF1D6', { lit: true }), x, 3.75, z);
     LAMPS.push({ p: V3(x, 3.75, z), head: head.material });
@@ -247,9 +248,9 @@ export function buildTown() {
   crescent(mn, 0, BAL + 8.0, 0, 0.45);
   const MIN_TOP = V3(MINARET.x, BAL + 1.9, MINARET.z);
   // Asr: the minaret's shadow stretching across the plaza (a hard purple decal; the real cast shadow is switched off meanwhile)
-  const SH_ANG = -0.42;
+  const SH_ANG = -0.2;
   const minShadow = new THREE.Group(); minShadow.position.set(MINARET.x, 0.095, MINARET.z); minShadow.rotation.y = -SH_ANG; W.add(minShadow);
-  const shM = flat('#C9B6E4', { lit: true, shadow: false, pat: 1, patCol: '#DCCFF0', patScale: 0.6 });
+  const shM = flat('#B39CDB', { lit: true, shadow: false, pat: 1, patCol: '#C9B6E4', patScale: 0.5 });
   const shBody = S(new THREE.PlaneGeometry(1, 2.4).rotateX(-Math.PI / 2).translate(0.5, 0, 0), shM, 0, 0, 0, minShadow); shBody.castShadow = false;
   const shTip = S(new THREE.CircleGeometry(1.2, 20).rotateX(-Math.PI / 2), shM, 0, 0.001, 0, minShadow); shTip.castShadow = false;
   const minMeshes = []; mn.traverse((o) => { if (o.isMesh) minMeshes.push(o); });
@@ -425,6 +426,12 @@ export function buildTown() {
       g.m.position.set(x, 0.125, zr(x) + g.off * RW); g.m.rotation.y = Math.atan2(-(zr(x + 1) - zr(x)), 1);
       g.m.scale.setScalar(Math.max(Math.sin(Math.PI * u), 0.001) * 1.25); g.m.material = isNight ? (hash(g.x0) < 0.5 ? moonSquigM : squigM) : squigM;
     }
+    for (const mp of MOONPATH) {   // the moon's broken reflection, a column of squiggles off his step
+      mp.m.visible = isNight; if (!isNight) continue;
+      const row = mp.i, x = STEP.x + 1.2 + Math.sin(t * 0.9 + mp.ph * 6) * 0.35 + (row % 2 ? 0.5 : -0.4), z = STEP.z + 1.6 + row * 0.62;
+      mp.m.position.set(x, 0.128, z); mp.m.rotation.y = 0.1 * Math.sin(t + mp.ph * 4);
+      mp.m.scale.setScalar(0.9 + 0.35 * Math.sin(t * 1.7 + mp.ph * 9) - row * 0.02);
+    }
     for (const tr of TREES) { tr.c.rotation.z = 0.03 * Math.sin(t * 1.3 + tr.ph); tr.c.rotation.x = 0.015 * Math.sin(t * 1.1 + tr.ph * 2); }
     for (const c of CLOUDS) c.g.position.x = c.x0 + 1.0 * t;
     CLOUDS.forEach((c) => { c.g.visible = !isNight; });
@@ -435,7 +442,7 @@ export function buildTown() {
     // walkers on the promenades
     for (const w of WALKERS) {
       const s = ((w.ph + w.dir * 1.15 * t) % 90 + 90) % 90, x = -45 + s, z = zr(x) + w.bank * (RW + 2.0 + (w.i % 2) * 0.6);
-      walk(w.p, x, z, w.dir > 0 ? 0 : Math.PI, t * 2.8 + w.i); w.p.g.position.y = 0.12; w.p.g.visible = !isNight || w.i < 2;
+      walk(w.p, x, z, w.dir > 0 ? 0 : Math.PI, t * 2.8 + w.i); w.p.g.position.y = 0.12; w.p.g.visible = st.walkers !== false && (!isNight || w.i < 2) && Math.hypot(x - (st.camTarget?.x ?? 999), z - (st.camTarget?.z ?? 999)) > 9;
     }
     // worshippers heading for the mosque door after the call
     for (const f of FAITHFUL) {
@@ -480,16 +487,16 @@ export function buildTown() {
     const ms = st.minShadow;
     minShadow.visible = ms !== undefined;
     for (const m of minMeshes) m.castShadow = ms === undefined;
-    if (ms !== undefined) { const L = lerp(8, 44, ms); shBody.scale.set(L, 1, 1); shTip.position.set(L, 0.001, 0); }
+    if (ms !== undefined) { const L = lerp(8, 27, ms); shBody.scale.set(L, 1, 1); shTip.position.set(L, 0.001, 0); }
     // ripples at the step
     const rt = st.ripple;
     RIPS.forEach((m, i) => {
       const k = (rt ?? -1) - i * 0.16; const on = k > 0 && k < 1.6 && (st.rippleWide || i < 3);
       m.visible = on; if (!on) return;
-      m.position.set(STEP.x + (i % 2 ? 0.25 : -0.2), 0.135, STEP.z + 0.95 + (i % 3) * 0.12);
+      m.position.set(STEP.x + (i % 2 ? 0.3 : -0.25), 0.135, STEP.z + 1.75 + (i % 3) * 0.14);
       m.scale.setScalar(0.05 + (st.rippleWide ? 1.4 : 0.8) * Math.min(1, k / 1.3)); m.material.opacity = 0.95 * (1 - k / 1.6);
     });
   }
-  const P = { shadowTip: (k) => V3(MINARET.x + Math.cos(SH_ANG) * lerp(8, 44, k), 0, MINARET.z + Math.sin(SH_ANG) * lerp(8, 44, k)), minTop: MIN_TOP, cafePhone: cphone.position, tea: tea.position, myTable: myT, myCar: myCar.g, mosqueDoor: MOSQUE_DOOR, step: STEP, door: DOOR, win: WIN, house: HOUSE, ftn: ftn.position, BAL };
+  const P = { shadowTip: (k) => V3(MINARET.x + Math.cos(SH_ANG) * lerp(8, 27, k), 0, MINARET.z + Math.sin(SH_ANG) * lerp(8, 27, k)), minTop: MIN_TOP, cafePhone: cphone.position, tea: tea.position, myTable: myT, myCar: myCar.g, mosqueDoor: MOSQUE_DOOR, step: STEP, door: DOOR, win: WIN, house: HOUSE, ftn: ftn.position, BAL };
   return { scene, update, P, man };
 }

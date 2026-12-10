@@ -102,7 +102,7 @@ function TEXTS(tt) {
 }
 
 window.DUR = +(B - A).toFixed(4);
-window.render = (tt) => renderAt(A + tt);
+window.render = q.has('textcheck') ? () => {} : (tt) => renderAt(A + tt);   // ?textcheck: the reading check needs only TEXTS
 window.EV = EV;
 window.TEXTS = TEXTS;
 window.SHOTS = SHOT_LIST.map((s) => ({ n: s.n, t0: s.t0, t1: s.t1, kind: s.kind }));

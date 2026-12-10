@@ -270,3 +270,22 @@ Mix: voice compressed, about 10 dB above the music by RMS; music ducked under vo
 ## 11. Render per shot or per scene
 
 `timeline.js` is the single source of truth: sections (scenes), shots, narration cues, events. The page reads `?from=&to=` (or `?shot=` / `?scene=`) and renders only that span. `build.sh --shot 24`, `--scene maghrib`, `--per-shot`, `--per-scene`, `--list` render single shots or scenes to their own files with the matching slice of every stem.
+
+## 12. Not the demo again (checked after the treatment)
+
+| | Our demo (*Four Seasons in Pomelo Town*) | This film |
+|---|---|---|
+| Structure | one take, four seasons, no protagonist | 130 shots: hook, five prayers, montage, silence, turn, climax, coda; a small faceless protagonist |
+| Opening | the frame grows open on a spring town | the frame snaps open on a buzzing phone at 05:12 |
+| Signature shot | a tree squats and springs; a season wave | a prayer mat squashes and springs; a wave of colour races out of his room, then a match-cut rise from his prostration to a planet ringed around Makkah |
+| Camera path | one slow orbit, eased | hard cuts, inserts, a top-down rise through four scales |
+| Score shape | F major, a four-chord loop on piano | D, maqam Hijaz → Bayati, a percussion build by subdivision, two silences |
+| Ending | the lit dusk village, an end card, the frame draws in | the river at his door, the title turns from *His* to *Your*, the frame draws in |
+
+Six of six differ in substance; only the closing gesture (the frame drawing in) is the style's own.
+
+## 13. Build notes (what changed from the plan)
+
+- Final length 140 s (the narration's real durations), 60 fps, 1920×1080.
+- Line 3 shows each prayer's name in Arabic in the order the canvas sets mixed-direction text: `DHUHR · 12:52 · الظهر`.
+- Mastering is done in Python (BS.1770 loudness, 4× oversampled true-peak limiter) because this machine's ffmpeg is 6.x and the library's `mux.sh` needs 7+; ffmpeg only muxes.

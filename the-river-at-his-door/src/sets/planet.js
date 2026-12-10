@@ -19,7 +19,7 @@ void main(){
   vec3 c = texture2D(uMap, vUv).rgb;
   float d = dot(n, uSun);
   float night = (1.0 - aaStep(0.0, d)) * uNight;
-  float dawn = aaStep(-0.04, d) * (1.0 - aaStep(0.1, d));
+  float dawn = aaStep(-0.02, d) * (1.0 - aaStep(0.05, d));
   c = mix(c, c * vec3(1.0, 0.72, 0.7) + vec3(0.12, 0.03, 0.02), dawn * 0.7 * uNight);
   float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
   vec3 nc = mix(vec3(0.016, 0.013, 0.058), vec3(0.26, 0.21, 0.6), pow(clamp(lum, 0.0, 1.0), 0.85)) + (c - vec3(lum)) * 0.1;
@@ -36,7 +36,7 @@ void main(){
   float dd = uRingT - ang;
   if (dd > 0.0 && uRingK > 0.0) {
     float m = mod(dd, 0.11);
-    float band = (1.0 - aaStep(0.018, m)) * aaStep(0.0, m);
+    float band = (1.0 - aaStep(0.011, m)) * aaStep(0.0, m);
     float fade = (1.0 - smoothstep(0.55, 1.1, ang)) * uRingK;
     c = mix(c, vec3(1.0, 0.92, 0.6), band * fade * 0.9);
   }
@@ -64,9 +64,6 @@ export async function buildPlanet(url) {
     path(); g.fillStyle = '#7BE0A8'; g.fill('evenodd');
     g.save(); path(); g.clip('evenodd');
     g.fillStyle = '#62CC92'; for (let y = 5; y < H; y += 12) for (let x = (y / 12) % 2 * 6; x < W; x += 12) { g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); }
-    // warm deserts: a band of sand across North Africa and Arabia
-    g.fillStyle = '#FFE08A'; g.beginPath(); g.ellipse(...px(15, 23), 230, 70, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(...px(47, 22), 120, 60, -0.4, 0, 7); g.fill();
-    g.fillStyle = '#FFD054'; for (let y = 5; y < H; y += 12) for (let x = (y / 12) % 2 * 6; x < W; x += 12) { const [lx, ly] = [x / W * 360 - 180, 90 - y / H * 180]; const inA = ((lx - 15) / 32) ** 2 + ((ly - 23) / 9.8) ** 2 < 1, inB = ((lx - 47) / 17) ** 2 + ((ly - 22) / 8.5) ** 2 < 1; if (inA || inB) { g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); } }
     g.restore();
     path(); g.strokeStyle = '#25214A'; g.lineWidth = 3; g.lineJoin = 'round'; g.stroke();
   });
@@ -94,7 +91,7 @@ export async function buildPlanet(url) {
   for (let i = 0; i < 160; i++) { const v = V3(Math.sin(i * 12.9898) * 43758.5453 % 1 - 0.5, Math.sin(i * 78.233) * 12345.678 % 1 - 0.5, Math.sin(i * 39.425) * 9876.54 % 1 - 0.5).normalize().multiplyScalar(140); const st = new THREE.Mesh(new THREE.CircleGeometry(0.18 + (i % 4) * 0.08, 6), new THREE.MeshBasicMaterial({ color: '#FFFFFF' })); st.position.copy(v); st.lookAt(0, 0, 0); st.userData.noOutline = true; stars.add(st); }
   function update(st, t) {
     // the sun: set so his town is in the night and the dawn line approaches from the east
-    const sunLon = st.sunLon ?? -95, sunLat = st.sunLat ?? 20;
+    const sunLon = st.sunLon ?? -132, sunLat = st.sunLat ?? 20;
     mat.uniforms.uSun.value.copy(ll(sunLat, sunLon).normalize());
     mat.uniforms.uRingT.value = st.ringT ?? 0; mat.uniforms.uRingK.value = st.ringK ?? 0; mat.uniforms.uTownFlash.value = st.townFlash ?? 0; mat.uniforms.uNight.value = st.night ?? 1;
   }

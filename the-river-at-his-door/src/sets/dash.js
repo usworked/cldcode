@@ -36,7 +36,7 @@ export function buildDash() {
   const mount = new THREE.Group(); mount.position.set(0.1, 0.92, -0.1); scene.add(mount);
   S(box(0.03, 0.05, 0.05), M('#25214A'), 0, -0.02, 0, mount);
   const ph = new THREE.Group(); ph.position.set(0, 0.03, 0.03); ph.rotation.x = -0.25; mount.add(ph);
-  S(rbox(0.078, 0.158, 0.009, 0.012).rotateX(Math.PI / 2).translate(0, 0.079, 0), flat('#25214A'), 0, -0.079, 0, ph);
+  S(box(0.078, 0.158, 0.009), flat('#25214A'), 0, -0.079, 0, ph);
   S(new THREE.PlaneGeometry(0.07, 0.148), flat('#FFFFFF', { map: phoneTex, mapEmit: true, shadow: false }), 0, 0, 0.0055, ph).castShadow = false;
   // a tiny prayer-bead string hanging from the mirror: a gift he never uses
   const mirror = S(rbox(0.3, 0.08, 0.04, 0.03), M('#B9B4CC'), 0.0, 1.86, -0.62);

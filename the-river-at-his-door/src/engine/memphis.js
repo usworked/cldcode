@@ -165,7 +165,7 @@ void main() {
     float d = length(vWP.xz - uRing.xy);
     float band = aaStep(uRing.z - uRing.w, d) * (1.0 - aaStep(uRing.z, d));
     float edge = aaStep(uRing.z - uRing.w * 0.18, d) * (1.0 - aaStep(uRing.z, d));
-    c = mix(c, uRingCol, band * uRingK * 0.42 + edge * uRingK * 0.4);
+    c = mix(c, uRingCol, band * uRingK * 0.5 + edge * uRingK * 0.55);
   }
   gl_FragColor = vec4(c, 1.0);
 }`;

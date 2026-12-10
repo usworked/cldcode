@@ -34,13 +34,13 @@ export function buildOffice() {
   for (let k = 0; k < 5; k++) S(box(0.01, 0.18, 0.18), M(['#FFD234', '#FF7EB3', '#5CC8FF', '#5EDFB0', '#B9A0FF'][k]), -2.955, 1.35 + (k % 2) * 0.25, 0.8 + k * 0.2);
   // desk facing the window
   const desk = new THREE.Group(); desk.position.set(0.2, 0, -1.55); scene.add(desk);
-  S(box(1.8, 0.05, 0.8), M('#FFFFFF', { pat: 7, patCol: '#5CC8FF', patScale: 0.12 }), 0, 0.73, 0, desk);
+  S(box(1.8, 0.025, 0.8), M('#FFFFFF', { pat: 7, patCol: '#5CC8FF', patScale: 0.12 }), 0, 0.73, 0, desk);
   for (const [lx, lz] of [[-0.85, -0.35], [0.85, -0.35], [-0.85, 0.35], [0.85, 0.35]]) S(box(0.05, 0.73, 0.05), M('#FF5A5F'), lx, 0, lz, desk);
   // laptop: base + screen (tilted back), screen texture
   const lap = new THREE.Group(); lap.position.set(0.05, 0.78, -0.08); desk.add(lap);
   S(rbox(0.36, 0.02, 0.25, 0.02), M('#B9B4CC'), 0, 0, 0, lap);
   const lid = new THREE.Group(); lid.position.set(0, 0.02, -0.12); lid.rotation.x = -0.32; lap.add(lid);
-  S(rbox(0.36, 0.012, 0.24, 0.02).rotateX(Math.PI / 2).translate(0, 0.12, 0), M('#B9B4CC'), 0, 0, -0.006, lid);
+  S(box(0.36, 0.24, 0.012), M('#B9B4CC'), 0, 0, -0.0068, lid);
   S(new THREE.PlaneGeometry(0.33, 0.21), flat('#FFFFFF', { map: laptopTex, mapEmit: true, shadow: false }), 0, 0.122, 0.0005, lid).castShadow = false;
   // mug with coffee (the ring crosses its surface)
   const mug = new THREE.Group(); mug.position.set(0.55, 0.755, 0.05); desk.add(mug);

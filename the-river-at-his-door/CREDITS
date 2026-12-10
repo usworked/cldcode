@@ -1,0 +1,55 @@
+THE RIVER AT HIS DOOR — credits and licences of third-party material
+
+A short film made entirely in code: no generated images, no stock footage, no photographs, no recordings of people.
+Every shape, colour, shadow, pattern, letter and sound is made by the code in this folder; the narration is a synthetic voice.
+The town, the young man, his room and everything in them are fictional.
+
+STYLE AND ENGINE
+- Style: "Memphis Diorama" by EianLu, in Lemo-Opuscar (https://github.com/lemomo-ai/lemo-opuscar). This film follows the
+  style's look and departs from its camera grammar (hard-cut, staccato editing, at the user's direction).
+- src/engine/memphis.js and src/engine/people.js are adapted from the Memphis Diorama demo code (multi-set rendering,
+  texture maps, the call ring, a violet night ramp, shadow fitting and performance changes). The original code is:
+    Copyright (c) 2026 EianLu, Copyright (c) 2026 Lemomo (LemoLab) — MIT License:
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+    documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+    rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+    persons to whom the Software is furnished to do so, subject to the following conditions:
+    The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+    Software.
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+    WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+    COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+    OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+- Rendering and checking tools (called by build.sh, not copied here): Lemo-Opuscar core/ (MIT), three.js r170 (MIT),
+  Playwright headless Chromium (Apache 2.0), ffmpeg (LGPL/GPL), numpy and scipy (BSD), soxr (LGPL), soundfile (BSD).
+
+FONTS (fonts/, each with its licence text)
+- Inter Tight — SIL Open Font License 1.1 (fonts/OFL-intertight.txt)
+- IBM Plex Mono — SIL Open Font License 1.1 (fonts/OFL-ibmplexmono.txt)
+- IBM Plex Sans Arabic — SIL Open Font License 1.1 (fonts/OFL-ibmplexsansarabic.txt)
+
+MAP DATA
+- Natural Earth 1:110m land polygons (public domain), https://www.naturalearthdata.com — coastlines only, no borders.
+  Regional view from the Atlantic to Arabia; China is not in frame. The town's dot is fictional and unlabelled.
+
+VOICE
+- Narration: Kokoro-82M text-to-speech (Apache 2.0) through kokoro-onnx (MIT), offline. The voice is a blend of the
+  Kokoro voices am_onyx, am_michael and am_fenrir (audio/tts.py). It is a synthetic voice, not a recording of a person.
+- Speech check: faster-whisper (MIT) with OpenAI Whisper base.en (MIT).
+
+MUSIC AND SOUND
+- Score composed for this film (audio/score.py), in maqam Hijaz and maqam Bayati on D.
+- Samples (CC0): Versilian Community Sample Library (Versilian Studios): marimba, vibraphone, glockenspiel, hand chimes,
+  frame drum, shaker, suspended cymbal, gran cassa. FreePats project (freepats.zenvoid.org): world percussion (darbuka,
+  claves). Both libraries are CC0 1.0; credit is given with thanks.
+- Synthesised in numpy/scipy (audio/dsp.py, audio/mix.py): the pad, the Rhodes-like piano, the music box, the bass, the
+  call, every ambience bed and every sound effect.
+
+WORDS QUOTED (sources shown on screen)
+- "If a river ran past your door…": Sahih al-Bukhari 528, Sahih Muslim 667.
+- "Whoever comes to Me walking, I come to him running": hadith qudsi, Sahih al-Bukhari 7405 (also Sahih Muslim 2675).
+- The nearness of the servant in prostration: Sahih Muslim 482.
+- "Arihna biha ya Bilal" (give us rest by it, O Bilal): Sunan Abi Dawud 4985.
+- "As-salatu khayrun mina-n-nawm" (prayer is better than sleep): a line of the Fajr call to prayer.
+- "Allahu akbar": the call to prayer.
+Translations and paraphrases are the film's own.

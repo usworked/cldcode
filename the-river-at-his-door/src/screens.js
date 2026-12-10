@@ -55,10 +55,10 @@ export function drawPhone(s) {
       g.fillStyle = s.light ? '#FFF7E6' : '#2C2752'; g.fillRect(0, 0, W, H); status(!s.light);
       g.fillStyle = s.light ? '#8D86C0' : '#8D86C0'; g.font = F(500, 30); g.fillText('Notes to self', W / 2, 150);
       const txt = s.text.slice(0, Math.round(s.text.length * (s.typed ?? 1)));
-      g.font = F(600, 44); const tw = Math.max(g.measureText(s.text).width, 120);
+      let fs = 44; g.font = F(600, fs); while (g.measureText(s.text).width > W - 150 && fs > 26) { fs -= 2; g.font = F(600, fs); } const tw = Math.max(g.measureText(s.text).width, 120);
       const bw = Math.min(tw + 70, W - 60), bx = W - 40 - bw, by = 520;
       g.fillStyle = s.bubble || '#FF5A5F'; rrect(g, bx, by, bw, 100, 50); g.fill();
-      g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.fillText(txt, bx + 35, by + 66); g.textAlign = 'center';
+      g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.fillText(txt, bx + 35, by + 50 + fs * 0.36); g.textAlign = 'center';
       if (s.old) { g.fillStyle = '#4A4468'; rrect(g, 40, 330, 330, 86, 43); g.fill(); g.fillStyle = '#B9A0FF'; g.font = F(500, 34); g.textAlign = 'left'; g.fillText(s.old, 72, 386); g.textAlign = 'center'; }
       g.fillStyle = s.light ? '#E8DDF6' : '#3B3466'; rrect(g, 30, 940, W - 60, 90, 45); g.fill();
       break;
@@ -165,7 +165,7 @@ export function drawLaptop(s) {
 export function makeView(kind) {
   const t = canvasTex(512, 512); t.userData.key = ''; t.userData.kind = kind; return t;
 }
-const SKY = { night: ['#211D45', '#2C2752'], predawn: ['#2E2A5E', '#5A4C8E'], dawn: ['#B6A6E8', '#FFC8A8'], morning: ['#9FDBFF', '#D8F2FF'], noon: ['#7FCBFF', '#BDE8FF'], afternoon: ['#9ED5FF', '#FFE6B8'], dusk: ['#7D5FB8', '#FF9E7A'], evening: ['#3A3170', '#6E4F9A'] };
+const SKY = { night: ['#211D45', '#2C2752'], predawn: ['#2E2A5E', '#8A5E9E'], dawn: ['#B6A6E8', '#FFC8A8'], morning: ['#9FDBFF', '#D8F2FF'], noon: ['#7FCBFF', '#BDE8FF'], afternoon: ['#9ED5FF', '#FFE6B8'], dusk: ['#7D5FB8', '#FF9E7A'], evening: ['#3A3170', '#6E4F9A'] };
 export function drawView(t, s) {
   const key = JSON.stringify(s); if (key === t.userData.key) return; t.userData.key = key;
   const g = t.userData.g, W = 512, H = 512;
