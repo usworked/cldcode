@@ -4,3 +4,4 @@ tests/
 review/
 parts/
 *.lock
+__pycache__/
