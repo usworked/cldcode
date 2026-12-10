@@ -1,0 +1,29 @@
+FIVE DOORS: third-party assets used in the film
+
+Picture
+  Every frame is painted in code (palette-knife impasto renderer adapted from the Lemo-Opuscar
+  library's impasto style engine). No photographs, stock footage or generated images.
+
+Narration voice
+  Kokoro-82M text-to-speech model and voices (voice "am_michael"), by hexgrad, Apache License 2.0:
+  https://huggingface.co/hexgrad/Kokoro-82M
+  ONNX export (kokoro-onnx model-files-v1.0, float32 export credited to Taylor Chu), Apache 2.0:
+  https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+  kokoro-onnx runtime: MIT License.
+  Speech check: faster-whisper (MIT) with the Whisper base.en model (MIT, OpenAI).
+
+Music (original score, audio/score.py). Sampled instruments:
+  VS Chamber Orchestra: Community Edition, Versilian Studios, CC0 1.0
+    (cellos, cello pizzicato and spiccato, contrabass, contrabass pizzicato, violas, viola pizzicato,
+     violins, violin spiccato and tremolo, clarinet, flute, horn, timpani)
+    https://github.com/sgossner/VSCO-2-CE
+  Versilian Community Sample Library, Versilian Studios, CC0 1.0
+    (harp, frame drum, woodblock)
+    https://github.com/sgossner/VCSL
+
+Sound effects and ambience
+  Synthesised procedurally in code (audio/mix.py). No recorded samples.
+
+Type
+  Cormorant Garamond by Christian Thalmann (Catharsis Fonts), SIL Open Font License 1.1 (fonts/OFL.txt):
+  https://github.com/google/fonts/tree/main/ofl/cormorantgaramond
