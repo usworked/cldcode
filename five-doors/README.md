@@ -5,9 +5,10 @@ young Muslim man and the five daily prayers he keeps walking past, until sunset.
 
 | File | What it is |
 |---|---|
-| `five-doors.mp4` | the film, 1920×1080, 24 fps, −14 LUFS, subtitles burned in |
+| `five-doors.mp4` | the film master, 1920×1080, 24 fps, −14 LUFS, subtitles burned in (386 MB, made by `build.sh`, not in git) |
+| `five-doors_web.mp4` | the same film, smaller encode (71 MB), kept in git |
 | `subtitles_en.srt` | the narration as subtitles |
-| `stems/music.wav`, `stems/ambience.wav`, `stems/vocal.wav` | the three audio tracks, separate, aligned at 0 s (48 kHz / 24-bit). Summed, they give the mix |
+| `stems/*.wav` (local) and `stems_flac/*.flac` (in git, lossless) | the three audio tracks: music, ambience (beds + foley) and vocal, aligned at 0 s, 48 kHz / 24-bit. Summed, they give the mix |
 | `poster.jpg` | a still from the film |
 | `TREATMENT.md` | structure, shot list, beat sheet, cue map, sound design |
 | `CREDITS` | third-party assets and licences |
