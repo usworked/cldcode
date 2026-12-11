@@ -28,6 +28,7 @@ while [ $# -gt 0 ]; do
     --per-shot) MODE=pershot ;;
     --picture) MODE=picture ;;
     --sound) MODE=sound ;;
+    --master) MODE=master ;;
     --fps) FPS=$2; shift ;;
     --workers) WK=$2; shift ;;
     --force) FORCE=1 ;;
@@ -69,11 +70,14 @@ sound() {
   "$PY" "$HERE/audio/mix.py"                      # → stems/*.wav, out/master.wav, out/master_nomusic.wav, out/cues.json
   "$PY" "$LIB/core/render/srt.py" "$HERE/out/cues.json" "$HERE/subtitles_en.srt"
 }
-mux() {   # $1 video, $2 audio, $3 out   (H.264 BT.709 limited range, AAC 256k)
-  ffmpeg -y -loglevel error -i "$1" -i "$2" -map 0:v -map 1:a \
-    -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" -c:v libx264 -preset slow -crf 18 -r "$FPS" \
+mux() {   # $1 video, $2 audio, $3 out   (H.264 two-pass ≈4.6 Mbit/s so each film stays under 100 MB; BT.709 limited range; AAC 256k)
+  VF="scale=in_range=tv:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p"
+  P="$HERE/out/x264pass_$(basename "$3" .mp4)"
+  ffmpeg -y -loglevel error -i "$1" -vf "$VF" -c:v libx264 -preset slow -b:v ${VBR:-4600k} -pass 1 -passlogfile "$P" -an -f mp4 /dev/null
+  ffmpeg -y -loglevel error -i "$1" -i "$2" -map 0:v -map 1:a -vf "$VF" -c:v libx264 -preset slow -b:v ${VBR:-4600k} -pass 2 -passlogfile "$P" -r "$FPS" \
     -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
     -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest "$3"
+  rm -f "$P"*
 }
 part() {   # $1 t0, $2 t1, $3 query, $4 name: picture for the span + the matching slice of the masters and of every stem
   render_range "$3" "$HERE/parts/$4_video.mp4"
@@ -95,6 +99,7 @@ case "$MODE" in
   pershot)  for n in $(tl "console.log(T.shots.map(s=>s.n).join(' '))"); do sh "$0" --shot "$n" --fps "$FPS" --workers "$WK"; done; exit 0 ;;
   picture) picture; exit 0 ;;
   sound) sound ;;
+  master) ;;
   all) picture; sound ;;
 esac
 
@@ -107,5 +112,5 @@ for f in "$HERE/$NAME.mp4" "$HERE/${NAME}_no-music.mp4"; do
   echo "· $(basename "$f")"; ffmpeg -hide_banner -nostats -i "$f" -vn -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | head -2
 done
 ffmpeg -hide_banner -nostats -i "$HERE/$NAME.mp4" -vf "blackdetect=d=0.25:pix_th=0.06" -an -f null - 2>&1 | grep -c blackdetect | sed 's/^/· black stretches: /'
-node "$LIB/core/render/readcheck.mjs" "$HERE" > "$HERE/out/readcheck.txt" && echo "· readcheck ok" || { tail -12 "$HERE/out/readcheck.txt"; }
+node "$LIB/core/render/readcheck.mjs" "$HERE" --q textcheck=1 > "$HERE/out/readcheck.txt" && echo "· readcheck ok" || { tail -12 "$HERE/out/readcheck.txt"; }
 echo "done: $HERE/$NAME.mp4"
