@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>The Lamp Keeper</title>
+<style>@font-face{font-family:"Cormorant Garamond";src:url(fonts/CormorantGaramond.ttf);font-weight:300 700}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { W, H, FX, beginFrame, compose, setNow, cam, lamps } from './engine.js';
+import { SH } from './shots.js';
+import { SHOTS, SHOT, SCENES, LINES, TEXT, DUR } from './timeline.js';
+import DURS from './voice/dur.json' with { type: 'json' };
+const out = document.getElementById('c').getContext('2d');
+// optional slice: ?shot=S24  or  ?scene=FIRE  (renders only that part, from its own t=0)
+const q = new URLSearchParams(location.search);
+let T0 = 0, T1 = DUR;
+if (q.get('shot')) { const s = SHOT[q.get('shot')]; T0 = s.t0; T1 = s.t0 + s.d; }
+if (q.get('scene')) { const s = SCENES[q.get('scene')]; T0 = s.t0; T1 = s.t1; }
+window.DUR = +(T1 - T0).toFixed(3);
+const list = Object.values(SHOT);
+const find = t => list.find(s => t >= s.t0 && t < s.t0 + s.d) || list[list.length - 1];
+// narration cues
+const CUES = LINES.map(([id, sh, off]) => { const t0 = SHOT[sh].t0 + off, sp = DURS[id]; return { id, t0, t1: t0 + Math.max(1.8, sp + .6, TEXT[id].replace(/\s/g, '').length / 15 + 1.5 - .3), sp, text: TEXT[id] }; });
+window.CUES = CUES;
+// events: every shot start + shot sound events + narration lines
+const EV = [];
+for (const s of list) { EV.push({ t: s.t0, type: 'shot', id: s.id, scene: s.scene, d: s.d }); for (const [lt, type, gain] of (SH[s.id].ev || [])) EV.push({ t: +(s.t0 + lt).toFixed(3), type, gain: gain ?? 1, shot: s.id }); }
+for (const c of CUES) EV.push({ t: +c.t0.toFixed(3), type: 'line', id: c.id, dur: c.sp });
+window.EV = EV.sort((a, b) => a.t - b.t).filter(e => e.t >= T0 - 1e-6 && e.t < T1).map(e => ({ ...e, t: +(e.t - T0).toFixed(3) }));
+function wrap(ctx, text, max) { const w = text.split(' '), lines = []; let cur = ''; for (const x of w) { const n = cur ? cur + ' ' + x : x; if (ctx.measureText(n).width > max && cur) { lines.push(cur); cur = x; } else cur = n; } lines.push(cur); return lines; }
+function placard(t) {
+  const c = CUES.find(c => t >= c.t0 && t < c.t1); if (!c) return null;
+  const a = Math.min(1, (t - c.t0) / .25), b = Math.min(1, (c.t1 - t) / .2), k = Math.min(a, b);
+  out.save(); out.font = '600 46px "Cormorant Garamond"'; const lines = wrap(out, c.text, 1300); const w = Math.max(...lines.map(l => out.measureText(l).width)) + 140, h = 40 + lines.length * 56;
+  const x = W / 2 - w / 2, y = H - 70 - h + (1 - a) * 30; out.globalAlpha = k;
+  out.fillStyle = 'rgba(30,16,9,.9)'; out.beginPath(); out.roundRect(x, y, w, h, 8); out.fill();
+  out.strokeStyle = '#b8892f'; out.lineWidth = 2; out.beginPath(); out.roundRect(x + 8, y + 8, w - 16, h - 16, 5); out.stroke();
+  out.fillStyle = '#7a2414'; out.fillRect(x + w - 44, y + h / 2 - 12, 24, 24); out.fillStyle = '#e9d6a6'; out.fillRect(x + w - 38, y + h / 2 - 6, 12, 12);
+  out.fillStyle = '#f0e0b8'; out.textAlign = 'center'; out.textBaseline = 'middle'; lines.forEach((l, i) => out.fillText(l, W / 2 - 10, y + 20 + 28 + i * 56));
+  out.restore(); return { id: c.id, text: c.text, x0: x, y0: y, x1: x + w, y1: y + h };
+}
+window.render = t => {
+  const g = t + T0, s = find(g), lt = g - s.t0;
+  FX.flash = 0; FX.fade = 1; setNow(g); cam(960, 540, 1); lamps([]);
+  beginFrame();
+  SH[s.id].f(lt, s.d, g);
+  compose(out);
+  placard(g);
+};
+window.TEXTS = t => { const g = t + T0, c = CUES.find(c => g >= c.t0 && g < c.t1); return c ? [{ id: c.id, text: c.text, x0: 400, y0: 900, x1: 1500, y1: 1050 }] : []; };
+await document.fonts.load('600 46px "Cormorant Garamond"');
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,17 @@
+THE LAMP KEEPER — credits for third-party material
+
+Fonts
+- Cormorant Garamond — Christian Thalmann / Catharsis Fonts, SIL Open Font License 1.1 (fonts/OFL.txt). Source: github.com/google/fonts/tree/main/ofl/cormorantgaramond
+
+Voice
+- Narration synthesised with Kokoro-82M (voice "bm_george") via kokoro-onnx — Apache License 2.0. Source: github.com/thewh1teagle/kokoro-onnx, huggingface.co/hexgrad/Kokoro-82M
+- Speech check: faster-whisper (MIT), Whisper base.en model (MIT)
+
+Music, ambience and sound effects
+- All synthesised in code (mix.py): no samples or recordings.
+
+Picture
+- All drawn in code (engine.js, puppets.js, shots.js): no images, footage or generated imagery.
+
+Tools
+- Lemo-Opuscar library render tools (headless Chromium, frame capture), ffmpeg.
