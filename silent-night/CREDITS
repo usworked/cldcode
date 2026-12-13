@@ -1,0 +1,6 @@
+SILENT NIGHT — a family whodunit, in the mid-century cartoon style
+Made entirely in code (Canvas 2D) with the Lemo-Opuscar library; score, ambience and foley synthesised in mix.py.
+
+Music: "Stille Nacht" (Franz Xaver Gruber, 1818) and "Deck the Halls" (traditional Welsh) — public domain, newly arranged and synthesised.
+Fonts (SIL Open Font License 1.1): Alfa Slab One (JM Solé), Oleo Script (soytutype), Jost (Owen Earl / indestructible type*)
+Narration voice: Kokoro-82M, voice bm_george (Apache 2.0)

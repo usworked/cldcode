@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Silent Night</title>
+<style>@font-face{font-family:"Alfa Slab One";src:url(fonts/AlfaSlabOne-Regular.ttf)}
+@font-face{font-family:"Oleo Script";src:url(fonts/OleoScript-Bold.ttf);font-weight:700}
+@font-face{font-family:"Jost";src:url(fonts/Jost.ttf);font-weight:100 900}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { W, H, C, INK, PAPER, setClock, post, text, shape, P, ink, clamp } from './toon.js';
+import { SH, OV, SHOT, SCENES, LINES, TEXT, DUR } from './shots.js';
+import DURS from './voice/dur.json' with { type: 'json' };
+const out = document.getElementById('c').getContext('2d');
+// optional slice: ?shot=X7  or  ?scene=CHAOS  (renders only that part, from its own t=0)
+const q = new URLSearchParams(location.search);
+let T0 = 0, T1 = DUR;
+if (q.get('shot')) { const s = SHOT[q.get('shot')]; T0 = s.t0; T1 = s.t0 + s.d; }
+if (q.get('scene')) { const s = SCENES[q.get('scene')]; T0 = s.t0; T1 = s.t1; }
+window.DUR = +(T1 - T0).toFixed(3);
+const list = Object.values(SHOT);
+const find = t => list.find(s => t >= s.t0 - 1e-6 && t < s.t0 + s.d - 1e-6) || list[list.length - 1];
+const CUES = LINES.map(([id, sh, off]) => { const t0 = SHOT[sh].t0 + off, sp = DURS[id]; return { id, t0, sp, text: TEXT[id], t1: t0 + Math.max(1.8, sp + .6, TEXT[id].length / 12 + 1) }; });
+CUES.forEach((c, i) => { if (CUES[i + 1]) c.t1 = Math.min(c.t1, CUES[i + 1].t0 - .05); });
+window.CUES = CUES;
+const EV = [];
+for (const s of list) { EV.push({ t: s.t0, type: 'shot', id: s.id, scene: s.scene, d: s.d }); for (const [lt, type] of s.ev) EV.push({ t: +(s.t0 + lt).toFixed(3), type, shot: s.id, scene: s.scene }); }
+for (const c of CUES) EV.push({ t: +c.t0.toFixed(3), type: 'line', id: c.id, dur: c.sp });
+window.EV = EV.sort((a, b) => a.t - b.t).filter(e => e.t >= T0 - 1e-6 && e.t < T1).map(e => ({ ...e, t: +(e.t - T0).toFixed(3) }));
+
+function wrap(ctx, s, max) { const w = s.split(' '), L = []; let cur = ''; for (const x of w) { const n = cur ? cur + ' ' + x : x; if (ctx.measureText(n).width > max && cur) { L.push(cur); cur = x; } else cur = n; } L.push(cur); return L; }
+function caption(t) {
+  const c = CUES.find(c => t >= c.t0 && t < c.t1); if (!c) return null;
+  const a = clamp((t - c.t0) / .12);
+  out.save(); out.font = '500 42px "Jost"'; const L = wrap(out, c.text, 1200); const w = Math.max(...L.map(l => out.measureText(l).width)) + 90, h = 34 + L.length * 54;
+  const x = W / 2 - w / 2, y = H - 64 - h + (1 - a) * 24;
+  out.fillStyle = 'rgba(43,35,32,.35)'; out.fillRect(x + 10, y + 10, w, h);
+  out.fillStyle = PAPER; out.fillRect(x, y, w, h); out.strokeStyle = INK; out.lineWidth = 4; out.strokeRect(x, y, w, h);
+  out.fillStyle = INK; out.textAlign = 'center'; out.textBaseline = 'middle'; L.forEach((l, i) => out.fillText(l, W / 2, y + 17 + 27 + i * 54));
+  out.restore(); return { id: c.id, text: c.text, x0: x, y0: y, x1: x + w, y1: y + h };
+}
+// the rule medallion: numbered disc + slab title; cracks in two when broken
+function medal(m) {
+  const k = m.k, sc = k < 1 ? 1.25 - .25 * k : 1, cx = 960, cy = 230;
+  out.save(); out.translate(cx, cy); out.scale(sc, sc); out.globalAlpha = clamp(k * 3);
+  const half = (side) => { out.save(); if (m.crack) { out.translate(side * m.crack * 40, m.crack * 50); out.rotate(side * m.crack * .25); }
+    out.beginPath(); out.rect(side < 0 ? -1200 : 0, -300, 1200, 600); out.clip();
+    shape(out, P.ell(0, 0, 110, 110), C.tomato, { lw: 7 }); shape(out, P.ell(0, 0, 84, 84), null, { lw: 3 });
+    text(out, String(m.n), 0, 8, { size: 120, fill: C.cream, plate: INK });
+    text(out, m.kicker || 'RULE', 0, -66, { font: 'Oleo Script', weight: 700, size: 26, fill: C.cream, plate: null });
+    out.font = '58px "Alfa Slab One"'; const tw = out.measureText(m.title).width + 70;
+    shape(out, P.rect(-tw / 2, 130, tw, 96), PAPER, { lw: 5 }); text(out, m.title, 0, 180, { size: 58, fill: INK, plate: C.mustard });
+    out.restore(); };
+  half(-1); half(1);
+  if (m.crack) { out.globalAlpha = 1 - m.crack; ink(out, P.line([[0, -130], [14, -40], [-10, 30], [12, 120], [0, 240]]), 8); }
+  out.restore();
+}
+function title(k) {
+  out.save(); out.translate(960, 300); out.scale(k, k);
+  shape(out, P.rect(-640, -120, 1280, 240), PAPER, { lw: 7 });
+  text(out, 'a family whodunit', -250, -92, { font: 'Oleo Script', weight: 700, size: 58, fill: C.berry, plate: INK });
+  text(out, 'SILENT NIGHT', 0, 26, { size: 120, fill: INK, plate: C.mustard, track: 6 });
+  out.restore();
+}
+function iris(v) { if (!v) return; const [x, y, k] = v; out.save(); out.fillStyle = INK; out.beginPath(); out.rect(0, 0, W, H); const ix = (x - 960) * .92 + 960, iy = (y - 600) * .92 + 540; out.moveTo(ix + Math.max(1, k * 1300 + 1), iy); out.arc(ix, iy, Math.max(1, k * 1300 + 1), 0, 6.283); out.fill('evenodd'); out.restore(); }
+
+window.render = t => {
+  const g = t + T0, s = find(g), lt = g - s.t0;
+  Object.assign(OV, { dark: 0, beam: null, flash: 0, med: null, title: null, iris: null, end: false });
+  setClock(g); out.setTransform(1, 0, 0, 1, 0, 0); out.fillStyle = PAPER; out.fillRect(0, 0, W, H);
+  out.save(); SH[s.id](out, lt); out.restore(); out.setTransform(1, 0, 0, 1, 0, 0);
+  if (OV.med) medal(OV.med);
+  if (OV.title) title(OV.title.k);
+  post(out, OV);
+  iris(OV.iris);
+  caption(g); if (OV.end) { out.fillStyle = INK; out.fillRect(0, 0, W, H); }
+};
+window.TEXTS = t => { const g = t + T0, c = CUES.find(c => g >= c.t0 && g < c.t1); return c ? [{ id: c.id, text: c.text, x0: 360, y0: 860, x1: 1560, y1: 1040 }] : []; };
+await Promise.all([document.fonts.load('80px "Alfa Slab One"'), document.fonts.load('700 60px "Oleo Script"'), document.fonts.load('500 42px "Jost"')]);
+window.READY = true;
+</script></body></html>
