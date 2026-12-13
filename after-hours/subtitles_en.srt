@@ -1,0 +1,52 @@
+1
+00:00:06,000 --> 00:00:10,150
+This is Yusuf. He is nine. He is not afraid.
+
+2
+00:00:10,200 --> 00:00:15,250
+His father cleans this building at night. Yusuf waits at desk 40.
+
+3
+00:00:15,300 --> 00:00:18,550
+Rule one. Stay at the desk.
+
+4
+00:00:20,300 --> 00:00:24,217
+Rule two. Never touch the elevator.
+
+5
+00:00:25,300 --> 00:00:30,217
+Rule three. If the lights go out, count to ten.
+
+6
+00:00:30,300 --> 00:00:34,133
+Yusuf thinks he wants to be brave.
+
+7
+00:00:37,600 --> 00:00:40,183
+Rule one is broken.
+
+8
+00:00:43,100 --> 00:00:45,683
+Rule two is broken.
+
+9
+00:00:50,200 --> 00:00:52,117
+Rule three.
+
+10
+00:00:55,600 --> 00:01:00,250
+What Yusuf really wanted was never to be brave.
+
+11
+00:01:00,300 --> 00:01:02,950
+He wanted not to be alone.
+
+12
+00:01:03,000 --> 00:01:06,150
+And his father had been looking for him too.
+
+13
+00:01:06,200 --> 00:01:09,950
+Rule four. Nobody is brave alone.
+

@@ -1,0 +1,5 @@
+AFTER HOURS — a mid-century cartoon in 14 five-second blocks
+Made entirely in code (Canvas 2D) with the Lemo-Opuscar library; score, ambience and foley synthesised in mix.py.
+
+Fonts (SIL Open Font License 1.1): Alfa Slab One (JM Solé), Oleo Script (soytutype), Jost (Owen Earl / indestructible type*)
+Narration voice: Kokoro-82M, voice am_michael (Apache 2.0)

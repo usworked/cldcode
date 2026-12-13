@@ -1,0 +1,80 @@
+[
+ {
+  "id": "L01",
+  "text": "This is Yusuf. He is nine. He is not afraid.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L02",
+  "text": "His father cleans this building at night. Yusuf waits at desk forty.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L03",
+  "text": "Rule one. Stay at the desk.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L04",
+  "text": "Rule two. Never touch the elevator.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L05",
+  "text": "Rule three. If the lights go out, count to ten.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L06",
+  "text": "Yusuf thinks he wants to be brave.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L07",
+  "text": "Rule one is broken.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L08",
+  "text": "Rule two is broken.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L09",
+  "text": "Rule three.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L10",
+  "text": "What Yusuf really wanted was never to be brave.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L11",
+  "text": "He wanted not to be alone.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L12",
+  "text": "And his father had been looking for him too.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "L13",
+  "text": "Rule four. Nobody is brave alone.",
+  "voice": "am_michael",
+  "speed": 1.0
+ }
+]
