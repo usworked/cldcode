@@ -1,0 +1,6 @@
+out/
+music/*.wav
+*.mp4
+fonts/*.ttf
+voices/.cache/
+stills/

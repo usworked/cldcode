@@ -1,0 +1,210 @@
+[
+ {
+  "id": "a_fraud",
+  "text": "Fraud? I'm a humble garment salesman, baby. And I paid you more than we agreed.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-6%",
+  "say": "Fraud? I'm a humble, garment, salesman, baby. And I paid you more than we agreed.",
+  "asr": "Fraud? I'm a humble garment salesman, baby. And I paid you more than we agreed."
+ },
+ {
+  "id": "d_believe",
+  "text": "I don't believe you.",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-12%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "d_ready",
+  "text": "Whenever you're ready.",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-10%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "a_uncle",
+  "text": "If I'm wrong about this, Uncle, I promise you, I will sing any Frank Sinatra song you want. My way, your way, any which way.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "+8%",
+  "pitch": "+3Hz",
+  "asr": "If I am wrong about this, Uncle, I promise you, I will sing any Frank Sinatra song you want. My way, your way, any which way."
+ },
+ {
+  "id": "d_again",
+  "text": "Again.",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-10%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "d_need",
+  "text": "You need something from this man.",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-10%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "d_no",
+  "text": "What happens if he says no?",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-12%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "d_tangible",
+  "text": "Use something real. Something you can touch.",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-10%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "a_cool",
+  "text": "Cool against her bare skin, even in this heat. A synthetic could never.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-2%"
+ },
+ {
+  "id": "a_selvedge",
+  "text": "Irregular selvedges. Made on a hand loom, by delicate hands.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-12%",
+  "pitch": "-2Hz",
+  "asr": "Irregular selvages. Made on a hand loom, by delicate hands."
+ },
+ {
+  "id": "a_surat",
+  "text": "My mother sold cloth for thirty years in Surat. Even now, all the suppliers know our family name there.",
+  "asr": "My mother sold cloth for 30 years in Surat. Even now, all the suppliers know our family name there.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-16%",
+  "pitch": "-4Hz",
+  "say": "My mother sold cloth for thirty years in Surat. Even now, all the suppliers know our family name there."
+ },
+ {
+  "id": "d_interesting",
+  "text": "That's interesting. Do that again.",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-14%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "d_mother",
+  "text": "Think about your mother.",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-14%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "a_surat2",
+  "text": "My mother sold cloth for thirty years in Surat.",
+  "asr": "My mother sold cloth for 30 years in Surat.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-22%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "d_fight",
+  "text": "Don't fight it.",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-16%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "a_surat3",
+  "text": "My mother. Thirty years.",
+  "asr": "My mother. 30 years.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-30%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "a_getit",
+  "text": "Did we get it?",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-20%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "d_moveon",
+  "text": "Let's move on.",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-10%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "a_hundo",
+  "text": "And you earned every last hundo.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-8%",
+  "say": "And you earned every last hun dough."
+ },
+ {
+  "id": "a_andthen",
+  "text": "And then some.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-20%",
+  "pitch": "-4Hz",
+  "say": "And then, some."
+ },
+ {
+  "id": "a_skirt",
+  "text": "So can I get that skirt back?",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-18%",
+  "pitch": "-5Hz"
+ },
+ {
+  "id": "a_fraud2",
+  "text": "Fraud? I'm a humble garment salesman, baby. And I paid you more than we agreed.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-16%",
+  "pitch": "-6Hz",
+  "say": "Fraud? I'm a humble, garment, salesman, baby. And I paid you more, than we agreed.",
+  "asr": "Fraud? I'm a humble garment salesman, baby. And I paid you more than we agreed."
+ },
+ {
+  "id": "a_ask",
+  "text": "Can I ask you something?",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-14%",
+  "pitch": "-5Hz"
+ },
+ {
+  "id": "a_howmany",
+  "text": "How many people have you seen for this part?",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-14%",
+  "pitch": "-5Hz"
+ },
+ {
+  "id": "a_close",
+  "text": "Am I even close?",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-22%",
+  "pitch": "-7Hz"
+ },
+ {
+  "id": "a_salaam",
+  "text": "Assalamualaikum, Ammi.",
+  "asr": "Aslamu alaikum, ammi.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-4%",
+  "pitch": "+4Hz"
+ },
+ {
+  "id": "a_hogaya",
+  "text": "Haan, Ammi. Ho gaya.",
+  "asr": "Huh, I'm me. Oh, yeah.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-8%",
+  "pitch": "+4Hz"
+ },
+ {
+  "id": "a_bara",
+  "text": "Haan. Bohat bara role hai.",
+  "asr": "Ha, bohat bara roll hai.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-10%",
+  "pitch": "+3Hz"
+ }
+]

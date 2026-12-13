@@ -1,0 +1,13 @@
+ONE MORE TAKE — third-party assets
+
+Fonts (SIL Open Font License 1.1, Google Fonts, self-hosted in fonts/):
+  Alfa Slab One, Oleo Script, Jost (licence texts in fonts/OFL-*.txt)
+
+Voices: Microsoft Edge neural text-to-speech via edge-tts (github.com/rany2/edge-tts, GPL-3.0 tool);
+  voices en-IN-PrabhatNeural (the actor) and en-GB-RyanNeural (the "director"). Synthetic speech, generated for this film.
+Speech check: faster-whisper (MIT), OpenAI Whisper base.en model (MIT).
+
+Music: original score written for this film, played with sampled instruments:
+  Samples (CC0): Karoryfer Samples / sfzinstruments, VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)
+
+Foley and ambience: synthesized procedurally (core/audio/sfx.py). Drawing engine adapted from the Mid-century Cartoon style (Lemo-Opuscar library).
