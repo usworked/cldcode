@@ -1,0 +1,2 @@
+# EIGHT TARGETS
+Self-defence class card, 94 s. Meena teaches a group of women the eight targets for kicks and knees (eyes, nose, throat, solar plexus, groin, knee, shin, instep). Her boyfriend Arjun is the volunteer. Each strike stops 22 px short of him and lands as a starburst. The groin knee gets extra angles: a low shot and a diagram showing the hip drive. Ending: he faints from nerves without being touched, and she giggles with pursed lips.

@@ -1,0 +1,79 @@
+[
+ {
+  "id": "intro",
+  "text": "Ladies, today we learn eight targets. And this is my volunteer.",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-4%"
+ },
+ {
+  "id": "bf1",
+  "text": "Please be gentle.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-8%",
+  "pitch": "+6Hz"
+ },
+ {
+  "id": "t1",
+  "text": "One. The eyes. Hand on his face, fingers to the eyes.",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-6%"
+ },
+ {
+  "id": "t2",
+  "text": "Two. The nose. Heel of the palm, drive it up.",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-6%",
+  "asr": "2. The nose. Heal of the palm. Drive it up."
+ },
+ {
+  "id": "t3",
+  "text": "Three. The throat. Edge of the hand.",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-6%"
+ },
+ {
+  "id": "t4",
+  "text": "Four. The solar plexus. Elbow in.",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-6%"
+ },
+ {
+  "id": "t5",
+  "text": "Five. The groin. Hold the shoulders, and drive the knee up.",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-14%",
+  "say": "Five. The groin. Hold the shoulders, and drive the knee up."
+ },
+ {
+  "id": "t6",
+  "text": "Six. The knee. Kick from the side.",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-6%"
+ },
+ {
+  "id": "t7",
+  "text": "Seven. The shin. Snap it.",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-6%"
+ },
+ {
+  "id": "t8",
+  "text": "Eight. The instep. Stomp, and run.",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-6%",
+  "say": "Eight. The instep. Stomp! And run."
+ },
+ {
+  "id": "end",
+  "text": "In practice, stop short. Out there, don't.",
+  "voice": "en-IN-NeerjaNeural",
+  "rate": "-6%"
+ },
+ {
+  "id": "bf2",
+  "text": "I'm fine. I'm totally fine.",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-4%",
+  "pitch": "+6Hz"
+ }
+]
