@@ -1,0 +1,16 @@
+Friday Shoes — credits
+
+Picture: drawn entirely in code (HTML canvas + WebGL), no photos or footage. The palette and the man's look
+carry over from the earlier film 11:50 in this repository.
+
+Font
+- Anton — The Anton Project Authors, SIL Open Font License 1.1 (fonts/OFL-Anton.txt).
+  Source: github.com/google/fonts/tree/main/ofl/anton
+
+Music and sound
+- Original score and all foley synthesized in code (numpy/scipy); no samples, no third-party recordings.
+
+Tools
+- Print engine adapted from the Lemo-Opuscar Pop Art style (engine/pop.js) and its core render/mix tools;
+  see the library's LICENSE.
+- Headless Chromium (Playwright) for frames, ffmpeg for encoding.
