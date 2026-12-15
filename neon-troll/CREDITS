@@ -1,0 +1,8 @@
+GLASS REMEMBERS: credits for third-party material
+
+Music loop: supplied by the user (loop-blo.wav, 124 BPM), used at the user's direction.
+Troll character: based on the user's own reference drawing.
+Narration voice: Kokoro TTS (kokoro-onnx), voice "bm_george", Apache-2.0 (hexgrad/Kokoro-82M; thewh1teagle/kokoro-onnx).
+Voice check: faster-whisper (MIT) with the OpenAI Whisper base.en model (MIT).
+All other music, foley and ambience: synthesized in code for this film (mix.py, sfx helpers from the Lemo-Opuscar library, MIT-licensed).
+Picture: drawn entirely in code (index.html). No fonts, photos or stock footage are used.
