@@ -191,7 +191,7 @@ function shoe(ink = T.red, o = {}) {
 }
 function pair(ink, x, y, s = 1, o = {}) {
   pop.save(); pop.translate(x, y); pop.scale(s);
-  pop.save(); pop.translate(46, -16); shoe(ink); pop.over(rectPts(-170, -120, 340, 160), { r: .15, b: .2 }); pop.restore();
+  pop.save(); pop.translate(46, -16); shoe({ y: Math.min(1, (ink.y || 0) + .1), r: Math.min(1, (ink.r || 0) + .15), b: Math.min(1, (ink.b || 0) + .25) }); pop.restore();
   shoe(ink, o);
   pop.restore();
 }
