@@ -238,7 +238,7 @@ for (k = 160; k < 176; k++) {
   const seq = ['tapL', 'tapR', 'tapL', 'fistL', 'tapR', 'tapL', 'tapR', 'fistR'];
   key(k, seq[(k - 160) % 8]); if (k % 4 === 3) key(k + 0.5, k % 8 === 3 ? 'wide' : 'crouch');
   const r = (k - 160) % 4;
-  shot(k, [MED(280, 0.2), TR('head', 900, 0, -0.1), PUD(0, -1.4, 240), MED(220, 0.2)][r]);
+  shot(k, [MED(280, 0.2), TR('head', 900, 0, -0.1), PUD(0, -1.4, 240), MED(220, 0.2)][r], k === 160 ? { shake: 1 } : {});
   if (k % 2 === 1) shot(k + 0.5, pick());
 }
 // leaps sign to sign (strike in sequence as he lands)
@@ -287,7 +287,7 @@ se(256, 'joy', 'on');
 shot(248, SG('bar', 420)); shot(249, SG('arrow', 420)); shot(250, SG('open', 420)); shot(251, SG('clock', 520));
 shot(252, WIDE(0, 3.6, 105), { c1: WIDE(0, 4.2, 95) });
 key(252, 'wide'); key(253, 'fistL'); key(254, 'fistR'); key(255, 'wide');
-shot(256, SG('joy', 300), { c1: SG('joy', 340) });
+shot(256, SG('joy', 300), { c1: SG('joy', 340), shake: 1 });
 se(257, 'arrow', 'chase');
 // ---- PEAK beats 257–320: densest montage, 16th-note staccato bursts.
 const peakPoses = ['belly', 'fistL', 'belly2', 'fistR', 'wide', 'tapL', 'crouch', 'leap', 'land', 'tapR'];
@@ -587,6 +587,10 @@ function render(t) {
     const u = (t - cam.sh.t) / (cam.sh.t1 - cam.sh.t), k = Math.sin(Math.PI * clamp(u, 0, 1)) * 60;
     X.globalAlpha = 0.22; for (let q = 1; q <= 4; q++) X.drawImage(cv, cam.sh.whip * q * k / 4, 0); X.globalAlpha = 1;
   }
+  // the drops: half a beat of black, then a white hit
+  for (const db of [160, 256]) { const u = t - b(db);
+    if (db === 256 && u > -b(0.5) && u < 0) { X.fillStyle = '#000'; X.fillRect(0, 0, W, H); }
+    if (u >= 0 && u < 0.15) { X.fillStyle = `rgba(255,255,255,${0.7 * (1 - u / 0.15)})`; X.fillRect(0, 0, W, H); } }
   // crack flash
   const cr = lastBefore(SE, t, x => x.type === 'crack');
   if (cr && t - cr.t < 0.12) { X.fillStyle = `rgba(255,255,255,${0.75 * (1 - (t - cr.t) / 0.12)})`; X.fillRect(0, 0, W, H); }

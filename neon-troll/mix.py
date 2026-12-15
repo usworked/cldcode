@@ -29,7 +29,15 @@ if lsr != SR: loop = soxr.resample(loop, lsr, SR)
 L = int(round(bt(16) * SR)); loop = loop[:L] if len(loop) >= L else np.pad(loop, ((0, L - len(loop)), (0, 0)))
 tiled = np.tile(loop, (N // L + 2, 1))[:N]       # phase-locked to the beat grid from t=0
 def filt(x, kind, f): s = butter(4, f, kind, fs=SR, output='sos'); return np.stack([sosfilt(s, x[:, 0]), sosfilt(s, x[:, 1])], 1)
-V = {'lp300': filt(tiled, 'low', 300), 'lp900': filt(tiled, 'low', 900), 'lp2500': filt(tiled, 'low', 2500), 'full': tiled, 'hp700': filt(tiled, 'high', 700)}
+def hard(x):
+    drive = np.tanh(x * 3.0) / np.tanh(3.0)                    # saturation: thicker, louder body
+    low = filt(x, 'low', 110) * 1.4                            # weight under the kick
+    y = 0.55 * x + 0.65 * drive + low
+    env = np.convolve(np.abs(y.mean(1)), np.ones(480) / 480, mode='same')
+    gr = np.minimum(1, (0.35 / (env + 1e-6)) ** 0.6)           # fast glue compression
+    return y * gr[:, None] * 1.6
+HARD = hard(tiled)
+V = {'lp300': filt(tiled, 'low', 300), 'lp900': filt(tiled, 'low', 900), 'lp2500': filt(tiled, 'low', 2500), 'full': HARD, 'hp700': filt(tiled, 'high', 700)}
 G = {
  'lp300': curve([(0, 0), (32, 0), (32.01, .9), (44, .9), (48, 0), (338, 0), (344, 0), (346, .8), (356, .8), (357, 0)]),
  'lp900': curve([(0, 0), (44, 0), (48, .9), (60, .9), (64, 0), (332, 0), (338, .8), (344, .8), (346, 0)]),
@@ -44,7 +52,6 @@ rate = np.linspace(1, 0, seglen) ** 1.5; pos = np.cumsum(rate); pos = pos[pos < 
 ts_ = np.stack([np.interp(pos, np.arange(len(src)), src[:, c]) for c in (0, 1)], 1) * np.linspace(1, 0, len(pos))[:, None]
 place(music, ts_, bt(224), 0.55)
 # a short drop-in of the loop under the reveal strike, lowpassed, 248-256 build
-music += V['lp900'] * curve([(0, 0), (244, 0), (248, .3), (255.9, .8), (256, 0)])[:, None] * 0.55
 
 def saw(f, d, n=24):
     t = t_(d); x = np.zeros_like(t)
@@ -113,9 +120,41 @@ impact(bt(244), 0.9); riser(248, 256, 0.2)
 pad(244, 320, 1.0); bass(256, 320, 1.1); hats(256, 320, 1.1); claps(256, 320, 1.1); arp(256, 320, 1.1, 1.3)
 for k in range(256, 320, 4):  # a counter-line on top, one note per bar
     bell([74, 75, 72, 74][(k // 4) % 4] + 12 * ((k // 16) % 2), bt(k), 0.9)
-impact(bt(256), 0.9)
+impact(bt(256), 1.3)
+# ---- THE BUILD (beats 244-255.5) into THE DROP (256) ----
+# loop climbs out of the dark through an opening filter, one beat at a time
+for k in range(244, 256):
+    f = 250 * (40 ** ((k - 244) / 11)); a, c = int(bt(k) * SR), int(bt(k + 1) * SR)
+    chunk = filt(HARD[a:c + 2000], 'low', min(f, 20000))[:c - a]
+    if k == 255: chunk = chunk[:int(bt(0.5) * SR)]           # cut half a beat early: the gap
+    music[a:a + len(chunk)] += chunk * (0.15 + 0.3 * (k - 244) / 11)
+def snare(v=1.0, pitch=1.0):
+    d = 0.16; t = t_(d); body = np.sin(2 * np.pi * 190 * pitch * t) * np.exp(-t / 0.04)
+    return (bp(noise(d), 1500, 9000) * np.exp(-t / 0.05) * 0.8 + body * 0.6) * v
+roll = [(244, 248, 1), (248, 252, 0.5), (252, 254, 0.25), (254, 255.5, 0.125)]
+for b0, b1, stp in roll:
+    for k in np.arange(b0, b1, stp):
+        prog = (k - 244) / 11.5
+        place(music, snare(0.35 + 0.65 * prog, 1 + prog * 0.8), bt(k), 0.2)
+riser(244, 255.5, 0.26)
+d = bt(11.5); t = t_(d)                                        # pitch-rising saw scream
+sw = saw(1, 1, 1) if False else np.sin(2 * np.pi * np.cumsum(mtof(43) * 2 ** (3 * (t / d) ** 2)) / SR)
+place(music, lp(np.tanh(sw * 3), 4000) * (t / d) ** 2, bt(244), 0.10)
+def crash(d=3.0):
+    t = t_(d); return hp(noise(d), 4000) * np.exp(-t / 0.9)
+place(music, crash(), bt(256), 0.30); place(music, crash(), bt(160), 0.25)
+
 # outro: thinning, dawn
 pad(320, 372, 0.9); bass(320, 340, 0.7, 1.0); hats(320, 336, 0.6); arp(320, 344, 0.6, 0.6)
+def kick(v=1.0):
+    d = 0.42; t = t_(d); f = 46 + 130 * np.exp(-t * 28)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.16)
+    x += bp(noise(d), 2000, 6000) * np.exp(-t / 0.004) * 0.5   # beater click
+    return np.tanh(x * 1.6) * v
+for k in list(range(160, 224)) + list(range(256, 320)):
+    place(music, kick(1.0), bt(k), 0.55)
+for k in range(248, 255): place(music, kick(0.6 + 0.06 * (k - 248)), bt(k), 0.45)
+for k in range(152, 156): place(music, kick(0.7), bt(k), 0.4)
 # sign strike/off notes: rising line on strikes, falling on offs (G minor)
 SCALE = [67, 69, 70, 72, 74, 75, 77, 79]
 for e in EV:
@@ -124,7 +163,7 @@ for e in EV:
     if e['type'] == 'sign_off': bell(SCALE[7 - min(7, (e.get('pitch') or 0))] - 12, e['t'], 0.9)
 bell(67, bt(356.5), 1.3); bell(74, bt(357), 1.0); bell(82, bt(357.5), 0.8)
 # music silence bars
-for s0, s1 in [(92, 96), (156, 160), (230, 244)]:
+for s0, s1 in [(92, 96), (156, 160), (230, 244), (255.5, 256)]:
     a, c = int(bt(s0) * SR), int(bt(s1) * SR); music[a:c] *= 0.0
 
 # ---------------- AMBIENCE ----------------
@@ -194,15 +233,19 @@ for idk, beat in PLACE.items():
     # a short neon-room slap: the narrator speaks from inside the street
     wet = np.zeros(len(x) + 24000); wet[:len(x)] += x
     for dl, g in ((0.043, .18), (0.11, .1), (0.19, .06)): j = int(dl * SR); wet[j:j + len(x)] += lp(x, 3000) * g
-    place(voice, wet, bt(beat), 2.0)
+    place(voice, wet, bt(beat), 3.0)
     cues.append({'t0': round(bt(beat), 3), 't1': round(bt(beat) + max(dur[idk] + 0.6, 1.8), 3), 'text': lines[idk]})
 json.dump(cues, open(f'{HERE}/cues.json', 'w'), indent=1)
 
 # duck music under the voice
 venv = np.convolve(np.abs(voice.mean(1)), np.ones(9600) / 9600, mode='same')
-duck = 1 - 0.68 * np.clip(venv / (venv.max() * 0.25 + 1e-9), 0, 1)
+duck = 1 - 0.8 * np.clip(venv / (venv.max() * 0.25 + 1e-9), 0, 1)
 music *= duck[:, None]
 
+# the gap before the drop: everything but the voice stops dead
+a, c = int(bt(255.5) * SR), int(bt(256) * SR)
+for x in (music, amb, fx): x[a:c] *= np.linspace(1, 0, c - a)[:, None] ** 8 * 0 + 0
+music = limit(music, ceil=0.6)
 # balance & write
 rms = lambda x: np.sqrt((x ** 2).mean() + 1e-12)
 os.makedirs(f'{HERE}/out/stems', exist_ok=True)
