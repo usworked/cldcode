@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Neon Princesses</title>
-<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;position:absolute;left:0;top:0}</style>
 </head><body><canvas id="c" width="1920" height="1080"></canvas>
 <script type="module">
 // ---------- timing (from analyze.py on music.wav) ----------
@@ -320,7 +320,87 @@ function rain(c, t, cam) {
 }
 
 // ---------- frame ----------
-window.render = (t) => {
+
+// ---------- 3D shader pass: glass relief, per-shot luxury gradient, vibrant grade ----------
+const GLC = document.createElement('canvas'); GLC.width = W; GLC.height = HH; document.body.appendChild(GLC);
+cv.style.display = 'none';
+const gl = GLC.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false });
+const VS = `#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv = p*.5+.5; uv.y = 1.-uv.y; gl_Position = vec4(p,0,1); }`;
+const FS = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 o;
+uniform sampler2D T; uniform vec3 cA, cB, cC; uniform float ang, t; uniform vec2 L, px;
+float lum(vec3 c){ return dot(c, vec3(.299,.587,.114)); }
+float h(vec2 q){ return lum(textureLod(T, q, 1.5).rgb); }
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+void main(){
+  vec3 c = texture(T, uv).rgb;
+  // relief: height from luminance -> normal, the tubes read as rounded glass
+  float e = 2.2;
+  float hx = h(uv+vec2(px.x*e,0.)) - h(uv-vec2(px.x*e,0.));
+  float hy = h(uv+vec2(0.,px.y*e)) - h(uv-vec2(0.,px.y*e));
+  vec3 n = normalize(vec3(-hx*5., -hy*5., 1.));
+  vec3 l = normalize(vec3(L, .9)), v = vec3(0,0,1), hv = normalize(l+v);
+  float k = lum(c);
+  float diff = clamp(dot(n,l),0.,1.);
+  float spec = pow(clamp(dot(n,hv),0.,1.), 60.) * smoothstep(.04,.3,k);
+  float rim = pow(1.-clamp(n.z,0.,1.), 2.) * smoothstep(.02,.25,k);
+  // per-shot gradient: three stops along a rotated axis + a soft radial glow
+  vec2 d = vec2(cos(ang), sin(ang));
+  float g = clamp(dot(uv-.5, d)*1.1+.5, 0., 1.);
+  vec3 grad = g < .5 ? mix(cA, cB, g*2.) : mix(cB, cC, g*2.-1.);
+  grad *= .55 + .45*smoothstep(1.,.1,length((uv-.5)*vec2(1.6,1.)));
+  // minimalism: quiet the clutter in dark areas, let the gradient own them
+  float dark = 1. - smoothstep(.03, .35, k);
+  vec3 base = mix(c, c*.25, dark*.75);
+  // vibrance: push saturation, more on the less saturated
+  float m = lum(base); float sat = length(base - m);
+  base = m + (base - m) * (1.55 + .8*(1.-clamp(sat*3.,0.,1.)));
+  vec3 col = base * (.8 + .5*diff) + grad * grad * (.05 + .42*dark);
+  col += vec3(1., .86, .62) * spec * 1.1;            // champagne specular
+  col += cC * rim * .25;
+  // glow from the mip chain (rich bloom tinted by the gradient)
+  vec3 bl = textureLod(T, uv, 4.).rgb*.5 + textureLod(T, uv, 6.).rgb*.7;
+  col += bl * (.6 + grad*1.2) * .28;
+  // grade: lift into a filmic curve, gentle vignette
+  col = aces(col * 1.05);
+  col *= mix(.72, 1., smoothstep(1.1, .35, length((uv-.5)*vec2(1.5,1.))));
+  o = vec4(pow(col, vec3(.95)), 1.);
+}`;
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const PR = gl.createProgram(); gl.attachShader(PR, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(PR, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(PR); gl.useProgram(PR);
+const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const ap = gl.getAttribLocation(PR, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+const TXG = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, TXG);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+const U = n => gl.getUniformLocation(PR, n);
+// luxurious palettes: [start, middle, end] (sapphire/rose, emerald/gold, aubergine/coral, ink/teal/champagne…)
+const LUX = [
+  [[.04,.06,.32],[.42,.06,.38],[.95,.35,.45]], [[.01,.18,.14],[.05,.42,.32],[.85,.62,.22]],
+  [[.16,.02,.24],[.55,.08,.32],[1.,.45,.3]],  [[.02,.05,.14],[.03,.36,.48],[.9,.78,.55]],
+  [[.25,.02,.06],[.7,.1,.2],[1.,.6,.25]],     [[.06,.02,.3],[.25,.15,.75],[.3,.85,.9]],
+  [[.02,.1,.2],[.55,.15,.6],[1.,.75,.55]],    [[.12,.02,.02],[.6,.22,.05],[1.,.82,.4]],
+];
+function shotKey(t) {
+  for (let i = INSERTS.length - 1; i >= 0; i--) { const f = INSERTS[i]; if (f.t0 <= t) { if (t < f.t1) return 100 + i; break; } }
+  if (t >= bt(32) && t < bt(60)) return 10 + Math.floor((t - bt(32)) / (8 * BEAT));
+  return [bt(6), bt(18), bt(32), bt(60), bt(72), bt(88)].filter(b => t >= b).length;
+}
+function glPass(t) {
+  const k = shotKey(t), pal = LUX[Math.floor(hash(k * 977 + 5) * LUX.length)];
+  gl.bindTexture(gl.TEXTURE_2D, TXG);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.uniform3fv(U('cA'), pal[0]); gl.uniform3fv(U('cB'), pal[1]); gl.uniform3fv(U('cC'), pal[2]);
+  gl.uniform1f(U('ang'), hash(k * 131 + 9) * 6.283); gl.uniform1f(U('t'), t);
+  const la = hash(k * 53) * 6.283; gl.uniform2f(U('L'), Math.cos(la) * .7, Math.sin(la) * .7 - .3);
+  gl.uniform2f(U('px'), 1 / W, 1 / HH); gl.uniform1i(U('T'), 0);
+  gl.viewport(0, 0, W, HH); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+
+window.render = (t) => { render2d(t); glPass(t); };
+function render2d(t) {
   const [cx, cy, z, blurPass] = camera(t);
   if (blurPass) { // whip pan: average sub-frames
     ctx.clearRect(0, 0, W, HH);
@@ -328,7 +408,7 @@ window.render = (t) => {
     return;
   }
   draw(t, 1);
-};
+}
 function draw(t, alpha) {
   const [cx, cy, z] = camera(t);
   const by = (BASE - cy) * z + HH / 2;                 // screen y of the wall base
