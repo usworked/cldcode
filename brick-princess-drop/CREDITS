@@ -1,0 +1,9 @@
+Brick Princess Drop: credits for third-party material
+
+Music: "recording-00_49.wav", supplied by the user (their own material).
+Sound effects: synthesized procedurally in code (Lemo-Opuscar core/audio/sfx.py).
+HDRI: photo_studio_loft_hall (Poly Haven), CC0. https://polyhaven.com
+Models: tea_set_01, desk_lamp_arm_01 (Poly Haven), CC0.
+Textures: walnut wood (Poly Haven), CC0.
+Libraries: three.js (MIT). Rendering tools: Lemo-Opuscar library (see its LICENSE).
+All brick characters and sets are built in code; no trademarks are used.
