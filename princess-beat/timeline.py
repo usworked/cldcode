@@ -22,26 +22,26 @@ def addc(t):
   if t-cuts[-1]>=0.12 and t<DUR-0.1: cuts.append(round(t,3))
 for p in sorted(set(pulses+K)):
   s=sec(p)
-  if s=='intro' and p-cuts[-1]>=0.95: addc(p)
+  if s=='intro' and p-cuts[-1]>=0.48: addc(p)
   elif s=='tease': addc(p)
   elif s=='build':
-    gap=0.95 if p<8 else (0.48 if p<10.5 else 0.2)
+    gap=0.48 if p<8 else (0.24 if p<10.5 else 0.12)
     if p-cuts[-1]>=gap: addc(p)
   elif s in('drop','drop2'):
-    if p in K and p-cuts[-1]>=(0.45 if (s=='drop' and 19.8<p<23.9) else 0.24): addc(p)
-  elif s=='break' and p-cuts[-1]>=1.9: addc(p)
-  elif s=='outro' and p<45.2 and p-cuts[-1]>=0.95: addc(p)
+    if (p in K or p-cuts[-1]>=0.24) and p-cuts[-1]>=(0.3 if (s=='drop' and 19.8<p<23.9) else 0.13): addc(p)
+  elif s=='break' and p-cuts[-1]>=0.95: addc(p)
+  elif s=='outro' and p<45.2 and p-cuts[-1]>=0.48: addc(p)
 for t in (11.98,27.6,35.55,43.4,45.3): 
   cuts=[c for c in cuts if abs(c-t)>0.15]; cuts.append(t)
 cuts=sorted(c for c in cuts if not any(0<c-d<0.75 for d in (11.98,35.55)))
 R=random.Random(7)
 HUES=['#FF5FA2','#FFC93C','#3CC8FF','#7CE05A','#FF7A3C','#A66CFF','#FF4D6D','#22D3B6']
-TYPES={'intro':['solo','face','crown','texture'],
- 'tease':['burst','face','slipper','judge'],
- 'build':['wide','face','crown','hands','slipper','gem','spin','texture','eye'],
- 'drop':['wide','kaleido','face','crown','slipper','hands','spin','eye','gem','judge','split','texture','lips','wide','kaleido'],
- 'break':['solo','spin','wide','face'],
- 'drop2':['kaleido','wide','face','crown','slipper','spin','eye','gem','judge','split','lips','hands'],
+TYPES={'intro':['solo','face','crown','texture','glitter','curtain','hem','pearls','mirror'],
+ 'tease':['burst','face','slipper','judge','strobe','heel','tiara'],
+ 'build':['ribbon','tiara','hem','heel','fan','petals','mirror','glitter','curtain','pearls','jump','count','strobe','lipstick','wide','face','crown','hands','slipper','gem','spin','texture','eye'],
+ 'drop':['ribbon','tiara','hem','heel','fan','petals','mirror','glitter','curtain','pearls','jump','count','strobe','lipstick','wide','kaleido','face','crown','slipper','hands','spin','eye','gem','judge','split','texture','lips','wide','kaleido'],
+ 'break':['solo','spin','wide','face','petals','ribbon','glitter','mirror','fan','curtain'],
+ 'drop2':['ribbon','tiara','hem','heel','fan','petals','mirror','glitter','curtain','pearls','jump','count','strobe','lipstick','kaleido','wide','face','crown','slipper','spin','eye','gem','judge','split','lips','hands'],
  'outro':['wide','photo']}
 shots=[];prev=None;ph=-1
 for i,c in enumerate(cuts):
@@ -63,9 +63,9 @@ ev=[]
 for sh in shots:
   t=sh['t']; ty=sh['type']
   if ty=='dropwide': ev.append({'t':t,'k':'boom'})
-  elif ty in('crown','gem'): ev.append({'t':t,'k':'sparkle'})
+  elif ty in('crown','gem','tiara','pearls','glitter'): ev.append({'t':t,'k':'sparkle'})
   elif ty=='hands': ev.append({'t':t,'k':'clap'})
-  elif ty=='slipper': ev.append({'t':t,'k':'stomp'})
+  elif ty in('slipper','heel'): ev.append({'t':t,'k':'stomp'})
   elif ty=='judge': ev.append({'t':t,'k':'ding'})
   elif ty=='photo': ev.append({'t':t,'k':'shutter'})
   elif ty=='card': ev.append({'t':t,'k':'jingle'})
