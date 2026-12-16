@@ -22,7 +22,7 @@ const camera = new THREE.PerspectiveCamera(32, W / H, .3, 3000);
 const SSAA = +(QS.get('ssaa') ?? 2);
 const post = makePost(renderer, scene, camera, W, H, { ssaa: SSAA, ao: true, aoRadius: 2.5, aoThickness: 2, aoAmt: .9 });
 post.bloom.strength = .22; post.bloom.threshold = 1.1;
-post.vig.uniforms.amt.value = .38; post.vig.uniforms.warm.value = -.3; post.vig.uniforms.contrast.value = .24; post.vig.uniforms.sat.value = 1.22;
+post.vig.uniforms.amt.value = .38; post.vig.uniforms.warm.value = -.3; post.vig.uniforms.contrast.value = .24; post.vig.uniforms.sat.value = 1.32;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // —— set: real desk, studio HDRI, a teacup and a lamp at true scale ——
@@ -32,13 +32,36 @@ hdr.mapping = THREE.EquirectangularReflectionMapping;
 scene.environment = hdr; scene.background = hdr; scene.backgroundBlurriness = .5; scene.backgroundIntensity = .16; scene.environmentIntensity = .45;
 const tl = new THREE.TextureLoader(), tex = (f, srgb) => { const t = tl.load(PH + f); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3.5, 3.5); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 const desk = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ map: tex('walnut_diff.jpg', true), normalMap: tex('walnut_nor.jpg'), roughnessMap: tex('walnut_rough.jpg'), roughness: 1 }));
-desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; scene.add(desk);
+desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true;   // not shown: replaced by the gradient cyclorama
+// —— luxe gradient cyclorama: a seamless sky dome + a glossy lacquer floor, palette per shot ——
+scene.background = null;
+const PAL = [   // [top, horizon, glow, floor]
+  ['#2a0845', '#ff2e88', '#ffd36e', '#3a0a3f'],   // magenta dusk, gold glow
+  ['#021b3a', '#00c2d1', '#c6fff5', '#04223b'],   // deep teal
+  ['#3b0a1f', '#ff6a3d', '#ffe3a1', '#40101c'],   // coral to plum
+  ['#071f17', '#18c77a', '#f4ff9e', '#082a1d'],   // emerald
+  ['#1a0b3d', '#8f5bff', '#ff9ee5', '#1d0e40'],   // violet, rose glow
+  ['#2b1400', '#ffb21e', '#fff3c4', '#2e1804'],   // liquid gold
+  ['#06001a', '#ff3cac', '#2b86c5', '#0b0424'],   // neon duo
+];
+const domeMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { cTop: { value: new THREE.Color() }, cHor: { value: new THREE.Color() }, cGlow: { value: new THREE.Color() }, gDir: { value: new THREE.Vector3(0, .15, -1).normalize() }, k: { value: 1 } },
+  vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `varying vec3 vD; uniform vec3 cTop, cHor, cGlow, gDir; uniform float k;
+    void main(){ float h = clamp(vD.y * 1.6 + .1, 0., 1.); vec3 c = mix(cHor, cTop, smoothstep(0., 1., pow(h, .8)));
+      float g = pow(max(dot(vD, gDir), 0.), 6.); c = mix(c, cGlow, g * .75);
+      float r = 1. - smoothstep(.3, 1.4, length(vD.xz) * (1. - vD.y)); c += cGlow * r * .04;
+      gl_FragColor = vec4(c * k, 1.); }` });
+const dome = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), domeMat); dome.renderOrder = -1; scene.add(dome);
+const lacq = new THREE.MeshPhysicalMaterial({ color: '#300a3a', roughness: .22, metalness: .1, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.4 });
+const floorM = new THREE.Mesh(new THREE.CircleGeometry(700, 96), lacq); floorM.rotation.x = -Math.PI / 2; floorM.receiveShadow = true; scene.add(floorM);
+scene.fog = new THREE.Fog('#300a3a', 70, 420);
 const gl = new GLTFLoader(), load = async n => (await gl.loadAsync(`${PH}${n}/${n}.gltf`)).scene;
 const tea = await load('tea_set_01');
 const keep = { tea_set_01_teapot_01: [-46, -40, .6], tea_set_01_teapot_01_lid: [-46, -40, .6], tea_set_01_cup_small_01: [38, -34, 2.4], tea_set_01_saucer_circular_04: [38, -34, 0] };
 const dead = []; tea.traverse(o => { if (!o.name.startsWith('tea_set_01_')) return; const k = keep[o.name]; if (!k) dead.push(o); else { o.position.set(k[0] / M, o.position.y + (o.name.includes('cup_small') ? .012 : 0), k[1] / M); o.rotation.y = k[2]; } });
-dead.forEach(o => o.parent.remove(o)); tea.scale.setScalar(M); scene.add(tea);
-const lamp = await load('desk_lamp_arm_01'); lamp.scale.setScalar(M); lamp.position.set(90, 0, -70); lamp.rotation.y = -2.3; scene.add(lamp);
+dead.forEach(o => o.parent.remove(o)); tea.scale.setScalar(M);
+const lamp = await load('desk_lamp_arm_01'); lamp.scale.setScalar(M); lamp.position.set(90, 0, -70); lamp.rotation.y = -2.3;
 for (const o of [tea, lamp]) o.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; });
 
 // —— ballroom floor: matte white baseplate with concentric coloured dance rings (flat round tiles) ——
@@ -81,6 +104,9 @@ RINGS.forEach(([r, n, a0], ring) => { for (let k = 0; k < n; k++) {
   crowd.push({ P, ring, ang: a0 + k / n * TAU, r, i: crowd.length, col: g });
 } });
 const N = crowd.length;
+{ const seen = new Set(); scene.traverse(o => { const m = o.material; if (!o.isMesh || !m || seen.has(m) || !m.isMeshPhysicalMaterial || m.transmission > 0 || m === lacq) return; seen.add(m);
+  if (m.metalness > .5) { m.iridescence = .25; return; }   // gold crowns stay gold
+  m.iridescence = .55; m.iridescenceIOR = 1.45; m.iridescenceThicknessRange = [180, 520]; m.sheen = .4; m.sheenColor = new THREE.Color('#ffffff'); m.sheenRoughness = .35; m.envMapIntensity = 1.5; }); }
 // reveal order for the build: hero first, then by hash
 const order = crowd.map((c, i) => i).sort((a, b) => (a === 0 ? -1 : b === 0 ? 1 : hash(a * 3.1) - hash(b * 3.1)));
 const rank = []; order.forEach((ci, k) => rank[ci] = k);
@@ -177,13 +203,25 @@ function cam(t, st) {
 
 // —— lighting state per section ——
 const HUES = ['#ff2d95', '#2de0ff', '#ffd52d', '#a52dff', '#3dff7a', '#ff6a2d'];
+const _c = new THREE.Color();
+function palette(t) {
+  const st = shotAt(t), brk = t >= BRK && t < D2;
+  const P = brk ? ['#05010f', '#2a0d4a', '#ffcf7a', '#0a0318'] : PAL[(st.seed * 3 + (st.sec === 'drop2' ? 1 : 0)) % PAL.length];
+  domeMat.uniforms.cTop.value.set(P[0]); domeMat.uniforms.cHor.value.set(P[1]); domeMat.uniforms.cGlow.value.set(P[2]);
+  // glow sits behind the subject from this camera's point of view
+  const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = Math.max(f.y, -.1) + .12; domeMat.uniforms.gDir.value.copy(f.normalize());
+  const inDrop = (t >= D1 && t < BRK) || (t >= D2 && t < OUT);
+  domeMat.uniforms.k.value = inDrop ? 1 + .25 * Math.max(0, 1 - ((t - (t >= D2 ? D2 : D1)) / BEAT % 1) * 4) : 1;   // breathes on the beat
+  lacq.color.set(P[3]); scene.fog.color.set(P[3]); bp.material.color.set('#f6f2f8').lerp(_c.set(P[1]), brk ? .1 : .28);
+  return P;
+}
 function lights(t) {
   const inDrop = (t >= D1 && t < BRK) || (t >= D2 && t < OUT);
   const b = Math.floor((t - (t >= D2 ? D2 : D1)) / BEAT);
   if (inDrop) { rimA.color.set(HUES[(b + 600) % 6]); rimB.color.set(HUES[(b + 603) % 6]); rimA.intensity = rimB.intensity = 16; }
-  else { rimA.color.set('#ff7ac0'); rimB.color.set('#7ad8ff'); rimA.intensity = rimB.intensity = 7; }
+  else { rimA.color.set(palette(t)[1]); rimB.color.set(palette(t)[2]); rimA.intensity = rimB.intensity = 9; }
   const brk = t >= BRK && t < D2, dim = brk ? 1 - seg(t, 33.0, D2) * .6 : 0;
-  key.intensity = lerp(3.0, .25, dim); softKey.intensity = lerp(5, .4, dim); scene.environmentIntensity = lerp(.45, .08, dim); scene.backgroundIntensity = lerp(.16, .03, dim);
+  key.intensity = lerp(3.0, .25, dim); softKey.intensity = lerp(5, .4, dim); scene.environmentIntensity = lerp(.5, .1, dim);
   if (brk) { rimA.intensity = rimB.intensity = 3; }
   const h0 = posOf(crowd[0], t); spot.target.position.copy(h0); spot.target.updateMatrixWorld();
   spot.intensity = brk ? 3200 * ss(seg(t, BRK, BRK + .3)) : 0;
@@ -221,7 +259,7 @@ function render(t) {
       c.P.root.position.y += (1 - u) * 3 - (u > .6 && u < 1 ? .15 : 0);
     }
   }
-  lights(t); cam(t, st);
+  cam(t, st); lights(t); palette(t);
   if (!hud(t, st)) post.composer.render();
 }
 
