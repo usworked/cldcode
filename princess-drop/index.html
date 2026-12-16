@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Princess Drop</title>
+<link rel="stylesheet" href="/core/fonts/fonts.css">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="cuts.js"></script>
+<script>
+const W = 1920, H = 1080, cv = document.getElementById('c'), X = cv.getContext('2d');
+const P = window.PLAN, BEAT = P.beat, PH = P.phase;
+const TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eo = t => 1 - Math.pow(1 - clamp(t), 3), ei = t => Math.pow(clamp(t), 3);
+const back = (t, s = 1.9) => { t = clamp(t) - 1; return 1 + t * t * ((s + 1) * t + s); };
+const hash = n => { n = Math.sin(n * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n); };
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ---- palette: ink + paper + candy
+const K = { ink: '#1B1428', white: '#FFFFFF', cream: '#FFF3DC', skin: '#FFD9BF', skin2: '#E9A97F', skin3: '#9A5E3C', blush: '#FF8FA8' };
+const HUE = { // [ground, pattern, floor]
+  pink: ['#FF5FA8', '#FF86C0', '#C23580'], yellow: ['#FFD23A', '#FFE27A', '#D99A00'], sky: ['#3FC1FF', '#7AD6FF', '#1C7FC4'],
+  lime: ['#9BE33A', '#BDF06E', '#5E9E16'], orange: ['#FF9A3C', '#FFB870', '#C9601A'], violet: ['#9A5CFF', '#B78BFF', '#5E2FB8'],
+  teal: ['#16C2B0', '#57DCCD', '#0B8478'], red: ['#FF4B4B', '#FF7A7A', '#B81F2E'], mint: ['#5BE6A8', '#93F2C6', '#20A56C'],
+  blue: ['#3B6BFF', '#6F93FF', '#1E3CB0'], navy: ['#1D1F5E', '#2C2F86', '#0E0F3A']
+};
+const DRESS = ['#FF4FA0', '#FFD23A', '#3FC1FF', '#9A5CFF', '#FF7A3C', '#16C2B0', '#FF4B4B', '#9BE33A', '#FFFFFF', '#3B6BFF', '#FF9ED2', '#5BE6A8'];
+const HAIR = ['#FFD54A', '#6B3A1E', '#1B1428', '#E8542F', '#F6E7C8', '#C47A3A', '#7E4FD0', '#FF8FC8'];
+const SKIN = [K.skin, K.skin2, K.skin3, '#F2C39C'];
+const HAT = ['crown', 'tiara', 'cone', 'flowers', 'crown', 'tiara'];
+
+// ---- beat grid + transient envelopes
+const beatPos = t => (t - PH) / BEAT;
+const hop = (t, off = 0) => { const p = beatPos(t) + off, f = p - Math.floor(p); return 4 * f * (1 - f); };
+function lastBefore(arr, t) { let lo = 0, hi = arr.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
+function since(arr, t) { const i = lastBefore(arr, t); return i < 0 ? 99 : t - arr[i]; }
+const punchAt = t => { const d = since(P.lows, t); return d < .18 ? Math.exp(-d * 22) : 0; };
+const hiAt = t => { const d = since(P.his, t); return d < .12 ? Math.exp(-d * 30) : 0; };
+const wob = d => d < 0 || d > .4 ? 0 : Math.exp(-d * 9) * Math.sin(d * 30);
+
+// ---- drawing kit
+const OL = 8;
+function ink(w = OL) { X.lineWidth = w; X.strokeStyle = K.ink; X.lineJoin = 'round'; X.lineCap = 'round'; }
+function fs(fill, w = OL, shadow = 0) { // fill+stroke current path, optional hard offset shadow
+  if (shadow) { X.save(); X.translate(shadow, shadow); X.fillStyle = K.ink; X.fill(); X.restore(); }
+  X.fillStyle = fill; X.fill(); if (w) { ink(w); X.stroke(); }
+}
+function circle(x, y, r) { X.beginPath(); X.arc(x, y, r, 0, TAU); }
+function ell(x, y, rx, ry, a = 0) { X.beginPath(); X.ellipse(x, y, rx, ry, a, 0, TAU); }
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function star(x, y, r1, r2, n = 5, a = -Math.PI / 2) { X.beginPath(); for (let i = 0; i < n * 2; i++) { const r = i % 2 ? r2 : r1, b = a + i * Math.PI / n; X.lineTo(x + Math.cos(b) * r, y + Math.sin(b) * r); } X.closePath(); }
+function heart(x, y, s) { X.beginPath(); X.moveTo(x, y + s * .35); X.bezierCurveTo(x - s * 1.1, y - s * .35, x - s * .5, y - s * 1.05, x, y - s * .45); X.bezierCurveTo(x + s * .5, y - s * 1.05, x + s * 1.1, y - s * .35, x, y + s * .35); X.closePath(); }
+
+// ---- sets
+function ground(h) { X.fillStyle = HUE[h][0]; X.fillRect(-200, -200, W + 400, H + 400); }
+function stripes(h, t, w = 70, ang = -.5, spd = 40) {
+  ground(h); X.save(); X.translate(W / 2, H / 2); X.rotate(ang); X.fillStyle = HUE[h][1];
+  const o = (t * spd) % (w * 2); for (let x = -1600 - o; x < 1600; x += w * 2) X.fillRect(x, -1400, w, 2800); X.restore();
+}
+function dots(h, t, s = 90, r = 16, spd = 30) {
+  ground(h); X.fillStyle = HUE[h][1]; const o = (t * spd) % s;
+  for (let j = -1; j < H / s + 2; j++) for (let i = -1; i < W / s + 2; i++) { circle(i * s + (j % 2) * s / 2 - o, j * s + o * .5 - s, r); X.fill(); }
+}
+function checker(h, t, s = 120) {
+  ground(h); X.fillStyle = HUE[h][1]; const o = (t * 60) % (s * 2);
+  for (let j = -1; j < H / s + 2; j++) for (let i = -2; i < W / s + 2; i++) if ((i + j) % 2 === 0) X.fillRect(i * s + o - s, j * s, s, s);
+}
+function rays(h, t, cx = W / 2, cy = H / 2, n = 16, spd = .25, col) {
+  ground(h); X.save(); X.translate(cx, cy); X.rotate(t * spd); X.fillStyle = col || HUE[h][1];
+  for (let i = 0; i < n; i++) { X.beginPath(); X.moveTo(0, 0); X.arc(0, 0, 2600, i * TAU / n, (i + .5) * TAU / n); X.fill(); } X.restore();
+}
+function hearts(h, t) { ground(h); X.fillStyle = HUE[h][1]; const o = (t * 50) % 160; for (let j = -1; j < 9; j++) for (let i = -1; i < 14; i++) { heart(i * 160 + (j % 2) * 80, j * 160 - o, 34); X.fill(); } }
+function floor(h, y = 860) { X.fillStyle = HUE[h][2]; X.fillRect(-200, y, W + 400, H - y + 200); ink(10); X.beginPath(); X.moveTo(-200, y); X.lineTo(W + 200, y); X.stroke(); }
+function setBG(h, t, seed) { const k = seed % 4; if (k === 0) stripes(h, t); else if (k === 1) dots(h, t); else if (k === 2) rays(h, t); else hearts(h, t); }
+function sparkles(t, seed, n = 10, col = K.white) {
+  const r = rng(seed);
+  for (let i = 0; i < n; i++) { const x = r() * W, y = r() * H * .8, ph = r(), s = 10 + r() * 22; const k = Math.max(0, Math.sin((t * 2.2 + ph) * TAU)); if (k < .05) continue; star(x, y, s * k, s * k * .3, 4); fs(col, 4); }
+}
+
+// ---- the princess (one construction for the whole cast)
+// o: {dress, hair, skin, hat, style}, p: {hy, sq, arms:[l,r] radians from down, mouth, twirl, blink, face}
+function princess(x, y, s, o, p) {
+  X.save(); X.translate(x, y); X.scale(s, s);
+  const sq = p.sq || 0, sx = 1 + sq * .12, sy = 1 - sq * .12;
+  X.translate(0, -(p.hy || 0)); X.scale(sx, sy);
+  const tw = p.twirl || 0; // -1..1 skirt flare
+  // skirt (bell)
+  const fl = 1 + Math.abs(tw) * .25, sk = tw * 26;
+  X.beginPath(); X.moveTo(-50, -150);
+  X.bezierCurveTo(-70, -90, -125 * fl + sk, -40, -135 * fl + sk, 0);
+  for (let i = 0; i < 6; i++) { const a = -135 * fl + sk + i * (270 * fl / 6), b = a + 270 * fl / 6; X.quadraticCurveTo((a + b) / 2, 26, b, 0); }
+  X.bezierCurveTo(125 * fl + sk, -40, 70, -90, 50, -150); X.closePath();
+  fs(o.dress, OL);
+  // skirt panel + trim
+  X.beginPath(); X.moveTo(-14, -150); X.lineTo(-40 * fl + sk * .6, -2); X.lineTo(40 * fl + sk * .6, -2); X.lineTo(14, -150); X.closePath(); X.fillStyle = 'rgba(255,255,255,.35)'; X.fill();
+  // arms
+  for (const side of [-1, 1]) {
+    const a = (side < 0 ? p.arms[0] : p.arms[1]) * side;
+    X.save(); X.translate(side * 46, -172); X.rotate(-a);
+    rr(-14, -6, 28, 82, 14); fs(o.skin, 7);
+    circle(0, 80, 18); fs(K.white, 6); X.restore();
+  }
+  // bodice
+  X.beginPath(); X.moveTo(-50, -150); X.bezierCurveTo(-60, -195, -44, -210, 0, -210); X.bezierCurveTo(44, -210, 60, -195, 50, -150); X.closePath(); fs(o.dress, OL);
+  ell(-30, -200, 22, 14); fs(K.white, 6); ell(30, -200, 22, 14); fs(K.white, 6); // puff sleeves
+  // head
+  const hy = -300;
+  // back hair
+  X.beginPath(); if (o.style === 1) { X.ellipse(0, hy + 30, 96, 120, 0, 0, TAU); } else { X.ellipse(0, hy + 6, 88, 92, 0, 0, TAU); }
+  fs(o.hair, OL);
+  if (o.style === 2) { circle(-92, hy - 10, 34); fs(o.hair, OL); circle(92, hy - 10, 34); fs(o.hair, OL); }
+  ell(0, hy + 8, 72, 78); fs(o.skin, OL);
+  // fringe
+  X.beginPath(); X.moveTo(-74, hy - 4); X.bezierCurveTo(-70, hy - 80, 70, hy - 80, 74, hy - 4); X.bezierCurveTo(40, hy - 40, 10, hy - 30, 0, hy - 50); X.bezierCurveTo(-10, hy - 30, -40, hy - 40, -74, hy - 4); X.closePath(); fs(o.hair, 7);
+  // face
+  const bl = p.blink || 0;
+  for (const ex of [-26, 26]) {
+    if (bl > .5) { ink(7); X.beginPath(); X.moveTo(ex - 12, hy + 10); X.quadraticCurveTo(ex, hy + 2, ex + 12, hy + 10); X.stroke(); }
+    else { ell(ex, hy + 8, 11, 16); X.fillStyle = K.ink; X.fill(); circle(ex + 4, hy + 2, 4.5); X.fillStyle = K.white; X.fill(); }
+  }
+  ell(-44, hy + 34, 13, 8); X.fillStyle = K.blush; X.fill(); ell(44, hy + 34, 13, 8); X.fill();
+  const m = p.mouth || 0;
+  if (m > .1) { ell(0, hy + 44, 14, 6 + m * 14); fs('#C2275A', 6); }
+  else { ink(6); X.beginPath(); X.arc(0, hy + 34, 14, .2 * Math.PI, .8 * Math.PI); X.stroke(); }
+  // headwear
+  const hat = o.hat;
+  if (hat === 'crown') { X.beginPath(); X.moveTo(-50, hy - 62); X.lineTo(-58, hy - 128); X.lineTo(-28, hy - 96); X.lineTo(0, hy - 140); X.lineTo(28, hy - 96); X.lineTo(58, hy - 128); X.lineTo(50, hy - 62); X.closePath(); fs('#FFD23A', 7, 0); circle(0, hy - 82, 10); fs('#FF4B6E', 5); }
+  else if (hat === 'tiara') { X.beginPath(); X.moveTo(-56, hy - 58); X.quadraticCurveTo(0, hy - 120, 56, hy - 58); X.quadraticCurveTo(0, hy - 84, -56, hy - 58); X.closePath(); fs('#E8F4FF', 6); star(0, hy - 96, 20, 9, 5); fs('#3FC1FF', 5); }
+  else if (hat === 'cone') { X.beginPath(); X.moveTo(-40, hy - 58); X.lineTo(14, hy - 210); X.lineTo(44, hy - 58); X.closePath(); fs(o.dress, 7); X.beginPath(); X.moveTo(14, hy - 210); X.quadraticCurveTo(70, hy - 160, 90, hy - 60); X.lineWidth = 6; X.strokeStyle = '#FFFFFF'; X.stroke(); }
+  else { for (let i = 0; i < 5; i++) { const a = Math.PI + .35 + i * .6; circle(Math.cos(a) * 66, hy - 30 + Math.sin(a) * 50, 15); fs(['#FF5FA8', '#FFD23A', '#FFFFFF', '#3FC1FF', '#FF9A3C'][i], 5); } }
+  X.restore();
+}
+function cast(i) { const r = rng(1000 + i * 77); return { dress: DRESS[i % DRESS.length], hair: HAIR[(i * 3) % HAIR.length], skin: SKIN[(i * 5 + 1) % SKIN.length], hat: HAT[i % HAT.length], style: i % 3 }; }
+// a pose from the dance pattern at time t
+function dancePose(t, i, mode, pk) {
+  const off = (i % 2) * .5, h = hop(t, off), bp = beatPos(t), beatI = Math.floor(bp + off);
+  const dB = (bp + off - Math.floor(bp + off)) * BEAT;
+  let arms = [.25, .25], tw = 0, mouth = 0;
+  if (mode === 'wave') { const w = Math.sin((bp + i * .25) * Math.PI); arms = [1.2 + w * .9, 1.2 - w * .9]; }
+  else if (mode === 'up') { const u = (beatI % 2 === 0) ? eo(dB / .15) : 1 - eo(dB / .2); arms = [.3 + u * 2.4, .3 + u * 2.4]; mouth = u; }
+  else if (mode === 'twirl') { tw = Math.sin((bp + off) * Math.PI); arms = [1.4 - tw * .6, 1.4 + tw * .6]; }
+  else if (mode === 'all') { arms = [2.8, 2.8]; mouth = 1; tw = Math.sin(bp * Math.PI) * .6; }
+  else { arms = [.3 + h * .5, .3 + h * .5]; }
+  const blink = hash(Math.floor(t * 2) + i * 13) > .92 ? 1 : 0;
+  return { hy: h * 24 + pk * 10, sq: wob(dB) * .6 + pk * .5, arms, twirl: tw, mouth: Math.max(mouth, pk * .8), blink };
+}
+
+// ---- shots: draw(lt, t, c) with lt local time in the shot
+const SH = {};
+function crowd(t, c, mode, rows = 3) {
+  const pk = punchAt(t);
+  const R = [[6, 650, .62], [7, 790, .78], [6, 960, .95]].slice(3 - rows);
+  let k = 0;
+  for (const [n, y, s] of R) for (let i = 0; i < n; i++) {
+    const x = W / 2 + (i - (n - 1) / 2) * (W / (n - .2)) + (y === 790 ? 0 : 60);
+    princess(x, y, s, cast(k + (c.seed % 5)), dancePose(t, k, mode, pk)); k++;
+  }
+}
+SH.wide = (lt, t, c) => { setBG(c.hue, t, c.seed); floor(c.hue, 700); const modes = ['hop', 'wave', 'up', 'twirl']; crowd(t, c, c.sec === 'drop1' ? 'up' : modes[c.seed % 4]); };
+SH.burstcrowd = (lt, t, c) => { rays('navy', t * 3, W / 2, 420, 20, .6, '#FFD23A'); floor('violet', 720); crowd(t, c, 'all'); sparkles(t, c.seed, 16, '#FFF6A0'); };
+SH.full = (lt, t, c) => { setBG(c.hue, t, c.seed + 1); floor(c.hue, 900); const z = 1.35 + eo(lt / .12) * .15; princess(W / 2, 1000, z, cast(c.seed % 12), dancePose(t, 0, ['wave', 'up', 'twirl'][c.seed % 3], punchAt(t))); };
+SH.twirl = (lt, t, c) => { rays(c.hue, t, W / 2, 500, 14, 1.2); floor(c.hue, 900); const p = dancePose(t, 0, 'twirl', punchAt(t)); p.twirl = Math.sin(lt * 9); princess(W / 2 - 400, 1020, 1.45, cast(c.seed % 12), p); princess(W / 2 + 400, 1020, 1.45, cast((c.seed + 5) % 12), { ...p, twirl: -p.twirl }); };
+SH.lone = (lt, t, c) => { // the breath: bare floor, one princess, a soft spotlight cone
+  X.fillStyle = '#2C2F86'; X.fillRect(0, 0, W, H); floor('navy', 860);
+  X.fillStyle = 'rgba(255,240,180,.16)'; X.beginPath(); X.moveTo(W / 2 - 90, -10); X.lineTo(W / 2 + 90, -10); X.lineTo(W / 2 + 330, 900); X.lineTo(W / 2 - 330, 900); X.closePath(); X.fill();
+  ell(W / 2, 880, 300, 40); X.fillStyle = 'rgba(255,240,180,.25)'; X.fill();
+  const br = Math.sin(t * 2.4) * .5 + .5; princess(W / 2, 900, 1.75, cast(0), { hy: br * 6, sq: 0, arms: [.25 + br * .1, .25 + br * .1], blink: hash(Math.floor(t * 1.5)) > .8 ? 1 : 0 });
+};
+// build: crowd drops in, one princess per onset, landing exactly on it
+const BUILD = P.fulls.concat(P.lows).filter(x => x >= 13.8 && x < 17.4).sort((a, b) => a - b).filter((x, i, a) => i === 0 || x - a[i - 1] > .12);
+SH.build = (lt, t, c) => {
+  X.fillStyle = '#2C2F86'; X.fillRect(0, 0, W, H);
+  const on = clamp(lt / .1); rays('navy', t, W / 2, 380, 18, .4, '#3D40A8'); floor('violet', 760);
+  const slots = [];
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) slots.push([W / 2 + (i - 2.5) * 300 + (r % 2) * 60, 640 + r * 150, .6 + r * .16]);
+  const order = [13, 1, 16, 4, 9, 7, 14, 0, 11, 3, 17, 6, 10, 2, 15, 5, 12, 8];
+  // lone princess centre from start
+  for (let r = 0; r < 3; r++) for (let n = 0; n < BUILD.length + 1; n++) {
+    const si = n === 0 ? 8 : order[(n - 1) % order.length]; if (Math.floor(si / 6) !== r) continue;
+    const tl = n === 0 ? 13.7 : BUILD[n - 1]; if (n > 18) continue;
+    const fall = .32, k = (t - (tl - fall)) / fall; if (k < 0) continue;
+    const [x, y, s] = slots[si]; const dy = k < 1 ? -(1 - ei(k)) * 900 : 0;
+    const p = dancePose(t, n, 'hop', 0); if (k >= 1) { const d = t - tl; p.sq = wob(d) * 1.2 + p.sq; p.mouth = d < .2 ? 1 : 0; } else { p.arms = [2.6, 2.6]; p.hy = 0; }
+    princess(x, y + dy, s, cast(n), p);
+  }
+  X.fillStyle = `rgba(0,0,0,${(1 - on) * .5})`; X.fillRect(0, 0, W, H);
+};
+SH.face = (lt, t, c) => {
+  setBG(c.hue, t, c.seed + 2); const o = cast(c.seed % 12), pk = punchAt(t), z = 3.3 + pk * .15 + lt * .25;
+  const wink = (c.seed % 3 === 0) && lt > .08 && lt < .3;
+  X.save(); X.translate(W / 2, H / 2 + 80); X.rotate((c.seed % 2 ? 1 : -1) * .06);
+  princess(0, 300 * z / 1, z, o, { hy: 0, sq: pk * .2, arms: [.2, .2], mouth: pk > .3 ? 1 : (lt > .15 ? .5 : 0), blink: wink ? 1 : 0 }); X.restore();
+};
+SH.crown = (lt, t, c) => {
+  rays(c.hue, t, W / 2, H / 2, 18, .8); const s = 2.6 * back(lt / .14) + punchAt(t) * .2;
+  X.save(); X.translate(W / 2, H / 2 + 40); X.scale(s, s); X.rotate(Math.sin(t * 3) * .08);
+  X.beginPath(); X.moveTo(-150, 80); X.lineTo(-170, -110); X.lineTo(-80, -10); X.lineTo(0, -150); X.lineTo(80, -10); X.lineTo(170, -110); X.lineTo(150, 80); X.closePath(); fs('#FFD23A', 8, 14);
+  rr(-160, 60, 320, 46, 20); fs('#FFB300', 8);
+  for (const [x, col] of [[-90, '#FF4B6E'], [0, '#3FC1FF'], [90, '#9BE33A']]) { circle(x, 83, 14); fs(col, 5); }
+  for (const x of [-170, 0, 170]) { circle(x, x === 0 ? -150 : -110, 18); fs(K.white, 6); }
+  X.restore(); sparkles(t, c.seed, 8);
+};
+SH.gem = (lt, t, c) => { // match-cut friendly: a circle in the centre
+  ground(c.hue); const r = 330 * back(lt / .12) + punchAt(t) * 30;
+  X.save(); X.translate(W / 2, H / 2); X.rotate(t * .9);
+  for (let i = 0; i < 8; i++) { X.beginPath(); X.moveTo(0, 0); X.arc(0, 0, r, i * TAU / 8, (i + 1) * TAU / 8); X.closePath(); fs(i % 2 ? '#FF4B6E' : '#FF86A8', 0); }
+  circle(0, 0, r); ink(12); X.stroke(); circle(0, 0, r * .45); fs('#FFC2D2', 8);
+  X.restore(); star(W / 2 - r * .45, H / 2 - r * .5, 60 * (1 + hiAt(t)), 14, 4); fs(K.white, 5);
+  for (let i = 0; i < 3; i++) { circle(W / 2, H / 2, r + 60 + i * 70 + (lt * 400) % 70); ink(6); X.stroke(); }
+};
+SH.glove = (lt, t, c) => {
+  dots(c.hue, t, 110, 22); const sn = since(P.lows, t) < .2 ? 1 : 0;
+  X.save(); X.translate(W / 2 + 80, H / 2 + 260); X.rotate(-.5 + Math.sin(t * 9) * .25 + sn * .2); X.scale(2.4, 2.4);
+  rr(-60, -40, 120, 260, 50); fs(K.white, 8, 12); // glove + cuff
+  rr(-70, 150, 140, 40, 18); fs('#FF86C0', 7);
+  ell(0, -90, 92, 100); fs(K.white, 8); ell(-96, -70, 34, 60, -.5); fs(K.white, 7); // thumb
+  rr(-30, -160, 60, 30, 14); fs('#FFD23A', 6); star(0, -186, 30, 12, 6); fs('#3FC1FF', 5);
+  X.restore();
+  if (sn) for (let i = 0; i < 8; i++) { const a = i * TAU / 8; ink(10); X.beginPath(); X.moveTo(W / 2 + 80 + Math.cos(a) * 520, H / 2 - 60 + Math.sin(a) * 420); X.lineTo(W / 2 + 80 + Math.cos(a) * 620, H / 2 - 60 + Math.sin(a) * 500); X.stroke(); }
+};
+SH.slipper = (lt, t, c) => {
+  checker(c.hue, t); floor(c.hue, 780);
+  const tap = since(P.fulls.concat(P.lows).sort((a, b) => a - b), t), up = tap < .25 ? (1 - eo(tap / .25)) : 0, ly = -60 * hop(t) - 40 * (1 - up);
+  X.save(); X.translate(W / 2, 760 + ly * 0 + (tap < .08 ? 0 : -30 * Math.min(1, (tap - .08) * 4))); X.scale(2.2, 2.2);
+  X.beginPath(); X.moveTo(-200, 0); X.quadraticCurveTo(-210, -70, -120, -80); X.quadraticCurveTo(0, -60, 60, -110); X.lineTo(150, -130); X.quadraticCurveTo(200, -60, 180, 0); X.closePath(); fs('#BFEFFF', 8, 10);
+  rr(150, -6, 24, 90, 8); fs('#BFEFFF', 7); circle(-40, -70, 22); fs('#FF5FA8', 6);
+  X.restore();
+  if (tap < .3) { const k = tap / .3; for (let i = 0; i < 6; i++) { const a = Math.PI + i * Math.PI / 5; star(W / 2 + Math.cos(a) * (200 + k * 400), 780 + Math.sin(a) * (80 + k * 250), 30 * (1 - k), 10, 4); fs('#FFF6A0', 5); } }
+};
+SH.hem = (lt, t, c) => { // ruffle hem sweeping across the frame
+  stripes(c.hue, t, 90, .2, 200); const sx = (lt * 2600) % 400;
+  for (let r = 0; r < 3; r++) {
+    const y = 320 + r * 260, col = DRESS[(c.seed + r * 3) % DRESS.length];
+    X.beginPath(); X.moveTo(-500, y - 300);
+    for (let x = -500 - sx * (r % 2 ? -1 : 1) % 400; x < W + 500; x += 200) X.quadraticCurveTo(x + 100, y + 70 + Math.sin(x * .01 + t * 10) * 20, x + 200, y);
+    X.lineTo(W + 500, y - 300); X.closePath(); fs(col, 9);
+  }
+};
+SH.rose = (lt, t, c) => {
+  rays(c.hue, t, W / 2, H / 2, 12, -.6); const s = 1.9 * back(lt / .14);
+  X.save(); X.translate(W / 2, H / 2); X.scale(s, s); X.rotate(t * 1.6);
+  for (let k = 3; k >= 0; k--) for (let i = 0; i < 5; i++) { const a = i * TAU / 5 + k * .6; ell(Math.cos(a) * (40 + k * 30), Math.sin(a) * (40 + k * 30), 70 + k * 18, 46 + k * 10, a); fs(['#B81F4E', '#E8335F', '#FF5F86', '#FF9AB0'][k], 7); }
+  circle(0, 0, 34); fs('#8E1240', 7); X.restore();
+};
+SH.burst = (lt, t, c) => {
+  rays(c.hue, t * 2, W / 2, H / 2, 24, 1.5); const k = eo(lt / .2);
+  for (let i = 0; i < 5; i++) { circle(W / 2, H / 2, (i * 160 + lt * 1400) % 900); ink(14); X.stroke(); }
+  star(W / 2, H / 2, 260 * back(lt / .12), 120, 8, t * 2); fs('#FFD23A', 10, 14);
+  for (let i = 0; i < 14; i++) { const a = i * TAU / 14 + c.seed; ink(12); X.beginPath(); X.moveTo(W / 2 + Math.cos(a) * (360 + k * 200), H / 2 + Math.sin(a) * (360 + k * 200)); X.lineTo(W / 2 + Math.cos(a) * (480 + k * 400), H / 2 + Math.sin(a) * (480 + k * 400)); X.stroke(); }
+};
+SH.texture = (lt, t, c) => { const k = c.seed % 5; [stripes, dots, checker, hearts, (h, t) => rays(h, t, W / 2, H / 2, 30, 2)][k](c.hue, t * 3); const dir = c.seed % 2 ? 1 : -1;
+  for (let j = 0; j < 4; j++) for (let i = -2; i < 9; i++) { const x = ((i * 300 + dir * (j % 2 ? -1 : 1) * t * 700) % 3300 + 3300) % 3300 - 600, y = 150 + j * 260;
+    X.save(); X.translate(x, y); X.rotate(Math.sin(t * 6 + i) * .15); X.beginPath(); X.moveTo(-60, 40); X.lineTo(-70, -40); X.lineTo(-30, 0); X.lineTo(0, -55); X.lineTo(30, 0); X.lineTo(70, -40); X.lineTo(60, 40); X.closePath(); fs(j % 2 ? K.white : '#FFD23A', 7, 8); X.restore(); }
+  sparkles(t, c.seed, 14); };
+SH.split = (lt, t, c) => {
+  const h2 = ['pink', 'sky', 'yellow', 'lime', 'violet'][(c.seed >> 3) % 5] === c.hue ? 'orange' : ['pink', 'sky', 'yellow', 'lime', 'violet'][(c.seed >> 3) % 5];
+  const bp = Math.floor(beatPos(t));
+  for (const side of [0, 1]) {
+    X.save(); X.beginPath(); X.rect(side * W / 2, 0, W / 2, H); X.clip();
+    if (side) stripes(h2, t, 60, .5); else dots(c.hue, t); floor(side ? h2 : c.hue, 900);
+    const turn = bp % 2 === side, p = dancePose(t, side, turn ? 'up' : 'hop', turn ? punchAt(t) : 0);
+    princess(W / 4 + side * W / 2, 980, 1.25, cast((c.seed + side * 7) % 12), p); X.restore();
+  }
+  ink(14); X.beginPath(); X.moveTo(W / 2, 0); X.lineTo(W / 2, H); X.stroke();
+};
+SH.judgeburst = (lt, t, c) => { rays('pink', t, W / 2, H / 2, 20, .8, '#FFD23A'); floor('violet', 820); crowd(t, c, 'all', 2); sparkles(t, 99, 20); };
+SH.outro = (lt, t, c) => { // the lone princess again, a curtsy, then a polaroid freeze
+  const fr = 52.0, cut = 53.15;
+  const tt = Math.min(t, fr);
+  const draw = () => {
+    stripes('pink', tt, 70, -.5, 30); floor('pink', 860);
+    const k = clamp((tt - 50.4) / .9), cur = Math.sin(k * Math.PI);
+    princess(W / 2, 900 + cur * 30, 1.35, cast(0), { hy: 0, sq: cur * .25, arms: [.6 + cur * .5, .6 + cur * .5], mouth: 0, blink: k > .3 && k < .8 ? 1 : 0, twirl: cur * .4 });
+  };
+  if (t < fr) { draw(); return; }
+  // freeze → polaroid on a cream card
+  const k = eo((t - fr) / .35);
+  X.fillStyle = '#FFF3DC'; X.fillRect(0, 0, W, H); dots('yellow', 0, 100, 14, 0);
+  X.save(); X.translate(W / 2, H / 2); X.rotate(-.06 * k); X.scale(lerp(1, .58, k), lerp(1, .58, k));
+  rr(-W / 2 - 50, -H / 2 - 50, W + 100, H + 260, 10); fs(K.white, 14 / lerp(1, .58, k), 26);
+  X.save(); X.beginPath(); X.rect(-W / 2, -H / 2, W, H); X.clip(); X.translate(-W / 2, -H / 2); draw(); X.restore();
+  X.restore();
+  if (t > cut) { X.fillStyle = K.ink; X.fillRect(0, 0, W, H); }
+};
+
+// ---- judgement words (overlay)
+function judge(t) {
+  for (const [tj, w] of P.judge) {
+    const d = t - tj; if (d < 0 || d > 1.0) continue;
+    const s = back(d / .14) * (1 - ei((d - .85) / .15)), col = ['#FFD23A', '#FF5FA8'][w.length % 2];
+    X.save(); X.translate(W / 2, 230); X.rotate(-.08); X.scale(s, s);
+    X.font = '700 190px Fredoka'; X.textAlign = 'center'; X.textBaseline = 'middle';
+    X.lineJoin = 'round'; X.lineWidth = 30; X.strokeStyle = K.ink; X.save(); X.translate(12, 12); X.fillStyle = K.ink; X.fillText(w, 0, 0); X.restore();
+    X.strokeText(w, 0, 0); X.fillStyle = col; X.fillText(w, 0, 0); X.restore();
+  }
+}
+
+// ---- render
+const CUTS = P.cuts;
+window.DUR = P.dur;
+window.render = (t) => {
+  let i = lastBefore(CUTS.map(c => c.t), t); if (i < 0) i = 0;
+  const c = CUTS[i], lt = t - c.t;
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  // beat punch: zoom around centre from low transients (+ extra on strong sections)
+  const big = (t >= 45.76 && t < 49) || (t >= 17.45 && t < 19) ? 1.6 : 1;
+  const z = 1 + Math.min(.06, punchAt(t) * .035 * big + hiAt(t) * .008);
+  X.save(); X.translate(W / 2, H / 2); X.scale(z, z); X.translate(-W / 2, -H / 2);
+  (SH[c.shot] || SH.texture)(lt, t, c);
+  judge(t);
+  X.restore();
+  // cut flash: short white on every cut, stronger on low hits
+  if (lt < .09 && c.shot !== 'lone' && i > 0) { X.fillStyle = `rgba(255,255,255,${(c.strong ? .75 : .4) * (1 - lt / .09)})`; X.fillRect(0, 0, W, H); }
+};
+window.TEXTS = (t) => P.judge.filter(([tj]) => t >= tj && t <= tj + 1).map(([tj, w]) => ({ id: 'j' + tj, text: w, x0: 300, y0: 100, x1: 1620, y1: 360, pass: true }));
+// sound events for the mixer
+const EV = [];
+CUTS.forEach((c, i) => { if (i) EV.push({ t: c.t, type: c.strong ? 'hit' : 'snap', shot: c.shot }); if (['texture', 'hem'].includes(c.shot)) EV.push({ t: c.t, type: 'whoosh' }); });
+BUILD.slice(0, 18).forEach((b, n) => { EV.push({ t: b - .3, type: 'fall', n }); EV.push({ t: b, type: 'pip', n }); });
+EV.push({ t: 13.7, type: 'spot' });
+P.judge.forEach(([tj]) => EV.push({ t: tj, type: 'stamp' }));
+EV.push({ t: 52.0, type: 'shutter' }); EV.push({ t: 50.4, type: 'bell' });
+window.EV = EV.sort((a, b) => a.t - b.t);
+document.fonts.load('700 190px Fredoka').then(() => document.fonts.ready).then(() => { render(0); window.READY = true; });
+</script></body></html>

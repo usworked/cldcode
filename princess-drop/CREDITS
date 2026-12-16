@@ -1,0 +1,4 @@
+Princess Drop — credits
+- Music: the user's own recording (music.wav, supplied by the user). The user is responsible for its rights.
+- Font: Fredoka (SIL Open Font License 1.1), via the Lemo-Opuscar core/fonts subset.
+- Picture: drawn in code (canvas 2D). Sound effects: synthesized in mix.py (numpy/scipy). No third-party samples.
