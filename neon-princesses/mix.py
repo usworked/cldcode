@@ -43,6 +43,7 @@ for e in ev['ev']:
     elif ty == 'relay': add(fx, relay(1), t, .25*g, rng.uniform(-.4, .4))
     elif ty == 'whoosh': add(fx, whoosh(.35, 1), t - .1, .35*g)
     elif ty == 'boom': add(fx, thump(1, 55), t, .6); [add(fx, strike(1), t + k*.03, .25, (k-3)/3) for k in range(7)]
+    elif ty == 'snap': add(fx, clack(2.2, 1), t, .18*g, rng.uniform(-.5, .5)); add(fx, hp(noise(.04), 4000) * np.exp(-t_(.04)/.01), t, .12*g)
     elif ty == 'plop': add(fx, plop(1), t, .4)
 
 # ambience: rain bed + transformer hum (hum louder in the breakdown)

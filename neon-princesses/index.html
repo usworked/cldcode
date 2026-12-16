@@ -202,6 +202,10 @@ const PUD = [];
 const HX = SIGNS[HERO].x, HY = SIGNS[HERO].y;
 const B_SHOTS = [[3 * 238 + 165 + 120, rowY(0) + 120, 2.3], [colX(6), rowY(1) + 10, 2.6], [colX(1) + 110, rowY(2) - 20, 2.4], [colX(5) + 120, rowY(0) + 140, 2.0]];
 function camera(t) {
+  const ic = insertCam(t); if (ic) return ic;
+  return camBase(t);
+}
+function camBase(t) {
   if (t < bt(6)) { const u = eio(seg(t, 1.4, bt(6))); return [HX, lerp(1180, HY + 10, u), lerp(1.55, 3.0, u)]; }
   if (t < bt(18)) { const u = seg(t, bt(6), bt(18)); return [HX, HY + 10, lerp(3.0, 3.35, u)]; }
   if (t < bt(32)) { const u = eio(seg(t, bt(18), bt(32))); return [lerp(HX, 1000, u) + Math.sin(u * Math.PI) * 260, lerp(HY + 10, 540, u), lerp(3.0, 1.12, ss(u))]; }
@@ -216,6 +220,48 @@ function camera(t) {
   const u = eio(seg(t, bt(88), DUR - .4));
   return [1000, lerp(560, 1020, u), lerp(1.0, .96, u)];
 }
+
+// ---------- inserts: hard-cut close-ups on the track's transients (onsets.py -> ONSETS) ----------
+const ONSETS = [{t:0.038,s:0.757},{t:0.481,s:0.293},{t:0.737,s:0.732},{t:0.971,s:0.615},{t:1.227,s:0.549},{t:1.467,s:0.574},{t:1.723,s:0.342},{t:1.958,s:0.423},{t:2.449,s:0.382},{t:2.705,s:0.646},{t:2.939,s:0.595},{t:3.371,s:0.501},{t:3.627,s:0.274},{t:3.867,s:0.263},{t:4.358,s:0.327},{t:4.609,s:0.746},{t:4.849,s:0.593},{t:5.099,s:0.598},{t:5.339,s:0.588},{t:5.595,s:0.331},{t:5.83,s:0.368},{t:6.459,s:0.651},{t:6.817,s:0.543},{t:7.067,s:0.626},{t:7.307,s:0.514},{t:7.563,s:0.429},{t:7.798,s:0.336},{t:8.427,s:0.35},{t:8.785,s:0.241},{t:9.041,s:0.318},{t:9.414,s:0.248},{t:9.771,s:0.252},{t:10.395,s:0.277},{t:10.753,s:0.202},{t:11.009,s:0.245},{t:11.499,s:0.343},{t:11.739,s:0.274},{t:12.363,s:0.516},{t:12.715,s:0.423},{t:12.966,s:0.418},{t:13.211,s:0.563},{t:13.462,s:0.628},{t:13.702,s:0.485},{t:14.193,s:0.453},{t:14.443,s:0.675},{t:14.683,s:0.529},{t:14.939,s:0.462},{t:15.174,s:0.643},{t:15.43,s:0.605},{t:15.67,s:0.429},{t:16.155,s:0.495},{t:16.411,s:0.645},{t:16.651,s:0.468},{t:16.902,s:0.352},{t:17.142,s:0.523},{t:17.398,s:0.592},{t:17.633,s:0.56},{t:18.123,s:0.421},{t:18.379,s:0.602},{t:18.619,s:0.494},{t:18.87,s:0.564},{t:19.11,s:0.427},{t:19.35,s:0.538},{t:19.606,s:0.369},{t:20.097,s:0.236},{t:20.347,s:0.585},{t:20.587,s:0.458},{t:20.838,s:0.593},{t:21.078,s:0.469},{t:21.329,s:0.692},{t:21.707,s:0.519},{t:22.059,s:0.633},{t:22.315,s:0.503},{t:22.694,s:0.527},{t:23.046,s:0.403},{t:23.286,s:0.382},{t:23.537,s:0.461},{t:24.027,s:0.259},{t:24.283,s:0.515},{t:24.657,s:0.536},{t:25.014,s:0.549},{t:25.265,s:0.639},{t:25.643,s:0.52},{t:25.995,s:0.519},{t:26.246,s:0.474},{t:26.486,s:0.486},{t:26.737,s:0.423},{t:26.977,s:0.635},{t:27.233,s:0.217},{t:27.473,s:0.312},{t:28.102,s:0.432},{t:28.71,s:0.315},{t:28.95,s:0.287},{t:29.206,s:0.246},{t:29.441,s:0.402},{t:29.931,s:0.38},{t:30.187,s:0.321},{t:30.561,s:0.331},{t:31.051,s:0.434},{t:31.409,s:0.309},{t:31.899,s:0.287},{t:32.155,s:0.279},{t:32.395,s:0.268},{t:33.019,s:0.473},{t:33.377,s:0.485},{t:33.867,s:0.307},{t:34.123,s:0.285},{t:34.358,s:0.476},{t:34.614,s:0.227},{t:34.987,s:0.412},{t:35.345,s:0.372},{t:35.835,s:0.329},{t:36.086,s:0.259},{t:36.326,s:0.373},{t:36.577,s:0.287},{t:36.955,s:0.373},{t:37.313,s:0.411},{t:37.937,s:0.433},{t:38.294,s:0.449},{t:38.545,s:0.275},{t:38.785,s:0.384},{t:39.035,s:0.201},{t:39.275,s:0.457},{t:39.905,s:0.481},{t:40.262,s:0.497},{t:40.507,s:0.355},{t:40.753,s:0.306},{t:41.003,s:0.249},{t:41.243,s:0.393},{t:41.494,s:0.204},{t:41.734,s:0.418},{t:41.985,s:0.226},{t:42.23,s:0.363},{t:42.475,s:0.34},{t:42.721,s:0.564},{t:42.971,s:0.316},{t:43.211,s:0.464},{t:43.702,s:1.0},{t:43.958,s:0.487},{t:44.193,s:0.571},{t:44.443,s:0.73},{t:44.689,s:0.663},{t:44.939,s:0.632},{t:45.313,s:0.485},{t:45.67,s:0.807},{t:46.054,s:0.796},{t:46.411,s:0.734},{t:46.651,s:0.751},{t:46.907,s:0.518},{t:47.281,s:0.736},{t:47.627,s:0.347},{t:47.867,s:0.354},{t:48.134,s:0.21},{t:48.379,s:0.498},{t:48.619,s:0.434},{t:48.875,s:0.631},{t:49.11,s:0.563}];
+const INSERTS = [];
+(function () {
+  let last = -9;
+  ONSETS.forEach((o, k) => {
+    const t = o.t, nx = ONSETS[k + 1] ? ONSETS[k + 1].t : DUR;
+    let thr = .42;
+    if (t < 1.1 || t > DUR - 2.2) return;                       // clean open and final image
+    if (t > bt(60) && t < bt(70)) thr = .75;                     // breakdown keeps its breath
+    if (t > bt(70) && t < bt(72)) thr = 0;                       // pre-drop: rapid montage on every hit
+    if (t > bt(72) - .05 && t < bt(73)) return;                  // the drop strike lands in its own shot
+    if (t > bt(80) && t < bt(84)) thr = .9;                      // one held look at the whole crowd
+    if (o.s < thr || t - last < .2) return;
+    const len = Math.max(.1, Math.min((nx - t) * .92, thr === 0 ? .25 : .5));
+    INSERTS.push({ t0: t, t1: t + len, k, s: o.s, type: Math.floor(hash(k * 7919 + 3) * 9) });
+    last = t;
+  });
+})();
+const litSigns = t => SIGNS.filter(s => signState(s, t).b > .5);
+function insertCam(t) {
+  let lo = 0, hi = INSERTS.length - 1, f = null;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (INSERTS[m].t0 <= t) { f = INSERTS[m]; lo = m + 1; } else hi = m - 1; }
+  if (!f || t >= f.t1) return null;
+  const lit = litSigns(f.t0 + .02), pool = lit.length ? lit : [H];
+  const s = pool[Math.floor(hash(f.k * 31 + 1) * pool.length)];
+  const g = poseOf(s, f.t0 + .02), ox = s.x, oy = s.y + 102, sc = 200, d = t - f.t0;
+  const P = q => [ox + q[0] * sc, oy + q[1] * sc];
+  switch (f.type) {
+    case 0: { const [x, y] = P([0, -.88]); return [x, y, 8.5 + d * 2]; }                      // crown macro, push
+    case 1: { const [x, y] = P([0, -.75]); return [x, y, 6.5]; }                                // face: match cut head to head
+    case 2: { const h = g.arms[f.k % 2][0], [x, y] = P(h); return [x, y, 9]; }                  // hand detail
+    case 3: { const [x, y] = P([.04, 0]); return [x - 8, y, 11]; }                              // electrodes at the hem
+    case 4: return [ox + (hash(f.k) - .5) * 300, 1075, 3.2];                                    // puddle-level reflection
+    case 5: return [s.x + SW / 2 - 19, s.y + SH / 2 - 14, 7];                                   // transformer box, lit board texture
+    case 6: { const q = g.body[Math.floor(hash(f.k * 5) * g.body.length)], [x, y] = P(q); return [x, y, 16 - d * 6]; } // abstract glass fragment
+    case 7: return [s.x, s.y, 2.6];                                                             // full sign, locked
+    default: return t > bt(72) && t < bt(90) ? [200 + hash(f.k) * 1600, 885, 6] : [s.x, s.y - 30, 4.2]; // chaser / medium
+  }
+}
+function flashAt(t) { for (const f of INSERTS) if (f.s > .75 && t >= f.t0 && t < f.t0 + 1 / 30) return .35; return 0; }
 
 // ---------- tube drawing ----------
 function pathOn(c, pts, ox, oy, s, flip) {
@@ -374,6 +420,7 @@ function draw(t, alpha) {
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, HH);
   // fade in / out
   const fade = Math.min(seg(t, 0, .6), 1 - seg(t, DUR - .5, DUR));
+  const fl = flashAt(t); if (fl) { ctx.fillStyle = `rgba(255,255,255,${fl})`; ctx.fillRect(0, 0, W, HH); }
   if (fade < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - fade})`; ctx.fillRect(0, 0, W, HH); }
   ctx.restore();
 }
@@ -391,6 +438,7 @@ for (let k = 1; k < 4; k++) EV.push({ t: bt(32 + k * 8), type: 'whoosh', g: .7 }
 EV.push({ t: bt(32), type: 'whoosh', g: .6 });
 for (let b = 6; b < 100; b++) if (bt(b) < DUR - .4) EV.push({ t: bt(b), type: 'relay', g: b >= 60 && b < 72 ? .5 : .22 });
 EV.push({ t: DUR - 1.2, type: 'plop', g: .8 });
+for (const f of INSERTS) EV.push({ t: f.t0, type: 'snap', g: .3 + .5 * f.s });
 window.EV = EV.filter(e => e.t < DUR);
 window.TEXTS = () => [];
 window.READY = true;

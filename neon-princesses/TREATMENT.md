@@ -45,3 +45,6 @@ Section times from onset analysis of the track: intro 0–3.16, A 3.16–15.9, B
 
 ## Titles
 None: the film is wordless.
+
+## Revision 1: inserts cut on transients
+`onsets.py` finds 157 transients in the track (spectral flux peaks above a moving average). 80 of them get a hard-cut insert (0.1–0.5 s, never a dissolve) that returns to the main shot on the next hit: crown macros, face-to-face match cuts between princesses, hand details, electrode and hem details, puddle-level reflections, transformer box and board texture, abstract glass fragments, locked full signs, marquee chaser close-ups. The density follows the music: every hit above 0.42 strength in the A, B and drop sections; only the strongest in the breakdown, so it keeps its breath; every hit in the two beats before the drop (a rapid montage); none in the drop's own first beat or the final 2.2 s. The strongest hits also get a one-frame white flash, and every insert has a soft relay snap in the mix.
