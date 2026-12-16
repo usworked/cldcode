@@ -5,6 +5,7 @@ LIB=/root/lemo-opuscar
 HERE=$(cd "$(dirname "$0")" && pwd)
 export LIB
 cd "$LIB"
+(cd "$HERE" && "$LIB/.venv/bin/python" transients.py >/dev/null)
 node core/render/events.mjs "$HERE"
 node core/render/video.mjs "$HERE" --fps 24 --workers 4 --out "$HERE/out/video.mp4"
 "$LIB/.venv/bin/python" "$HERE/mix.py"

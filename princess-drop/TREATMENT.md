@@ -48,3 +48,10 @@ Learn from 50s flat-colour shorts and Busby-Berkeley-style overhead formations (
 | Outro | — | chime cascade, iris shhk at end | track fades |
 
 Titles: none (abstract music video). End card: a script "The End" kicker (Oleo Script) for the last 2 s.
+
+## Revision 2: insert shots on the transients
+`transients.py` measures spectral-flux transients (local contrast, ≥ 0.36 s apart, top 70) and writes `inserts.js`.
+On each one the film **smash-cuts** to a 3–7-frame insert and hard-cuts back: no dissolves. Inserts longer than 0.2 s split into a two-shot staccato burst.
+Kinds depend on the section: intro = sparkle/texture macros, then eye, crown, glove, lips and hem close-ups; drop 1 = glove snaps, hem taps, crown, starburst punctuation, three-panel fragments; break = textile texture shots and atmospheric sparkles; drop 2 = overhead flower-princess fragments, bursts and panels; outro = crown/lips.
+Match cut: the crown landing at 3.14 s cuts to a crown extreme close-up. Every insert has a snap push or pull, a random mirror and tilt, a one-frame ink-frame accent on the hit frame, and a quiet "snip" sfx.
+Kept clean: the freeze before drop 1 (11.0–12.2), the dot before drop 2 (35.0–35.95) and "The End" (46.3 s on).

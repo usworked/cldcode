@@ -47,6 +47,8 @@ def S(kind, e):
         n = int(SR * 1.0); return bp(noise(n), 6000, 14000) * env(n, a=0.005, d=0.3) * 0.22
     if kind == 'shhk':
         n = int(SR * 0.3); t = np.arange(n) / SR; return bp(noise(n), 2500, 9000) * np.minimum(1, t / 0.15) * np.exp(-np.maximum(0, t - 0.15) / 0.03) * 0.35
+    if kind == 'cut':
+        n = int(SR * 0.06); return (bp(noise(n), 3000, 12000) * env(n, a=0.0002, d=0.006) + tone(2400, n) * env(n, a=0.0002, d=0.004) * 0.3) * 0.5
     if kind == 'blip':
         n = int(SR * 0.15); return tone(1200, n) * env(n, d=0.04) * 0.4
     raise ValueError(kind)

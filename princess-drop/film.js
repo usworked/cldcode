@@ -1,6 +1,7 @@
 // Princess Drop — a mid-century cartoon music video, locked to the user's track.
 import { setClock, shape, ink, plane, sparkle, star, starPts, rays, kidney, boomerang, ellipse, spline, xform,
   text, paperFinish, clamp, lerp, seg, ss, eo, eio, back, TAU, twos, hash, path } from './engine/toon.js';
+import { INSERTS } from './inserts.js';
 
 // ---------- the music grid (measured from music.wav) ----------
 export const DUR = 49.2;
@@ -365,6 +366,8 @@ function sceneOutro(ctx, t) {
 
 export function renderFilm(ctx, t) {
   setClock(t);
+  const ins = insertAt(t);
+  if (ins) { drawInsert(ctx, t, ins); paperFinish(ctx, 1920, 1080, 0.8); return; }
   if (t < T0) sceneIntro(ctx, t);
   else if (t < BREAK) sceneDrop1(ctx, t);
   else if (t < DROP2) sceneBreak(ctx, t);
@@ -394,3 +397,132 @@ export const EV = (() => {
   return E.sort((a, b) => a.t - b.t);
 })();
 window.TEXTS = t => (t > 46.4 ? [{ id: 'end', text: 'The End', x0: 680, y0: 120, x1: 1240, y1: 280 }] : []);
+
+
+// ================= INSERTS: hard-cut close-ups on the track's transients =================
+// Every insert is a smash cut in and a smash cut out (no dissolves), 3–7 frames long,
+// placed on a measured transient (transients.py). Long ones split into a 2-shot staccato burst.
+function insertAt(t) {
+  for (let i = 0; i < INSERTS.length; i++) { const I = INSERTS[i]; if (t >= I.t && t < I.t + I.d) return { ...I, i }; }
+  return null;
+}
+const SECTION_KINDS = t =>
+  t < 3.0 ? ['sparkle', 'texture', 'sparkle'] :
+  t < T0 ? ['eye', 'crown', 'glove', 'lips', 'hem'] :
+  t < BAR2 ? ['glove', 'hem', 'crown', 'burst', 'eye', 'split'] :
+  t < BREAK ? ['split', 'hem', 'burst', 'lips', 'glove', 'crown', 'eye'] :
+  t < DROP2 ? ['texture', 'sparkle', 'crown', 'eye'] :
+  t < OUT ? ['top', 'burst', 'glove', 'split', 'hem', 'eye'] :
+  ['crown', 'sparkle', 'lips'];
+function groundAt(t) {
+  if (t < T0) return ['turq', 'violet', 'rose', 'sky', 'mustard'][((Math.floor((t - 3.1) / (P * 4)) % 5) + 5) % 5];
+  if (t < BREAK) return GROUNDS[Math.floor(Math.floor(beatOf(t) + 1e-6) / 2) % GROUNDS.length][0];
+  if (t < DROP2) return 'mint';
+  return ['rose', 'turq', 'mustard', 'violet', 'coral', 'lime', 'sky', 'plum'][Math.floor((t - DROP2) / P / 4) % 8];
+}
+const OPP = { turq: 'coral', violet: 'mustard', rose: 'teal', sky: 'orange', mustard: 'violet', lime: 'plum', coral: 'turq', plum: 'lime', mint: 'rose' };
+function drawInsert(ctx, t, I) {
+  const kinds = SECTION_KINDS(I.t);
+  let k = Math.floor(hash(I.i, 3) * kinds.length), u = (t - I.t) / I.d, sub = 0;
+  if (I.d > 0.2 && u >= 0.5) { sub = 1; u = (u - 0.5) * 2; k++; } else if (I.d > 0.2) u *= 2;   // staccato pair
+  let kind = kinds[k % kinds.length];
+  if (Math.abs(I.t - 3.142) < 0.01) kind = 'crown';            // match cut on the landing crown
+  const g = groundAt(I.t), bg = OPP[g] || 'rose', seed = I.i * 7 + sub;
+  const tw = twos(t), z = 1 + 0.06 * eo(u) * (hash(seed, 1) < 0.5 ? 1 : -1);   // a snap push or pull inside the shot
+  const flip = hash(seed, 2) < 0.5 ? 1 : -1;
+  ctx.save();
+  ctx.fillStyle = C[bg]; ctx.fillRect(0, 0, 1920, 1080);
+  ctx.translate(960, 540); ctx.scale(z * flip, z); ctx.rotate((hash(seed, 4) - 0.5) * 0.25); ctx.translate(-960, -540);
+  const G = C[GOWNS[seed % 10][0]], GD = C[GOWNS[seed % 10][1]];
+  switch (kind) {
+    case 'crown': {      // extreme close-up: the crown fills the frame, glints on the hit
+      rays(ctx, 960, 620, 28, 1600, C.white, { rot: tw * 0.4, alpha: 0.25 });
+      ctx.save(); ctx.translate(960, 760); drawCrown(ctx, 0, 0, 11, seed); ctx.restore();
+      sparkle(ctx, 960 + 380 * flip, 260, 120 * (1 - u * 0.6), { fill: C.white, rot: tw }); break;
+    }
+    case 'eye': {        // a big eye, lashes, the blink lands on the transient
+      plane(ctx, [[-50, -50], [1970, -50], [1970, 1130], [-50, 1130]], C.skin[seed % 5], { grain: 0.3 });
+      shape(ctx, spline([[300, 380], [700, 200], [1250, 230], [1620, 430], [1250, 330], [700, 320]], true, 8), { fill: C.hair[seed % 6], line: 6, seed });
+      const open = u < 0.35 ? 0.15 : 1;
+      shape(ctx, ellipse(960, 600, 150, 230 * open, 40), { fill: C.ink, line: 0, seed: seed + 1, grain: 0 });
+      if (open > 0.5) { shape(ctx, ellipse(1010, 510, 46, 60, 20), { fill: C.white, line: 0, grain: 0, seed: 2 }); sparkle(ctx, 900, 690, 40, { fill: C.white, rot: tw }); }
+      for (let i = 0; i < 4; i++) ink(ctx, [[840 + i * 80, 600 - 230 * open], [800 + i * 95, 520 - 260 * open - (i === 1 || i === 2 ? 40 : 0)]], 14, { seed: i + seed });
+      plane(ctx, ellipse(1380, 860, 170, 100, 30), C.pink, { grain: 0, alpha: 0.9 }); break;
+    }
+    case 'lips': {
+      plane(ctx, [[-50, -50], [1970, -50], [1970, 1130], [-50, 1130]], C.skin[(seed + 2) % 5], { grain: 0.3 });
+      const o = u < 0.4 ? 0.2 : 1;
+      shape(ctx, spline([[560, 500], [760, 430], [960, 470], [1160, 430], [1360, 500], [1160, 500 + 260 * o], [960, 540 + 280 * o], [760, 500 + 260 * o]], true, 10), { fill: C.coral, line: 7, seed });
+      if (o > 0.5) shape(ctx, spline([[700, 560], [960, 600], [1220, 560], [960, 720]], true, 8), { fill: C.white, line: 4, seed: seed + 3 });
+      plane(ctx, ellipse(400, 700, 130, 80, 24), C.pink, { grain: 0 }); plane(ctx, ellipse(1520, 700, 130, 80, 24), C.pink, { grain: 0 }); break;
+    }
+    case 'glove': {      // four-finger glove: a snap, with speed lines
+      const a = lerp(-0.5, 0.15, back(clamp(u / 0.4))) * flip;
+      ctx.save(); ctx.translate(960, 620); ctx.rotate(a); ctx.scale(5, 5);
+      const pts = spline([[-60, 40], [-70, -10], [-62, -60], [-48, -30], [-40, -90], [-24, -40], [-10, -100], [6, -42], [24, -88], [32, -36], [62, -44], [58, -4], [40, 30], [10, 60], [-30, 64]], true, 6);
+      shape(ctx, pts, { fill: C.white, line: 2.2, seed, grain: 0.15 });
+      for (const x of [-30, -6, 18]) ink(ctx, [[x, -30], [x + 2, 0]], 1.2, { seed: x });
+      shape(ctx, [[-50, 50], [40, 34], [52, 110], [-46, 120]], { fill: G, line: 2.2, seed: seed + 2 });
+      ctx.restore();
+      if (u > 0.3) for (let i = 0; i < 9; i++) { const an = i / 9 * TAU, r0 = 420 + 200 * eo(u), r1 = r0 + 120; ink(ctx, [[960 + Math.cos(an) * r0, 400 + Math.sin(an) * r0 * 0.7], [960 + Math.cos(an) * r1, 400 + Math.sin(an) * r1 * 0.7]], 12, { seed: i }); }
+      break;
+    }
+    case 'hem': {        // low detail shot: skirt hem swishing, a shoe taps the floor
+      plane(ctx, [[-50, 760], [1970, 760], [1970, 1130], [-50, 1130]], C.ink, { grain: 0.2, alpha: 0.25 });
+      const sw = lerp(-140, 140, eio(u)) * flip;
+      const sk = [[-200, -100], [2120, -100], [2120, 640]];
+      for (let i = 9; i >= 0; i--) { const x = -200 + i * 258 + sw; sk.push([x + 129, 720], [x, 640]); }
+      shape(ctx, spline(sk, true, 6), { fill: G, line: 7, seed, shade: [{ pts: [[1100 + sw, -100], [2120, -100], [2120, 700], [1300 + sw, 700]], color: GD }] });
+      for (let i = 0; i < 9; i++) shape(ctx, ellipse(-71 + i * 258 + sw, 690, 18, 18, 12), { fill: C.white, line: 0, grain: 0, seed: i });
+      const lift = u < 0.3 ? 40 * (1 - u / 0.3) : 0;
+      shape(ctx, spline([[760, 860 - lift], [1080, 830 - lift], [1180, 900 - lift], [1100, 940 - lift], [780, 940 - lift]], true, 8), { fill: C.mustard, line: 7, seed: seed + 5 });
+      if (lift === 0) for (let i = 0; i < 5; i++) ink(ctx, [[700 + i * 130, 1000], [660 + i * 150, 1050]], 8, { seed: i });
+      break;
+    }
+    case 'sparkle': {    // atmospheric macro on ink
+      ctx.fillStyle = C.ink; ctx.fillRect(-100, -100, 2200, 1300);
+      sparkle(ctx, 960, 540, 520 * back(clamp(u / 0.5)), { fill: C[g] || C.mustard, rot: tw * 0.5 });
+      for (let i = 0; i < 14; i++) sparkle(ctx, 960 + (hash(i, seed) - 0.5) * 1800, 540 + (hash(seed, i) - 0.5) * 1000, 30 + 40 * hash(i, 9), { fill: C.white, rot: i, alpha: 0.8 });
+      break;
+    }
+    case 'texture': {    // texture shot: tight on the textile
+      const cols = ['coral', 'mustard', 'violet', 'rose', 'teal', 'sky'];
+      for (let j = -1; j < 4; j++) for (let i = -1; i < 6; i++) {
+        const x = 200 + i * 420 + (j & 1) * 210, y = 120 + j * 340 + u * 60, h = hash(i + seed, j);
+        const f = C[cols[(i * 5 + j * 3 + seed + 60) % 6]];
+        if (h < 0.5) shape(ctx, kidney(x, y, 150, h * 7), { fill: f, line: 6, seed: i * 9 + j, grain: 0.3 });
+        else shape(ctx, boomerang(x, y, 150, h * 7), { fill: f, line: 6, seed: i * 9 + j, grain: 0.3 });
+      }
+      break;
+    }
+    case 'burst': {      // visual punctuation: hard starburst + colour block
+      plane(ctx, [[-100, -100], [960, -100], [960, 1200], [-100, 1200]], C[g] || C.rose, { grain: 0.2 });
+      star(ctx, 960, 540, 620 * back(clamp(u / 0.4)), { n: 12, inner: 0.45, rot: tw * 0.3, fill: C.white, line: 8 });
+      star(ctx, 960, 540, 260 * back(clamp(u / 0.4)), { n: 8, inner: 0.5, rot: -tw * 0.5, fill: C.mustard, line: 6 });
+      break;
+    }
+    case 'split': {      // fragment: three colour blocks, three princesses, three different poses
+      const cs = [C[g] || C.sky, C[bg], C.cream];
+      for (let i = 0; i < 3; i++) {
+        ctx.save(); ctx.beginPath(); ctx.rect(i * 640, -100, 640, 1300); ctx.clip();
+        ctx.fillStyle = cs[i]; ctx.fillRect(i * 640, -100, 640, 1300);
+        const c = CROWD[(seed + i * 5) % 40];
+        drawPrincess(ctx, i * 640 + 320, 1180 + (i === 1 ? 60 : 0), 1.5, { pose: POSES[(seed + i * 2) % POSES.length], gown: gownFor(seed + i, i === 1 ? bg : g), hairStyle: c.hair, skinI: c.skin, hairI: c.hc, seed: seed + i * 11, hop: i === 1 ? 0 : 40 * (1 - u) });
+        ctx.restore();
+        if (i) ink(ctx, [[i * 640, -50], [i * 640, 1130]], 10, { seed: i, breaks: 0.1 });
+      }
+      break;
+    }
+    case 'top': {        // overhead fragment: one flower-princess, huge, spinning
+      rays(ctx, 960, 540, 20, 1600, C.white, { rot: tw * 0.6, alpha: 0.3 });
+      drawTop(ctx, 960, 540, 330, tw * 1.5 * flip, { gown: GOWNS[seed % 10], hairI: seed, armOut: u > 0.5 ? 1 : 0, seed });
+      break;
+    }
+  }
+  ctx.restore();
+  // edge punch: a thin ink frame on the hit frame only (visual accent)
+  if (t - I.t < 1 / 24) { ctx.strokeStyle = C.ink; ctx.lineWidth = 24; ctx.strokeRect(12, 12, 1896, 1056); }
+}
+// sfx for the cuts: a small percussive "snip" per insert (keeps the cuts audible but under the track)
+for (const I of INSERTS) EV.push({ t: I.t, type: 'cut', gain: 0.4 + 0.6 * I.s, pan: (hash(I.t, 1) - 0.5) * 0.8 });
+EV.sort((a, b) => a.t - b.t);
