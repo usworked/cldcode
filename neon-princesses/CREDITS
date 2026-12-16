@@ -1,0 +1,4 @@
+Music: music.wav, supplied by the user (their recording). Used as provided.
+Picture: drawn entirely in code (index.html), no third-party images or fonts.
+Sound effects: synthesised procedurally (mix.py, using core/audio/sfx.py from the Lemo-Opuscar library).
+Tools: Lemo-Opuscar render tools, Chromium/Playwright, ffmpeg.
