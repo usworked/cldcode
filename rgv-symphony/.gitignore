@@ -1,0 +1,7 @@
+raw/
+out/
+work/
+audio/
+stills/
+tools/__pycache__/
+ffmpeg2pass-*
