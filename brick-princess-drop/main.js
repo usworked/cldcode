@@ -312,6 +312,8 @@ function render(t) {
     }
   }
   cam(t, st); lights(t); palette(t);
+  // clear the foreground: hide any dancer (other than the subject) the lens would sit inside
+  for (const c of crowd) { if (c.i === WHO[st.i] || !c.P.root.visible) continue; const p = c.P.root.position; if (Math.hypot(camera.position.x - p.x, camera.position.z - p.z) < 3.0 && camera.position.y < 11) c.P.root.visible = false; }
   if (!hud(t, st)) post.composer.render();
 }
 
