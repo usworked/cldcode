@@ -367,13 +367,18 @@ function sceneOutro(ctx, t) {
 export function renderFilm(ctx, t) {
   setClock(t);
   const ins = insertAt(t);
-  if (ins) { drawInsert(ctx, t, ins); paperFinish(ctx, 1920, 1080, 0.8); return; }
+  if (ins) { drawInsert(ctx, t, ins); paperFinish(ctx, 1920, 1080, 0.25); return; }
   if (t < T0) sceneIntro(ctx, t);
   else if (t < BREAK) sceneDrop1(ctx, t);
   else if (t < DROP2) sceneBreak(ctx, t);
   else if (t < OUT) sceneDrop2(ctx, t);
   else sceneOutro(ctx, t);
-  paperFinish(ctx, 1920, 1080, 0.8);
+  paperFinish(ctx, 1920, 1080, 0.25);
+}
+// which shot is on screen (drives the shader's gradient: it changes on every cut)
+export function shotKey(t) {
+  const ins = insertAt(t); if (ins) return 10 + ins.i * 2 + (ins.d > 0.2 && (t - ins.t) / ins.d >= 0.5 ? 1 : 0);
+  return t < 3.1 ? 0 : t < T0 ? 1 : t < BAR2 ? 2 : t < BREAK ? 3 : t < DROP2 ? 4 : t < 44.0 ? 5 : 6;
 }
 
 // crown in outro: drawn by drawPrincess (crown: true default)

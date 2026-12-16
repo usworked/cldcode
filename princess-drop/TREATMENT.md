@@ -55,3 +55,6 @@ On each one the film **smash-cuts** to a 3–7-frame insert and hard-cuts back: 
 Kinds depend on the section: intro = sparkle/texture macros, then eye, crown, glove, lips and hem close-ups; drop 1 = glove snaps, hem taps, crown, starburst punctuation, three-panel fragments; break = textile texture shots and atmospheric sparkles; drop 2 = overhead flower-princess fragments, bursts and panels; outro = crown/lips.
 Match cut: the crown landing at 3.14 s cuts to a crown extreme close-up. Every insert has a snap push or pull, a random mirror and tilt, a one-frame ink-frame accent on the hit frame, and a quiet "snip" sfx.
 Kept clean: the freeze before drop 1 (11.0–12.2), the dot before drop 2 (35.0–35.95) and "The End" (46.3 s on).
+
+## Revision 3: 3D shader finish
+Every frame passes through a WebGL2 shader (`shade.js`): luminance-derived relief gives the flat cels a lit, enamel-like 3D bevel (diffuse + satin specular + rim light), a diagonal two-tone jewel gradient light that changes on every cut (`shotKey`) and turns slowly within a shot, richer saturation, bloom, a vignette and a filmic shoulder. Paper grain reduced for a cleaner, minimal finish.

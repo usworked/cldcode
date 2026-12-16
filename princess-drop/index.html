@@ -3,14 +3,16 @@
 <style>
 @font-face { font-family: 'Oleo'; src: url(fonts/OleoScript-Bold.ttf) format('truetype'); font-weight: 700; font-display: block; }
 html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0;display:block}</style>
-</head><body><canvas id="c" width="1920" height="1080"></canvas>
+</head><body><canvas id="gl" width="1920" height="1080"></canvas>
 <script type="module">
 import { textures } from './engine/toon.js';
-const cv = document.getElementById('c'), g = cv.getContext('2d');
+import { initShade, shade } from './shade.js';
+const src = new OffscreenCanvas(1920, 1080), g = src.getContext('2d');
 await document.fonts.load('700 80px Oleo');
 textures();
 const film = await import('./film.js');
+initShade(document.getElementById('gl'));
 window.DUR = film.DUR; window.EV = film.EV;
-window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); film.renderFilm(g, t); };
+window.render = t => { g.setTransform(1, 0, 0, 1, 0, 0); film.renderFilm(g, t); shade(src, t, film.shotKey(t)); };
 window.READY = true;
 </script></body></html>
