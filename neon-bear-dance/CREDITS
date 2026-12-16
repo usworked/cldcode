@@ -1,0 +1,7 @@
+Neon Bear Dance — credits
+
+Music: "aabijax1.wav", supplied by the user (their own material; rights as held by the user).
+Picture: drawn entirely in code (Canvas 2D) for this film; neon letters, bear poses and street are procedural.
+Sound effects: synthesised procedurally (numpy/scipy), using the Lemo-Opuscar library's core/audio/sfx.py.
+Tools: Lemo-Opuscar library (render tools), Playwright/Chromium, ffmpeg.
+No third-party images, fonts or samples are used.

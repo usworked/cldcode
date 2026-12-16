@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Neon Bear Dance</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { clamp, lerp, seg, ss, eio, eo, mulberry, hash, vnoise } from '/core/lib.js';
+
+const W = innerWidth, H = innerHeight;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+// ---------- timing ----------
+const P = 60 / 122.9653, PH = 0.37816;
+const B = k => PH + k * P;                 // beat k time
+const beatAt = t => (t - PH) / P;
+const DUR = 164.85; window.DUR = DUR;
+const EV = [];
+
+// ---------- colours ----------
+const C = {
+  bear: [255, 180, 58], cheek: [255, 95, 168],
+  blue: [61, 117, 255], turq: [31, 242, 217], green: [70, 255, 122], violet: [176, 91, 255], red: [255, 42, 8], white: [235, 240, 255],
+};
+const rgba = (c, a = 1, m = 1) => `rgba(${Math.min(255, c[0] * m) | 0},${Math.min(255, c[1] * m) | 0},${Math.min(255, c[2] * m) | 0},${a})`;
+
+// ---------- geometry helpers ----------
+function fillet(pts, r) { // round corners of polyline
+  if (pts.length < 3) return pts;
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]];
+    const d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
+    const rr = Math.min(r, d1 / 2, d2 / 2);
+    const p1 = [b[0] + (a[0] - b[0]) * rr / d1, b[1] + (a[1] - b[1]) * rr / d1];
+    const p2 = [b[0] + (c[0] - b[0]) * rr / d2, b[1] + (c[1] - b[1]) * rr / d2];
+    for (let k = 0; k <= 6; k++) { const u = k / 6; const q = 1 - u;
+      out.push([q * q * p1[0] + 2 * q * u * b[0] + u * u * p2[0], q * q * p1[1] + 2 * q * u * b[1] + u * u * p2[1]]); }
+  }
+  out.push(pts[pts.length - 1]); return out;
+}
+// letters: monoline strokes on a 0..1 (w) x 0..1 (h) grid, y up
+const LET = {
+  A: [[[0, 0], [0.5, 1], [1, 0]], [[0.22, 0.42], [0.78, 0.42]]],
+  C: [[[1, 0.85], [0.7, 1], [0.3, 1], [0, 0.7], [0, 0.3], [0.3, 0], [0.7, 0], [1, 0.15]]],
+  D: [[[0, 0], [0, 1], [0.55, 1], [1, 0.7], [1, 0.3], [0.55, 0], [0, 0]]],
+  E: [[[1, 1], [0, 1], [0, 0], [1, 0]], [[0, 0.5], [0.75, 0.5]]],
+  G: [[[1, 0.85], [0.7, 1], [0.3, 1], [0, 0.7], [0, 0.3], [0.3, 0], [0.75, 0], [1, 0.2], [1, 0.45], [0.55, 0.45]]],
+  H: [[[0, 1], [0, 0]], [[1, 1], [1, 0]], [[0, 0.5], [1, 0.5]]],
+  I: [[[0.5, 1], [0.5, 0]]],
+  L: [[[0, 1], [0, 0], [0.9, 0]]],
+  N: [[[0, 0], [0, 1], [1, 0], [1, 1]]],
+  O: [[[0.3, 0], [0, 0.3], [0, 0.7], [0.3, 1], [0.7, 1], [1, 0.7], [1, 0.3], [0.7, 0], [0.3, 0]]],
+  P: [[[0, 0], [0, 1], [0.7, 1], [1, 0.8], [1, 0.6], [0.7, 0.45], [0, 0.45]]],
+  T: [[[0, 1], [1, 1]], [[0.5, 1], [0.5, 0]]],
+  S: [[[1, 0.85], [0.7, 1], [0.3, 1], [0, 0.8], [0.15, 0.55], [0.85, 0.45], [1, 0.2], [0.7, 0], [0.3, 0], [0, 0.15]]],
+};
+function word(str, x, y, h, gap = 0.35) { // returns strokes (world metres)
+  const strokes = []; let cx = x; const w = h * 0.62;
+  for (const ch of str) {
+    if (ch === ' ') { cx += w * 0.8; continue; }
+    const ww = ch === 'I' ? w * 0.2 : w;
+    for (const s of LET[ch]) strokes.push(fillet(s.map(p => [cx + (ch === 'I' ? -w * 0.4 + p[0] * w : p[0] * ww), y + p[1] * h]), h * 0.12));
+    cx += ww + h * gap;
+  }
+  return { strokes, width: cx - x - h * gap };
+}
+
+// ---------- bear rig (SDF → contour) ----------
+const sdCirc = (x, y, cx, cy, r) => Math.hypot(x - cx, y - cy) - r;
+const sdEll = (x, y, cx, cy, rx, ry) => { const k = Math.hypot((x - cx) / rx, (y - cy) / ry); return (k - 1) * Math.min(rx, ry); };
+function sdCap(x, y, ax, ay, bx, by, r) { const px = x - ax, py = y - ay, dx = bx - ax, dy = by - ay; const h = clamp((px * dx + py * dy) / (dx * dx + dy * dy)); return Math.hypot(px - dx * h, py - dy * h) - r; }
+const smin = (a, b, k) => { const h = clamp(0.5 + 0.5 * (b - a) / k); return lerp(b, a, h) - k * h * (1 - h); };
+const deg = Math.PI / 180;
+function limb(sx, sy, a1, a2, l1, l2) { // angles in deg from straight down, positive = outward handled by caller
+  const ex = sx + Math.sin(a1 * deg) * l1, ey = sy - Math.cos(a1 * deg) * l1;
+  const hx = ex + Math.sin((a1 + a2) * deg) * l2, hy = ey - Math.cos((a1 + a2) * deg) * l2;
+  return [sx, sy, ex, ey, hx, hy];
+}
+// pose: {x,y(bob),lean, aL:[a1,a2], aR, lL, lR, tilt, eyes, mouth, back}
+function poseGeom(p) {
+  const bob = p.y || 0, sq = p.sq || 0;          // sq>0 squash
+  const body = { cx: 0, cy: 0.40 + bob - sq * 0.06, rx: 0.27 + sq * 0.04, ry: 0.30 - sq * 0.05 };
+  const head = { cx: (p.hx || 0), cy: 0.86 + bob - sq * 0.1, r: 0.27 };
+  const tl = (p.tilt || 0) * deg;
+  const ear = s => ({ cx: head.cx + Math.sin(tl + s * 0.72) * 0.27, cy: head.cy + Math.cos(tl + s * 0.72) * 0.27, r: 0.095 });
+  const shY = body.cy + 0.14;
+  const aL = p.aL || [15, 10], aR = p.aR || [15, 10];
+  const armL = limb(-0.2, shY, -aL[0], -aL[1], 0.19, 0.17), armR = limb(0.2, shY, aR[0], aR[1], 0.19, 0.17);
+  const hipY = body.cy - 0.2;
+  const lL = p.lL || [5, 0], lR = p.lR || [5, 0];
+  const legL = limb(-0.13, hipY, -lL[0], -lL[1], 0.13 - sq * 0.02, 0.12), legR = limb(0.13, hipY, lR[0], lR[1], 0.13 - sq * 0.02, 0.12);
+  return { body, head, earL: ear(-1), earR: ear(1), armL, armR, legL, legR, tl };
+}
+function bearSDF(g) {
+  return (x, y) => {
+    let d = sdEll(x, y, g.body.cx, g.body.cy, g.body.rx, g.body.ry);
+    d = smin(d, sdCirc(x, y, g.head.cx, g.head.cy, g.head.r), 0.06);
+    d = smin(d, sdCirc(x, y, g.earL.cx, g.earL.cy, g.earL.r), 0.03);
+    d = smin(d, sdCirc(x, y, g.earR.cx, g.earR.cy, g.earR.r), 0.03);
+    for (const a of [g.armL, g.armR]) { d = smin(d, sdCap(x, y, a[0], a[1], a[2], a[3], 0.07), 0.04); d = smin(d, sdCap(x, y, a[2], a[3], a[4], a[5], 0.065), 0.03); }
+    for (const a of [g.legL, g.legR]) { d = smin(d, sdCap(x, y, a[0], a[1], a[2], a[3], 0.085), 0.04); d = smin(d, sdCap(x, y, a[2], a[3], a[4], a[5], 0.08), 0.03); }
+    return d;
+  };
+}
+function contour(f, x0, y0, x1, y1, n) { // marching squares, longest loop
+  const nx = n, ny = Math.round(n * (y1 - y0) / (x1 - x0)), dx = (x1 - x0) / nx, dy = (y1 - y0) / ny;
+  const v = new Float32Array((nx + 1) * (ny + 1));
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) v[j * (nx + 1) + i] = f(x0 + i * dx, y0 + j * dy);
+  const V = (i, j) => v[j * (nx + 1) + i];
+  const key = p => (p[0] * 1e4 | 0) + ',' + (p[1] * 1e4 | 0);
+  const edges = new Map();
+  const ip = (i1, j1, i2, j2) => { const a = V(i1, j1), b = V(i2, j2), u = a / (a - b); return [x0 + (i1 + (i2 - i1) * u) * dx, y0 + (j1 + (j2 - j1) * u) * dy]; };
+  const segs = [];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const c = (V(i, j) < 0 ? 1 : 0) | (V(i + 1, j) < 0 ? 2 : 0) | (V(i + 1, j + 1) < 0 ? 4 : 0) | (V(i, j + 1) < 0 ? 8 : 0);
+    if (c === 0 || c === 15) continue;
+    const e = [ip(i, j, i + 1, j), ip(i + 1, j, i + 1, j + 1), ip(i, j + 1, i + 1, j + 1), ip(i, j, i, j + 1)]; // bottom,right,top,left
+    const T = { 1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]], 5: [[3, 0], [1, 2]], 6: [[0, 2]], 7: [[3, 2]], 8: [[2, 3]], 9: [[2, 0]], 10: [[0, 1], [2, 3]], 11: [[2, 1]], 12: [[1, 3]], 13: [[1, 0]], 14: [[0, 3]] }[c];
+    for (const [a, b] of T) segs.push([e[a], e[b]]);
+  }
+  for (const s of segs) { const k = key(s[0]); edges.set(k, s); }
+  const used = new Set(); let best = [];
+  for (const s of segs) {
+    const k0 = key(s[0]); if (used.has(k0)) continue;
+    const loop = []; let cur = s;
+    while (cur && !used.has(key(cur[0]))) { used.add(key(cur[0])); loop.push(cur[0]); cur = edges.get(key(cur[1])); }
+    if (loop.length > best.length) best = loop;
+  }
+  return best;
+}
+function smoothLoop(pts, it = 3) { for (let k = 0; k < it; k++) pts = pts.map((p, i) => { const a = pts[(i - 1 + pts.length) % pts.length], b = pts[(i + 1) % pts.length]; return [(a[0] + 2 * p[0] + b[0]) / 4, (a[1] + 2 * p[1] + b[1]) / 4]; }); return pts; }
+function resample(pts, step) { const out = [pts[0]]; let acc = 0; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; let d = Math.hypot(b[0] - a[0], b[1] - a[1]); acc += d; if (acc >= step) { out.push(b); acc = 0; } } return out; }
+
+const POSES = {
+  stand: {},
+  sleep: { y: -0.03, sq: 0.3, tilt: 14, eyes: 'closed', mouth: 'none', aL: [5, 5], aR: [5, 5] },
+  bob: { y: -0.06, sq: 0.6, aL: [30, 40], aR: [30, 40], lL: [20, -30], lR: [20, -30] },
+  up: { y: 0.03, aL: [150, 10], aR: [150, 10], eyes: 'happy', mouth: 'o' },
+  clap: { y: 0.05, aL: [165, 25], aR: [165, 25], eyes: 'happy', mouth: 'smile' },
+  pointUR: { hx: 0.03, tilt: -10, aR: [140, 0], aL: [30, 80], lL: [12, 0], lR: [5, 0], mouth: 'o' },
+  pointDL: { hx: -0.03, tilt: 10, aL: [60, 0], aR: [100, 70], lL: [25, -10], lR: [5, 0], y: -0.03 },
+  hipL: { hx: -0.04, tilt: 12, aL: [45, -95], aR: [90, 40], lL: [18, 0], lR: [3, 0] },
+  hipR: { hx: 0.04, tilt: -12, aR: [45, -95], aL: [90, 40], lR: [18, 0], lL: [3, 0] },
+  kickL: { tilt: 8, aL: [110, 30], aR: [110, 30], lL: [75, 0], lR: [2, 0], y: 0.04, mouth: 'o' },
+  kickR: { tilt: -8, aL: [110, 30], aR: [110, 30], lR: [75, 0], lL: [2, 0], y: 0.04, mouth: 'o' },
+  jump: { y: 0.28, aL: [170, 5], aR: [170, 5], lL: [4, 0], lR: [4, 0], eyes: 'happy', mouth: 'o' },
+  ball: { y: -0.1, sq: 1, aL: [60, 90], aR: [60, 90], lL: [40, -70], lR: [40, -70], eyes: 'happy' },
+  waveA: { tilt: -6, aR: [150, 30], aL: [15, 10], eyes: 'wink', mouth: 'smile' },
+  waveB: { tilt: -6, aR: [130, -35], aL: [15, 10], eyes: 'wink', mouth: 'smile' },
+  robotA: { aL: [90, 90], aR: [90, -90], lL: [10, 0], lR: [10, 0] },
+  robotB: { aL: [90, -90], aR: [90, 90], lL: [10, 0], lR: [10, 0] },
+  stepL: { hx: -0.04, tilt: 6, aL: [70, 30], aR: [20, 30], lL: [35, 0], lR: [3, 0] },
+  stepR: { hx: 0.04, tilt: -6, aR: [70, 30], aL: [20, 30], lR: [35, 0], lL: [3, 0] },
+  star: { y: 0.18, aL: [125, 0], aR: [125, 0], lL: [35, 0], lR: [35, 0], eyes: 'happy', mouth: 'o' },
+  bow: { y: -0.04, tilt: 0, hx: 0, sq: 0.4, aL: [10, 60], aR: [10, 60], eyes: 'closed', mouth: 'smile' },
+  sway: { hx: -0.05, tilt: 15, aL: [140, 20], aR: [40, 50], lL: [8, 0], lR: [8, 0], eyes: 'closed', mouth: 'smile' },
+  swayR: { hx: 0.05, tilt: -15, aR: [140, 20], aL: [40, 50], lL: [8, 0], lR: [8, 0], eyes: 'closed', mouth: 'smile' },
+};
+const ART = {};
+for (const [name, p] of Object.entries(POSES)) {
+  const g = poseGeom(p);
+  let loop = contour(bearSDF(g), -0.85, -0.2, 0.85, 1.6, 150);
+  loop = resample(smoothLoop(loop, 4), 0.012);
+  // open at the lowest point nearest x=0 (between legs)
+  let bi = 0, bv = 1e9; loop.forEach((q, i) => { const v = q[1] + Math.abs(q[0]) * 0.8 - (Math.abs(q[0]) < 0.08 ? 1 : 0); if (v < bv) { bv = v; bi = i; } });
+  const n = loop.length, open = []; for (let k = 2; k < n - 1; k++) open.push(loop[(bi + k) % n]);
+  // face (tilted with head)
+  const hc = g.head, tl = g.tl, rot = (x, y) => [hc.cx + x * Math.cos(tl) + y * Math.sin(tl), hc.cy - x * Math.sin(tl) + y * Math.cos(tl)];
+  const face = []; const eyes = p.eyes || 'open';
+  const eye = (sx, kind) => {
+    if (kind === 'open') return [rot(sx, 0.07), rot(sx, 0.0)];
+    if (kind === 'closed') return [rot(sx - 0.045, 0.03), rot(sx, 0.005), rot(sx + 0.045, 0.03)];
+    return [rot(sx - 0.045, 0.0), rot(sx, 0.045), rot(sx + 0.045, 0.0)]; // happy ^
+  };
+  face.push(eye(-0.1, eyes === 'wink' ? 'open' : eyes));
+  face.push(eye(0.1, eyes === 'wink' ? 'closed' : eyes));
+  // nose + muzzle
+  face.push([rot(-0.035, -0.06), rot(0.035, -0.06), rot(0, -0.095), rot(-0.035, -0.06)]);
+  const m = p.mouth || 'smile';
+  if (m === 'smile') face.push([rot(-0.08, -0.12), rot(-0.04, -0.15), rot(0, -0.11), rot(0.04, -0.15), rot(0.08, -0.12)]);
+  if (m === 'o') { const o = []; for (let k = 0; k <= 12; k++) { const a = k / 12 * Math.PI * 2; o.push(rot(Math.sin(a) * 0.035, -0.15 + Math.cos(a) * 0.035)); } face.push(o); }
+  const cheeks = [[rot(-0.17, -0.07), rot(-0.13, -0.08)], [rot(0.13, -0.08), rot(0.17, -0.07)]];
+  ART[name] = { outline: open, face, cheeks, back: !!p.back };
+}
+
+// ---------- the street ----------
+const STREET_W = 44, PXM = 90; // wall texture px per metre
+const WALL_H = 11;
+const wallTex = mk(STREET_W * PXM, WALL_H * PXM);
+(function buildWall() {
+  const g = wallTex.getContext('2d'), R = mulberry(7);
+  g.fillStyle = '#4a3a34'; g.fillRect(0, 0, wallTex.width, wallTex.height);
+  const toY = y => (WALL_H - y) * PXM;
+  // bricks
+  const bw = 0.23 * PXM, bh = 0.075 * PXM;
+  for (let r = 0, y = 0; y < wallTex.height; r++, y += bh) for (let x = -(r % 2) * bw / 2; x < wallTex.width; x += bw) {
+    const v = 0.75 + R() * 0.5, hue = R();
+    g.fillStyle = `rgb(${(120 * v + hue * 25) | 0},${(70 * v) | 0},${(58 * v) | 0})`; g.fillRect(x + 1, y + 1, bw - 2, bh - 2);
+  }
+  // building bays: plaster sections, shutters, shopfronts, windows, drainpipes, AC
+  const bays = [[0, 8], [8, 17], [17, 26], [26, 35], [35, 44]];
+  bays.forEach(([a, b], i) => {
+    if (i % 2 === 1) { g.fillStyle = 'rgba(150,140,128,0.85)'; g.fillRect(a * PXM, 0, (b - a) * PXM, toY(0)); for (let k = 0; k < 4000; k++) { g.fillStyle = `rgba(0,0,0,${R() * 0.08})`; g.fillRect(a * PXM + R() * (b - a) * PXM, R() * wallTex.height, 3, 3); } }
+    g.fillStyle = '#1b1b1d'; g.fillRect(b * PXM - 6, 0, 12, wallTex.height); // seam / drainpipe
+    // upper windows
+    for (let k = 0; k < 3; k++) { const wx = a + 1 + k * (b - a - 2) / 3; for (const wy of [7.2, 9.4]) { g.fillStyle = '#0b0d12'; g.fillRect(wx * PXM, toY(wy + 1.3), 1.1 * PXM, 1.3 * PXM); g.fillStyle = '#2a2622'; g.fillRect(wx * PXM - 6, toY(wy) , 1.1 * PXM + 12, 8); } }
+  });
+  // ground floor: shopfronts and shutters
+  [[1, 6.5, 'shutter'], [9, 15.5, 'shop'], [18.5, 24.5, 'shutter'], [27, 33.5, 'shop'], [36, 43, 'shutter']].forEach(([a, b, k]) => {
+    if (k === 'shutter') { g.fillStyle = '#5c6066'; g.fillRect(a * PXM, toY(2.6), (b - a) * PXM, 2.6 * PXM); for (let y = 0; y < 2.6 * PXM; y += 9) { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(a * PXM, toY(2.6) + y, (b - a) * PXM, 2); } }
+    else { g.fillStyle = '#0e1013'; g.fillRect(a * PXM, toY(2.7), (b - a) * PXM, 2.7 * PXM); g.fillStyle = '#26221e'; for (let x = a; x <= b; x += (b - a) / 3) g.fillRect(x * PXM - 4, toY(2.7), 8, 2.7 * PXM); g.fillRect(a * PXM, toY(2.75), (b - a) * PXM, 10); }
+  });
+  // AC units
+  for (const [x, y] of [[4, 6.3], [13, 6.4], [30, 6.2], [40, 8.6]]) { g.fillStyle = '#8d8f90'; g.fillRect(x * PXM, toY(y + 0.5), 0.8 * PXM, 0.5 * PXM); g.fillStyle = '#3a3b3c'; for (let k = 0; k < 6; k++) g.fillRect(x * PXM + 6, toY(y + 0.45) + k * 7, 0.8 * PXM - 12, 3); }
+  // cables
+  g.strokeStyle = '#111'; g.lineWidth = 3; for (const [y, s] of [[6.0, 0.4], [8.9, 0.6]]) { g.beginPath(); for (let x = 0; x <= STREET_W; x += 0.5) g.lineTo(x * PXM, toY(y - Math.sin(x / 9 * Math.PI) * s)); g.stroke(); }
+})();
+
+// signs: each = {board:[x0,y0,x1,y1,color], tubes:[{strokes,col,D,coat}], id, on(t)->level}
+const SIGNS = [];
+const BOARD = { navy: [10, 22, 38], ox: [42, 11, 13], aub: [26, 10, 36], bottle: [8, 30, 20], black: [12, 12, 14] };
+function addSign(id, x0, y0, x1, y1, board, tubes) { const s = { id, x0, y0, x1, y1, board, tubes }; SIGNS.push(s); return s; }
+function frame(x0, y0, x1, y1, r) { return [fillet([[x0, y0 + r], [x0, y1], [x1, y1], [x1, y0], [x0, y0], [x0, y0 + r * 1.2]], r)]; }
+
+// home stage (bear sign) — x 9..13.4
+const HOME = { cx: 11.2, by: 3.6, sc: 2.0 };
+addSign('home', 9.5, 3.05, 12.9, 7.05, BOARD.navy, [{ strokes: frame(9.65, 3.2, 12.75, 6.9, 0.25), col: C.blue, D: 0.016 }]);
+const wD = word('DANCE', 2.0, 7.4, 0.55); addSign('dance', 1.6, 7.15, 2.4 + wD.width, 8.25, BOARD.aub, [{ strokes: wD.strokes, col: C.violet, D: 0.018, coat: 1 }]);
+const wO = word('OPEN', 13.9, 3.3, 0.38); addSign('open', 13.6, 3.05, 14.2 + wO.width, 3.95, BOARD.ox, [{ strokes: wO.strokes, col: C.red, D: 0.016 }, { strokes: frame(13.7, 3.12, 14.1 + wO.width, 3.88, 0.1), col: C.blue, D: 0.012 }]);
+// note
+addSign('note', 6.2, 3.6, 8.2, 5.9, BOARD.bottle, [{ strokes: [fillet([[7.0, 4.15], [7.0, 5.6], [7.8, 5.75], [7.8, 4.3]], 0.05), (() => { const o = []; for (let k = 0; k <= 16; k++) { const a = k / 16 * 6.283; o.push([6.82 + Math.cos(a) * 0.2, 4.12 + Math.sin(a) * 0.14]); } return o; })(), (() => { const o = []; for (let k = 0; k <= 16; k++) { const a = k / 16 * 6.283; o.push([7.62 + Math.cos(a) * 0.2, 4.27 + Math.sin(a) * 0.14]); } return o; })()], col: C.turq, D: 0.018, coat: 1 }]);
+// star
+const starPts = (cx, cy, r) => { const o = []; for (let k = 0; k <= 10; k++) { const a = Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r; o.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } return fillet(o, 0.03); };
+addSign('star', 15.0, 6.0, 17.2, 8.2, BOARD.black, [{ strokes: [starPts(16.1, 7.08, 0.85)], col: C.green, D: 0.018, coat: 1 }]);
+const wL = word('LATE', 18.6, 7.6, 0.5); addSign('late', 18.2, 7.3, 19.0 + wL.width, 8.4, BOARD.navy, [{ strokes: wL.strokes, col: C.blue, D: 0.018 }]);
+// stage 2 (hop target) with a heart frame
+const heart = (cx, cy, r) => { const o = []; for (let k = 0; k <= 40; k++) { const a = k / 40 * 6.283; const x = 16 * Math.pow(Math.sin(a), 3), y = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a); o.push([cx + x / 17 * r, cy + y / 17 * r]); } return o; };
+const ST2 = { cx: 21.6, by: 3.35, sc: 1.6 };
+addSign('stage2', 19.6, 3.1, 23.6, 6.9, BOARD.ox, [{ strokes: [heart(21.6, 5.0, 2.05)], col: C.turq, D: 0.016 }]);
+// arrow chaser
+const ARW = { x0: 24.4, x1: 27.8, y: 4.7 };
+addSign('arrow', 24.2, 4.25, 28.3, 5.15, BOARD.black, Array.from({ length: 6 }, (_, i) => ({ strokes: [fillet([[ARW.x0 + i * 0.55, 4.45], [ARW.x0 + i * 0.55 + 0.3, 4.7], [ARW.x0 + i * 0.55, 4.95]], 0.05)], col: C.red, D: 0.018, chase: i })));
+// stage 3 (big circle)
+const ST3 = { cx: 31.0, by: 3.3, sc: 1.8 };
+addSign('stage3', 28.9, 3.0, 33.1, 7.3, BOARD.aub, [{ strokes: [(() => { const o = []; for (let k = 0; k <= 48; k++) { const a = k / 48 * 6.283; o.push([31.0 + Math.cos(a) * 1.95, 5.15 + Math.sin(a) * 2.0]); } return o; })()], col: C.green, D: 0.016 }]);
+const wN = word('NIGHT', 34.2, 7.5, 0.5); addSign('night', 33.8, 7.2, 34.6 + wN.width, 8.3, BOARD.bottle, [{ strokes: wN.strokes, col: C.turq, D: 0.018, coat: 1 }]);
+// low stage near the ground
+const ST4 = { cx: 38.6, by: 0.55, sc: 1.55 };
+addSign('low', 36.7, 0.35, 40.5, 3.9, BOARD.navy, [{ strokes: frame(36.85, 0.5, 40.35, 3.75, 0.3), col: C.violet, D: 0.016, coat: 1 }]);
+const wO2 = word('OPEN', 41.0, 3.1, 0.36); addSign('open2', 40.8, 2.85, 41.4 + wO2.width, 3.75, BOARD.ox, [{ strokes: wO2.strokes, col: C.red, D: 0.016 }]);
+const SG = Object.fromEntries(SIGNS.map(s => [s.id, s]));
+
+// ---------- choreography / story ----------
+// sign light levels
+const strikeEnv = (dt) => { // STYLE strike: 100% 50ms, dark 70ms, 70%, dark, ramp
+  if (dt < 0) return 0; if (dt < 0.05) return 1; if (dt < 0.12) return 0.05; if (dt < 0.17) return 0.7; if (dt < 0.22) return 0.05; return Math.min(1, 0.5 + (dt - 0.22) / 0.1 * 0.5);
+};
+const offEnv = dt => dt < 0 ? 1 : dt < 0.04 ? 0.25 : dt < 0.08 ? 0.6 : 0;
+// on/off schedule: list of [time, 'on'|'off'] per sign
+const SCHED = {};
+const sched = (id, t, kind) => { (SCHED[id] = SCHED[id] || []).push([t, kind]); EV.push({ t, type: kind === 'on' ? 'strike' : 'off', id }); };
+// story beats
+const T = { music: B(4), verse: B(36), whip: B(76), hop: B(100), drop1: B(116), bridge: B(152), drop2: B(180), bridge2: B(212), drop3: B(244), build: B(276), brk: B(300), final: B(308), outro: B(320), end: B(328) };
+sched('home', T.music, 'on');
+// hop 1 (pre-drop): bear hops to note? we strike open, stage2 etc. as it lands
+sched('open', B(102), 'on'); sched('stage2', B(104), 'on'); sched('arrow', B(108), 'on'); sched('stage3', B(110), 'on'); sched('low', B(112), 'on');
+// drop 1: the rest strike one per beat
+['dance', 'note', 'star', 'late', 'night', 'open2'].forEach((id, i) => sched(id, T.drop1 + i * P, 'on'));
+// build: signs drop out one per 2 beats
+['open2', 'night', 'late', 'star', 'dance', 'note', 'arrow', 'low', 'stage3', 'stage2', 'open'].forEach((id, i) => sched(id, T.build + 4 * P + i * 2 * P, 'off'));
+// final: all on, home last flickers in breakdown
+['open', 'stage2', 'arrow', 'stage3', 'low', 'dance', 'note', 'star', 'late', 'night', 'open2'].forEach((id, i) => sched(id, T.final + (i % 4) * P / 4, 'on'));
+// outro: off one per beat
+['open2', 'night', 'late', 'star', 'dance', 'note', 'arrow', 'low', 'stage3', 'stage2'].forEach((id, i) => sched(id, T.outro + 4 * P + i * P * 0.5, 'off'));
+sched('open', B(330), 'off');
+sched('home', B(333), 'off');
+function signLevel(id, t) {
+  const S = SCHED[id] || []; let lvl = 0;
+  for (const [tt, k] of S) { if (t < tt) break; lvl = k === 'on' ? strikeEnv(t - tt) : offEnv(t - tt); }
+  return lvl;
+}
+
+// bear: which stage, which pose, at time t
+const STAGES = { home: HOME, st2: ST2, st3: ST3, st4: ST4 };
+const R = mulberry(42);
+const MOVES = [
+  ['bob', 'stand', 'bob', 'stand'], ['stepL', 'stepR', 'stepL', 'stepR'], ['hipL', 'hipR', 'hipL', 'hipR'], ['up', 'bob', 'up', 'bob'],
+  ['pointUR', 'stand', 'pointDL', 'stand'], ['kickL', 'stand', 'kickR', 'stand'], ['robotA', 'robotB', 'robotA', 'robotB'], ['clap', 'bob', 'clap', 'bob'],
+  ['waveA', 'waveB', 'waveA', 'waveB'], ['sway', 'swayR', 'sway', 'swayR'], ['ball', 'jump', 'ball', 'star'],
+];
+// per-beat timeline of {stage, pose, flip} built once
+const BEATS = []; // index = beat number (0..340), plus half-beat entries for 8th sections
+function choreo() {
+  const nb = 340;
+  for (let k = 0; k < nb; k++) BEATS[k] = { stage: 'home', a: 'stand', b: null };
+  const set = (k0, k1, f) => { for (let k = k0; k < k1; k++) f(k); };
+  // intro: asleep until strike, blink, nods
+  set(0, 20, k => BEATS[k].a = 'sleep');
+  set(20, 36, k => BEATS[k].a = k % 2 ? 'stand' : 'bob');
+  BEATS[22].a = 'stand'; BEATS[23].a = 'stand';
+  // verse: one move per bar
+  const seq = (k0, k1, list, eighth = false) => { let m = 0; for (let k = k0; k < k1; k += 4) { const mv = list[m++ % list.length]; for (let j = 0; j < 4 && k + j < k1; j++) { BEATS[k + j].a = mv[j]; if (eighth) BEATS[k + j].b = mv[(j + 1) % 4]; } } };
+  seq(36, 76, [MOVES[0], MOVES[1], MOVES[2], MOVES[1], MOVES[3], MOVES[7], MOVES[4], MOVES[2], MOVES[9], MOVES[3]]);
+  // whip: bear points at the dark street
+  set(76, 100, k => BEATS[k].a = (k >> 1) % 2 ? 'pointUR' : 'stand');
+  seq(84, 100, [MOVES[1], MOVES[4], MOVES[1], MOVES[4]]);
+  // hops: home → st2 (104) → st3 (110) → st4 (112..) → back home at drop
+  set(100, 116, k => { const h = [['home', 'ball'], ['home', 'jump'], ['st2', 'jump'], ['st2', 'ball'], ['st2', 'ball'], ['st2', 'jump'], ['st2', 'up'], ['st2', 'bob'], ['st2', 'ball'], ['st3', 'jump'], ['st3', 'ball'], ['st3', 'star'], ['st4', 'jump'], ['st4', 'ball'], ['st4', 'up'], ['home', 'jump']][k - 100]; BEATS[k].stage = h[0]; BEATS[k].a = h[1]; });
+  BEATS[101].mid = [10.2 + 6, 5.5]; // airborne marker unused
+  // drop 1: 8ths on home
+  seq(116, 152, [MOVES[3], MOVES[5], MOVES[6], MOVES[2], MOVES[10], MOVES[7], MOVES[1], MOVES[5], MOVES[10]], true);
+  // bridge: low stage (puddle)
+  set(152, 180, k => BEATS[k].stage = 'st4');
+  seq(152, 180, [MOVES[9], MOVES[1], MOVES[8], MOVES[2], MOVES[9], MOVES[4], MOVES[0]]);
+  // drop 2: hop across stages every 2 bars, 8ths
+  seq(180, 212, [MOVES[3], MOVES[6], MOVES[5], MOVES[10], MOVES[2], MOVES[7], MOVES[1], MOVES[10]], true);
+  set(180, 212, k => { const i = ((k - 180) / 8) | 0; BEATS[k].stage = ['st4', 'st3', 'st2', 'home'][i]; if ((k - 180) % 8 === 0) { BEATS[k].a = 'ball'; BEATS[k].b = 'jump'; } });
+  // bridge 2: close performance on home
+  seq(212, 244, [MOVES[8], MOVES[9], MOVES[4], MOVES[2], MOVES[8], MOVES[0], MOVES[9], MOVES[6]]);
+  // drop 3: big chorus on 8ths
+  seq(244, 276, [MOVES[10], MOVES[3], MOVES[5], MOVES[7], MOVES[6], MOVES[10], MOVES[2], MOVES[3]], true);
+  // build: slower, more sway, the street dropping out
+  seq(276, 300, [MOVES[9], MOVES[0], MOVES[9], MOVES[1], MOVES[9], MOVES[0]]);
+  // breakdown: slump
+  set(300, 308, k => BEATS[k].a = k < 304 ? 'bow' : 'sleep');
+  // final drop
+  seq(308, 320, [MOVES[10], MOVES[3], MOVES[5]], true);
+  BEATS[308].a = 'star'; BEATS[308].b = 'up';
+  // outro
+  seq(320, 328, [MOVES[9], MOVES[0]]);
+  set(328, 340, k => BEATS[k].a = k < 333 ? ((k % 2) ? 'waveA' : 'waveB') : 'bow');
+}
+choreo();
+// export switch events
+for (let k = 20; k < 334; k++) { const e = BEATS[k]; EV.push({ t: B(k), type: 'pose', p: e.a, stage: e.stage }); if (e.b) EV.push({ t: B(k + 0.5), type: 'pose8', p: e.b }); if (e.a === 'ball' && BEATS[k - 1] && BEATS[k - 1].a === 'jump') EV.push({ t: B(k), type: 'land' }); if (k > 0 && e.stage !== BEATS[k - 1].stage) EV.push({ t: B(k), type: 'hop' }); }
+function bearState(t) {
+  const bf = beatAt(t); const k = Math.floor(bf);
+  if (k < 0) return { stage: 'home', pose: 'sleep', prev: null };
+  const e = BEATS[Math.min(k, BEATS.length - 1)];
+  const pose = (e.b && bf - k >= 0.5) ? e.b : e.a;
+  // blink in intro
+  let p = pose; if (k >= 20 && k < 36 && (bf % 8) > 7.85) p = 'sleep';
+  if (k === 21 || (k === 20 && bf - k > 0.5)) p = 'sleep';
+  const prevE = BEATS[k - 1]; const jumped = prevE && (prevE.a === 'jump' || prevE.b === 'jump') && (bf - k) < 0.12;
+  return { stage: e.stage, pose: p, ghost: jumped ? (prevE.b || prevE.a) : null, ghostStage: prevE ? prevE.stage : null };
+}
+function bearLevel(t) {
+  if (t < T.music) return 0;
+  let l = strikeEnv(t - T.music);
+  // breakdown: pale & flicker, near death, then strike=life at final
+  if (t >= T.brk && t < T.final) { const u = seg(t, T.brk, T.final); const fl = hash(Math.floor(t * 30)) > (0.25 + u * 0.5) ? 1 : 0.25; l = lerp(0.9, 0.25, u) * fl; }
+  if (t >= T.final) l = strikeEnv(t - T.final);
+  if (t >= B(333)) l = offEnv(t - B(333));
+  return l;
+}
+const bearPale = t => (t >= T.brk && t < T.final) ? seg(t, T.brk, T.brk + 2 * P) : 0;
+EV.push({ t: T.brk, type: 'fail' }); EV.push({ t: T.final, type: 'life' });
+
+// ---------- camera ----------
+// keys: [t, x, y, scale(px/m)]
+const cam = (x, y, s) => ({ x, y, s });
+function camera(t) {
+  const K = [];
+  const key = (tt, x, y, s, e = eio) => K.push([tt, x, y, s, e]);
+  // shot 1: dark street wide
+  key(0, 16, 5.2, 70); key(T.music - 0.1, 15, 4.8, 80);
+  // shot 2: macro eye -> pull back to medium
+  key(T.music, 10.95, 5.05, 900); key(T.music + 2 * P, 10.95, 5.05, 820, ss);
+  key(B(20), 11.0, 4.9, 380, eio); key(B(36), 11.2, 5.0, 300, eio);
+  // shot 3: verse locked then slow push
+  key(B(56), 11.2, 5.0, 300); key(B(76), 11.2, 5.1, 360, eio);
+  // shot 4 whip pan to dark signs and back
+  key(B(78), 11.2, 5.1, 300, eio); key(B(79), 26, 5.4, 170, eio); key(B(90), 31, 5.4, 160, eio); key(B(91), 13.5, 5.2, 210, eio); key(B(100), 13.8, 5.2, 200, eio);
+  // shot 5 truck following hops
+  key(B(103), 17, 5.0, 170, eio); key(B(109), 27, 4.9, 160, eio); key(B(113), 35, 4.0, 160, eio); key(B(115.6), 30, 4.6, 120, eio);
+  // shot 6 drop: pull back & rise to whole street
+  key(T.drop1, 14, 5.0, 200, eo); key(B(124), 16.5, 5.4, 95, eio); key(B(144), 19, 5.0, 85, eio); key(B(150), 30, 3.5, 110, eio);
+  // shot 7 crane down to puddle level at low stage
+  key(B(152), 37.5, 1.5, 230, eio); key(B(160), 38.6, 1.0, 260, eio); key(B(178), 38.4, 0.8, 270, eio);
+  // shot 8 truck left following hops (st4 → st3 → st2 → home)
+  key(B(180), 37, 2.2, 170, eio); key(B(188), 31.5, 4.9, 180, eio); key(B(196), 22, 4.9, 180, eio); key(B(204), 12, 5.0, 190, eio); key(B(211.5), 11.2, 5.0, 220, eio);
+  // shot 9 locked medium close
+  key(B(212), 11.2, 4.95, 400, eio); key(B(228), 11.2, 4.95, 400); key(B(230), 11.2, 5.4, 560, eio); key(B(243.5), 11.2, 5.3, 520, eio);
+  // shot 10 wide chorus with gentle push
+  key(B(244), 21, 5.2, 58, eo); key(B(276), 15, 5.0, 110, eio);
+  // shot 11/12 push on the bear through build & breakdown
+  key(B(300), 11.2, 5.0, 330, eio); key(T.final - 0.02, 11.2, 5.4, 480, eio);
+  // shot 13 macro → whip back
+  key(T.final, 11.2, 5.3, 520); key(T.final + 1.0, 19, 5.0, 70, eo); key(T.outro, 21, 5.0, 62, eio);
+  // shot 14 rise to whole street, then tilt down to puddle at the end
+  key(B(330), 16, 5.2, 80, eio); key(B(334), 11.2, 4.6, 140, eio); key(DUR, 11.2, 1.2, 150, eio);
+  let i = 0; while (i < K.length - 1 && K[i + 1][0] <= t) i++;
+  const a = K[i], b = K[Math.min(i + 1, K.length - 1)];
+  if (b[0] <= a[0] || t <= a[0]) return cam(a[1], a[2], remapS(a[3]));
+  const u = b[4]((t - a[0]) / (b[0] - a[0]));
+  const ls = remapS(Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), u)));
+  return cam(lerp(a[1], b[1], u), lerp(a[2], b[2], u), ls);
+}
+const remapS = v => v < 120 ? 50 + v * 0.75 : v < 600 ? 140 + (v - 120) * 0.45 : 356 + (v - 600) * 1.4;
+// screen shake on landings: tiny
+function camShake(t) { return 0; }
+
+// ---------- rendering ----------
+const albedo = mk(W, H), ag = albedo.getContext('2d');
+const scene = mk(W, H), sg = scene.getContext('2d');
+const EW = W / 2 | 0, EH = H / 2 | 0;
+const emi = mk(EW, EH), eg = emi.getContext('2d');
+const l1 = mk(EW / 2, EH / 2), l2 = mk(EW / 8, EH / 8), l3 = mk(EW / 32 | 0, EH / 32 | 0);
+const lt = mk(W, H), ltg = lt.getContext('2d');
+const tubeL = mk(W, H), tg = tubeL.getContext('2d');
+const refl = mk(W, H), rg = refl.getContext('2d');
+let CAM;
+const sx = x => W / 2 + (x - CAM.x) * CAM.s, sy = y => H / 2 - (y - CAM.y) * CAM.s;
+
+function pathOf(g, pts, ox = 0, oy = 0, scale = 1, flip = 1) {
+  g.beginPath(); pts.forEach((p, i) => { const X = sx(ox + p[0] * scale * flip), Y = sy(oy + p[1] * scale); i ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+}
+// draw one tube stroke: lit level 0..1
+function drawTube(pts, col, D, lvl, coat, opt = {}) {
+  const { ox = 0, oy = 0, scale = 1, pale = 0, caps = true } = opt;
+  const w = Math.max(1.2, D * CAM.s);
+  pathOf(tg, pts, ox, oy, scale);
+  tg.lineCap = 'round'; tg.lineJoin = 'round';
+  const c = pale > 0 ? [lerp(col[0], 215, pale), lerp(col[1], 200, pale), lerp(col[2], 255, pale)] : col;
+  // glass body (unlit)
+  tg.lineWidth = w; tg.strokeStyle = coat ? `rgba(205,205,215,${0.28 * (1 - lvl) + 0.1})` : `rgba(170,185,200,${0.16 * (1 - lvl) + 0.06})`; tg.stroke();
+  tg.lineWidth = w * 0.55; tg.strokeStyle = `rgba(20,22,26,${0.35 * (1 - lvl)})`; tg.stroke();
+  if (lvl > 0.01) {
+    tg.lineWidth = w * 0.95; tg.strokeStyle = rgba(c, 0.55 * lvl, 0.75); tg.stroke();
+    tg.lineWidth = w * 0.72; tg.strokeStyle = rgba(c, lvl); tg.stroke();
+    tg.lineWidth = w * 0.32; tg.strokeStyle = rgba([lerp(c[0], 255, 0.75), lerp(c[1], 255, 0.75), lerp(c[2], 255, 0.75)], lvl); tg.stroke();
+    // emission
+    eg.beginPath(); pts.forEach((p, i) => { const X = sx(ox + p[0] * scale) / 2, Y = sy(oy + p[1] * scale) / 2; i ? eg.lineTo(X, Y) : eg.moveTo(X, Y); });
+    eg.lineCap = 'round'; eg.lineJoin = 'round'; eg.lineWidth = Math.max(1.5, w * 0.9); eg.strokeStyle = rgba(c, 1, lvl); eg.stroke();
+  }
+  // specular streak along top
+  if (w > 3) { tg.save(); tg.translate(0, -w * 0.22); pathOf(tg, pts, ox, oy, scale); tg.lineWidth = Math.max(0.8, w * 0.12); tg.strokeStyle = `rgba(255,255,255,${0.22 + 0.25 * lvl})`; tg.stroke(); tg.restore(); }
+  // electrode caps (black painted ends)
+  if (caps && w > 2.5) {
+    for (const p of [pts[0], pts[pts.length - 1]]) { tg.fillStyle = '#060606'; tg.beginPath(); tg.arc(sx(ox + p[0] * scale), sy(oy + p[1] * scale), w * 0.62, 0, 6.283); tg.fill(); tg.fillStyle = 'rgba(160,160,160,0.5)'; tg.beginPath(); tg.arc(sx(ox + p[0] * scale) - w * 0.15, sy(oy + p[1] * scale) - w * 0.2, w * 0.15, 0, 6.283); tg.fill(); }
+  }
+}
+function drawTies(pts, ox, oy, scale) {
+  if (CAM.s < 80) return; let acc = 0; ag.fillStyle = '#9a9a9a';
+  for (let i = 1; i < pts.length; i++) { acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) * scale; if (acc > 0.22) { acc = 0; const X = sx(ox + pts[i][0] * scale), Y = sy(oy + pts[i][1] * scale); ag.fillRect(X - 1, Y - 1, Math.max(2, 0.012 * CAM.s), Math.max(2, 0.012 * CAM.s)); } }
+}
+
+function drawBear(t, st) {
+  const S = STAGES[st.stage]; let lvl = bearLevel(t); const pale = bearPale(t);
+  const flick = 1 + 0.03 * Math.sin(t * 2 * Math.PI * 50) ;
+  lvl *= flick;
+  const draw = (pose, ox, oy, a) => {
+    const A = ART[pose]; const sc = S.sc;
+    drawTube(A.outline, C.bear, 0.016, a, 1, { ox, oy, scale: sc, pale });
+    for (const f of A.face) drawTube(f, C.bear, 0.012, a, 1, { ox, oy, scale: sc, pale, caps: false });
+    for (const f of A.cheeks) drawTube(f, C.cheek, 0.012, a, 1, { ox, oy, scale: sc, pale, caps: false });
+  };
+  if (st.ghost && st.ghostStage === st.stage) draw(st.ghost, S.cx, S.by, lvl * 0.08);
+  draw(st.pose, S.cx, S.by, lvl);
+}
+
+// rain
+const RAIN = Array.from({ length: 900 }, (_, i) => ({ x: hash(i * 3.1), y: hash(i * 7.7), z: 0.3 + hash(i * 1.3) * 0.7, s: 0.8 + hash(i * 9.1) * 0.4 }));
+
+function render(t) {
+  CAM = camera(t);
+  const yg = sy(0); // ground line on screen
+  // --- albedo: wall + boards ---
+  ag.globalCompositeOperation = 'source-over';
+  ag.fillStyle = '#07080b'; ag.fillRect(0, 0, W, H);
+  const sxw = (CAM.x - W / 2 / CAM.s) * PXM, syw = (WALL_H - (CAM.y + H / 2 / CAM.s)) * PXM;
+  ag.imageSmoothingEnabled = true;
+  ag.drawImage(wallTex, sxw, syw, W / CAM.s * PXM, H / CAM.s * PXM, 0, 0, W, H);
+  // boards
+  for (const s of SIGNS) {
+    const X0 = sx(s.x0), X1 = sx(s.x1), Y0 = sy(s.y1), Y1 = sy(s.y0);
+    if (X1 < -50 || X0 > W + 50) continue;
+    ag.fillStyle = `rgb(${s.board[0] * 2.2},${s.board[1] * 2.2},${s.board[2] * 2.2})`;
+    const r = 0.06 * CAM.s; ag.beginPath(); ag.roundRect(X0, Y0, X1 - X0, Y1 - Y0, r); ag.fill();
+    ag.strokeStyle = 'rgba(0,0,0,0.5)'; ag.lineWidth = Math.max(1, 0.02 * CAM.s); ag.stroke();
+    // brackets & transformer box
+    ag.fillStyle = '#1a1a1a'; ag.fillRect(X1 - 0.35 * CAM.s, Y1 + 0.05 * CAM.s, 0.3 * CAM.s, 0.18 * CAM.s);
+    for (const tb of s.tubes) for (const p of tb.strokes) drawTies(p, 0, 0, 1);
+  }
+  // ground band (pavement) darkened; reflections drawn later
+  ag.fillStyle = '#0a0b0d'; if (yg < H) ag.fillRect(0, yg, W, H - yg);
+  // --- tubes ---
+  tg.clearRect(0, 0, W, H); eg.globalCompositeOperation = 'source-over'; eg.fillStyle = '#000'; eg.fillRect(0, 0, EW, EH); eg.globalCompositeOperation = 'lighter';
+  const shimmer = 1 + 0.03 * Math.sin(t * 2 * Math.PI * 7.3);
+  for (const s of SIGNS) {
+    if (sx(s.x1) < -100 || sx(s.x0) > W + 100) continue;
+    let lvl = signLevel(s.id, t) * shimmer;
+    // drop sections: signs flash with the beat
+    const bf = beatAt(t), inC3 = t >= T.drop3 && t < T.build, inC1 = t >= T.drop1 + 7 * P && t < T.bridge;
+    if ((inC3 || inC1) && s.id !== 'home' && lvl > 0.9) { const ph = (bf + hash(s.id.length * 3.3) * 4) % 1; lvl *= ph < 0.5 ? 1 : 0.35 + 0.65 * (inC3 ? 0 : 1) * 0; lvl = Math.max(lvl, 0.35); }
+    for (const tb of s.tubes) {
+      let l = lvl;
+      if (tb.chase !== undefined && l > 0.5) { const step = Math.floor(beatAt(t) * 4) % 8; l = (tb.chase <= step && step < 6 + 1) || step === tb.chase ? l : 0.08; if (step >= 6) l = lvl; }
+      for (const p of tb.strokes) drawTube(p, tb.col, tb.D, l, tb.coat);
+    }
+  }
+  drawBear(t, bearState(t));
+  // --- light pyramid ---
+  const g1 = l1.getContext('2d'), g2 = l2.getContext('2d'), g3 = l3.getContext('2d');
+  g1.globalCompositeOperation = 'copy'; g1.filter = 'blur(3px)'; g1.drawImage(emi, 0, 0, l1.width, l1.height); g1.filter = 'none';
+  g2.globalCompositeOperation = 'copy'; g2.filter = 'blur(3px)'; g2.drawImage(l1, 0, 0, l2.width, l2.height); g2.filter = 'none';
+  g3.globalCompositeOperation = 'copy'; g3.filter = 'blur(2px)'; g3.drawImage(l2, 0, 0, l3.width, l3.height); g3.filter = 'none';
+  // light on surfaces = albedo * light
+  ltg.globalCompositeOperation = 'source-over'; ltg.fillStyle = 'rgb(26,28,40)'; ltg.fillRect(0, 0, W, H);
+  ltg.globalCompositeOperation = 'lighter';
+  ltg.drawImage(l1, 0, 0, W, H); for (let k = 0; k < 4; k++) ltg.drawImage(l2, 0, 0, W, H); for (let k = 0; k < 7; k++) ltg.drawImage(l3, 0, 0, W, H);
+  ltg.globalCompositeOperation = 'multiply'; ltg.drawImage(albedo, 0, 0);
+  sg.globalCompositeOperation = 'source-over'; sg.drawImage(lt, 0, 0);
+  // tubes and bloom
+  sg.drawImage(tubeL, 0, 0);
+  sg.globalCompositeOperation = 'lighter';
+  sg.globalAlpha = 0.55; sg.drawImage(emi, 0, 0, W, H); sg.globalAlpha = 0.6; sg.drawImage(l1, 0, 0, W, H); sg.globalAlpha = 0.35; sg.drawImage(l2, 0, 0, W, H); sg.globalAlpha = 1;
+  sg.globalCompositeOperation = 'source-over';
+  // --- wet street reflection below ground line ---
+  if (yg < H) {
+    rg.globalCompositeOperation = 'copy'; rg.save(); rg.translate(0, 2 * yg); rg.scale(1, -1); rg.filter = 'blur(2px)'; rg.drawImage(scene, 0, 0); rg.restore(); rg.filter = 'none';
+    rg.globalCompositeOperation = 'source-over';
+    // ripple by strips
+    sg.save(); sg.beginPath(); sg.rect(0, yg, W, H - yg); sg.clip();
+    sg.fillStyle = '#050608'; sg.fillRect(0, yg, W, H - yg);
+    const strip = 3;
+    for (let y = yg; y < H; y += strip) {
+      const d = (y - yg) / Math.max(1, CAM.s);
+      const off = Math.sin(y * 0.09 + t * 6.0) * (1.5 + d * 6) + vnoise(y * 0.05 + t * 3) * 4 - 2;
+      // puddle mask from world x-z noise: alpha high in puddles
+      sg.globalAlpha = 0.5;
+      sg.drawImage(refl, 0, y, W, strip, off, y, W, strip);
+    }
+    // puddles: sharper, brighter patches
+    sg.globalAlpha = 1; sg.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 9; i++) {
+      const px = 2 + i * 4.9 + hash(i) * 2, pz = 0.4 + hash(i * 2.2) * 1.2; // z metres toward camera
+      const X = sx(px), Y = yg + pz * CAM.s * 0.35, rw = (0.9 + hash(i * 5) * 1.0) * CAM.s, rh = rw * 0.12;
+      if (X + rw < 0 || X - rw > W || Y - rh > H) continue;
+      sg.save(); sg.beginPath(); sg.ellipse(X, Y, rw, rh, 0, 0, 6.283); sg.clip(); sg.globalAlpha = 0.6; sg.drawImage(refl, 0, 0); sg.restore();
+    }
+    sg.globalCompositeOperation = 'source-over'; sg.globalAlpha = 1;
+    // kerb line
+    sg.fillStyle = 'rgba(0,0,0,0.6)'; sg.fillRect(0, yg, W, Math.max(2, 0.05 * CAM.s));
+    // rain rings
+    const Rr = mulberry(Math.floor(t * 30) * 13 + 1);
+    for (let i = 0; i < 40; i++) {
+      const x = Rr() * W, y = yg + Rr() * (H - yg), age = Rr();
+      const rr = (2 + age * 14) * (0.3 + (y - yg) / (H - yg + 1));
+      sg.strokeStyle = `rgba(200,210,230,${0.25 * (1 - age)})`; sg.lineWidth = 1; sg.beginPath(); sg.ellipse(x, y, rr, rr * 0.3, 0, 0, 6.283); sg.stroke();
+    }
+    sg.restore();
+  }
+  // --- rain streaks lit by signs ---
+  sg.globalCompositeOperation = 'lighter';
+  for (const r of RAIN) {
+    const fall = (r.y + t * 7 * r.s / (H / Math.max(60, CAM.s))) % 1;
+    const x = ((r.x * W + t * 40 * r.z) % W), y = fall * H, len = 8 + 22 * r.z;
+    sg.strokeStyle = `rgba(180,200,240,${0.06 + 0.12 * r.z})`; sg.lineWidth = r.z > 0.8 ? 1.5 : 1;
+    sg.beginPath(); sg.moveTo(x, y); sg.lineTo(x + 2, y + len); sg.stroke();
+  }
+  sg.globalAlpha = 0.35; sg.drawImage(l2, 0, 0, W, H); sg.globalAlpha = 1; // haze in the rain
+  sg.globalCompositeOperation = 'source-over';
+  // --- post: vignette + fade in/out ---
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(scene, 0, 0);
+  const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.0);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.65)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  const fade = Math.min(seg(t, 0, 0.8), 1 - seg(t, DUR - 1.2, DUR));
+  if (fade < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - fade})`; ctx.fillRect(0, 0, W, H); }
+}
+
+window.render = render;
+window.EV = EV.sort((a, b) => a.t - b.t);
+window.TEXTS = t => [];
+window.READY = true;
+</script></body></html>
