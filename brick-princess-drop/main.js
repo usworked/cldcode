@@ -78,7 +78,8 @@ const ringCols = ['#e3127b', '#36aebf', '#f2cd37', '#8e44c8'];
 const DANCE_Y = FLOOR + PLATE * .5 + .08;
 // dark mirror floor: the white baseplate and coloured rings are hidden, so only the dancers carry colour
 bp.visible = false; scene.children.filter(o => o.isMesh && o.geometry?.type === 'CylinderGeometry' && o.position.y < 1).forEach(o => o.visible = false);
-const mirror = new Reflector(new THREE.CircleGeometry(140, 96), { textureWidth: 1920, textureHeight: 1080, color: '#4a4650', clipBias: .003 });
+const mirror = new Reflector(new THREE.CircleGeometry(140, 96), { textureWidth: 1920, textureHeight: 1080, color: '#77737e', clipBias: .003 });
+{ const ob = mirror.onBeforeRender; mirror.onBeforeRender = function (...a) { const v = dome.visible; dome.visible = false; ob.apply(this, a); dome.visible = v; }; }   // reflect only the dancers: no backdrop in the mirror
 mirror.rotation.x = -Math.PI / 2; mirror.position.y = DANCE_Y; scene.add(mirror);
 // a brick disco ball: round bricks of translucent clear + light blue stacked over the floor on a black column
 const disco = new THREE.Group(); disco.position.set(0, 0, -30); scene.add(disco);
@@ -244,6 +245,7 @@ function cam(t, st) {
   const M = matched(t, st); let { pos, look, fov, focus, aper, ty } = M; camera.up.copy(M.up);
   const sh = shakeAmt(t), fr = Math.floor(t * 24);
   if (sh > 0 && ty !== 'plan') pos.add(V(hash(fr) - .5, hash(fr + 99) - .5, hash(fr + 7) - .5).multiplyScalar(sh * (ty.startsWith('macro') || ty === 'stud' || ty === 'gown' ? .25 : .9)));
+  pos.y = Math.max(pos.y, DANCE_Y + .4);
   camera.position.copy(pos); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(look);
   const fc = focus || look, span = ['wide', 'plan', 'orbit', 'crane', 'track', 'rack'].includes(ty) ? 26 : 12;
   key.target.position.copy(ty === 'rack' ? V(0, 0, -14) : fc); key.position.copy(key.target.position).add(V(-50, 100, 60)); key.target.updateMatrixWorld();
