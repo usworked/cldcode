@@ -3,9 +3,9 @@
 <link rel="stylesheet" href="/core/fonts/fonts.css">
 <style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
 <script src="timeline.js"></script>
-</head><body><canvas id="c" width="1920" height="1080"></canvas>
+</head><body><canvas id="g" width="1920" height="1080"></canvas>
 <script>
-const W=1920,H=1080,cv=document.getElementById('c'),X=cv.getContext('2d',{willReadFrequently:true});
+const W=1920,H=1080,cv=Object.assign(document.createElement('canvas'),{width:1920,height:1080}),X=cv.getContext('2d',{willReadFrequently:true});
 const INK='#1B1030',CREAM='#FFF4DE',WHITE='#FFFFFF';
 const HUES=['#FF5FA2','#FFC93C','#3CC8FF','#7CE05A','#FF7A3C','#A66CFF','#FF4D6D','#22D3B6'];
 const LIGHT=['#FF8CC0','#FFDD7A','#7FDDFF','#A6EE8C','#FFA070','#C39BFF','#FF8099','#6FE8D2'];
@@ -41,7 +41,7 @@ function setBG(hue,pat,t){
  const r=R(CUR*7919+13);const wall=HUES[hue],wl=LIGHT[hue],wd=DARK[hue];
  const cur=['#C4123E','#6B35C4','#0E9683','#1A8FC4','#D94A8C','#E07A00'][Math.floor(r()*6)];
  const curL=LIGHT[(hue+3+Math.floor(r()*3))%8];const gold='#FFD23F';
- const archType=Math.floor(r()*3),floorType=Math.floor(r()*3),cols=Math.floor(r()*3),chand=r()<.6,spots=1+Math.floor(r()*3),steps=r()<.5,balc=r()<.45;
+ const archType=Math.floor(r()*3),floorType=Math.floor(r()*3),cols=r()<.3?1:0,chand=r()<.4,spots=1+Math.floor(r()*2),steps=r()<.3,balc=r()<.2;
  // back wall + wallpaper
  X.fillStyle=wall;X.fillRect(-400,-400,W+800,H+800);
  X.save();X.beginPath();X.rect(-400,-400,W+800,H*.72+400);X.clip();X.fillStyle=wl;
@@ -290,7 +290,7 @@ Object.assign(FN,{spotlight,chandelier,mask,clock,mirrorball,rose,feet,confetti}
 // ---------- colour rule: every 2nd shot two complementary colours, every 3rd shot a triad ----------
 function hsl(h,l){h=((h%360)+360)%360/360;const s=1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;const f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p;};return[f(h+1/3)*255,f(h)*255,f(h-1/3)*255];}
 function palettize(i,sh){const tri=i%3===2,duo=!tri&&i%2===1;if(!tri&&!duo)return;
- const h=hash(sh.seed+i)*360;const pal=tri?[hsl(h+240,.45),hsl(h,.5),hsl(h+120,.55)]:[hsl(h,.47),hsl(h+180,.53)];
+ const h=hash(sh.seed+i)*360;const pal=tri?[hsl(h+240,.36),hsl(h,.46),hsl(h+120,.56)]:[hsl(h,.36),hsl(h+180,.52)];
  const img=X.getImageData(0,0,W,H),d=img.data,n=d.length,hist=new Uint32Array(256);
  for(let k=0;k<n;k+=16)hist[(d[k]*77+d[k+1]*150+d[k+2]*29)>>8]++;
  let lo=0,hi=255,acc=0;const tot=n/16;for(let v=0;v<256;v++){acc+=hist[v];if(acc<tot*.03)lo=v;if(acc<tot*.97)hi=v+1;}
@@ -299,6 +299,49 @@ function palettize(i,sh){const tri=i%3===2,duo=!tri&&i%2===1;if(!tri&&!duo)retur
  const lut=new Uint8Array(256);for(let v=0;v<256;v++){let b=0;while(b<th.length&&v>th[b])b++;lut[v]=b;}
  for(let k=0;k<n;k+=4){const c2=pal[lut[(d[k]*77+d[k+1]*150+d[k+2]*29)>>8]];d[k]=c2[0];d[k+1]=c2[1];d[k+2]=c2[2];}
  X.putImageData(img,0,0);}
+
+// ---------- 3D shader pass: bevel + lighting + gradient + gloss ----------
+const GC=document.getElementById('g'),gl=GC.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
+const VS=`#version 300 es
+in vec2 p;out vec2 uv;void main(){uv=p*.5+.5;uv.y=1.-uv.y;gl_Position=vec4(p,0,1);}`;
+const FS=`#version 300 es
+precision highp float;in vec2 uv;out vec4 o;uniform sampler2D T;uniform vec3 GA,GB,GC2;uniform float tm,ang;
+float L(vec2 q){vec3 c=texture(T,q).rgb;return dot(c,vec3(.3,.55,.15));}
+vec3 sat(vec3 c,float s){float l=dot(c,vec3(.3,.55,.15));return mix(vec3(l),c,s);}
+void main(){vec2 px=1./vec2(1920.,1080.);
+ // blurred height for soft bevel
+ float hx=0.,hy=0.;for(int i=1;i<=6;i++){float r=float(i)*1.6;float w=1./float(i);
+  hx+=(L(uv+vec2(r,0)*px)-L(uv-vec2(r,0)*px))*w;hy+=(L(uv+vec2(0,r)*px)-L(uv-vec2(0,r)*px))*w;}
+ vec3 n=normalize(vec3(-hx*4.,-hy*4.,1.));
+ vec3 base=texture(T,uv).rgb;
+ // gradient wash (diagonal, three stops)
+ vec2 d=vec2(cos(ang),sin(ang));float g=clamp(dot(uv-.5,d)+.5,0.,1.);
+ vec3 grad=g<.5?mix(GA,GB,g*2.):mix(GB,GC2,g*2.-1.);
+ vec3 col=mix(base,base*grad*1.7,.3);col=mix(col,grad,.16);
+ // lighting
+ vec3 Ld=normalize(vec3(-.5,-.6,.75)),V=vec3(0,0,1),Hh=normalize(Ld+V);
+ float dif=max(dot(n,Ld),0.);float spec=pow(max(dot(n,Hh),0.),70.);
+ float fres=pow(1.-n.z,2.)*4.;
+ vec3 env=mix(GC2,GA,clamp(reflect(-V,n).y*.5+.5,0.,1.));
+ col=col*(.55+.6*dif)+spec*vec3(1.,.95,.82)*1.1+env*fres*.6;
+ // soft bloom on highlights
+ vec3 b=vec3(0);for(int i=0;i<8;i++){float a=float(i)*.785;b+=max(texture(T,uv+vec2(cos(a),sin(a))*px*14.).rgb-.75,0.);}col+=b*.12*grad;
+ // silk sheen sweep
+ col+=vec3(1.,.93,.8)*pow(max(0.,1.-abs(dot(uv-.5,vec2(.8,.6))-.35*sin(tm*.7)-.1)*5.),6.)*.10;
+ // vignette
+ vec2 q=uv-.5;col*=1.-dot(q,q)*.9;
+ col=sat(col,1.2);o=vec4(pow(clamp(col,0.,1.),vec3(.95)),1);}`;
+function sh_(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s;}
+const PG=gl.createProgram();gl.attachShader(PG,sh_(gl.VERTEX_SHADER,VS));gl.attachShader(PG,sh_(gl.FRAGMENT_SHADER,FS));gl.linkProgram(PG);gl.useProgram(PG);
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(PG,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const TX=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,TX);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
+for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+const U=n=>gl.getUniformLocation(PG,n);
+function glPass(sh,t){const h=hash(sh.seed*1.3)*360;const a=hsl(h,.55),b=hsl(h+35,.6),c=hsl(h+300,.5);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+ gl.uniform3f(U('GA'),a[0]/255,a[1]/255,a[2]/255);gl.uniform3f(U('GB'),b[0]/255,b[1]/255,b[2]/255);gl.uniform3f(U('GC2'),c[0]/255,c[1]/255,c[2]/255);
+ gl.uniform1f(U('tm'),t);gl.uniform1f(U('ang'),hash(sh.seed+5)*6.28);gl.viewport(0,0,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
 
 window.render=function(t){
  let i=prevIdx(SH.map(s=>s.t),t);if(i<0)i=0;const sh=SH[i],lt=t-sh.t;CUR=sh.seed;
@@ -310,6 +353,7 @@ window.render=function(t){
  // one-frame white flash on section changes
  if(lt<1/30&&[11.98,27.6,35.55,45.3].includes(sh.t)){X.setTransform(1,0,0,1,0,0);X.fillStyle='#FFF';X.fillRect(0,0,W,H);}
  if(t>DUR-.5){X.setTransform(1,0,0,1,0,0);X.fillStyle=`rgba(0,0,0,${(t-(DUR-.5))/.5})`;X.fillRect(0,0,W,H);}
+ glPass(sh,t);
 };
 window.TEXTS=t=>{const sh=SH[Math.max(0,prevIdx(SH.map(s=>s.t),t))];if(sh.type==='judge')return[{id:'j'+sh.t,text:WORDS[sh.seed%6],x0:400,y0:400,x1:1500,y1:700,pass:true}];return[];};
 document.fonts.load('700 100px Fredoka').then(()=>{window.READY=true;});
