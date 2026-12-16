@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { makePost } from '/core/three/post.js';
 import { clamp, seg, eio, eo, ss, lerp, hash, TAU } from '/core/lib.js';
@@ -75,6 +76,10 @@ const ringCols = ['#e3127b', '#36aebf', '#f2cd37', '#8e44c8'];
   if (i < 3) { const inner = new THREE.Mesh(new THREE.CylinderGeometry(r - 1.6, r - 1.6, PLATE * .5 + .01, 72), new THREE.MeshPhysicalMaterial({ color: '#f1eef4', roughness: .6 })); inner.position.y = m.position.y + .005; inner.receiveShadow = true; scene.add(inner); }
 });
 const DANCE_Y = FLOOR + PLATE * .5 + .08;
+// dark mirror floor: the white baseplate and coloured rings are hidden, so only the dancers carry colour
+bp.visible = false; scene.children.filter(o => o.isMesh && o.geometry?.type === 'CylinderGeometry' && o.position.y < 1).forEach(o => o.visible = false);
+const mirror = new Reflector(new THREE.CircleGeometry(140, 96), { textureWidth: 1920, textureHeight: 1080, color: '#4a4650', clipBias: .003 });
+mirror.rotation.x = -Math.PI / 2; mirror.position.y = DANCE_Y; scene.add(mirror);
 // a brick disco ball: round bricks of translucent clear + light blue stacked over the floor on a black column
 const disco = new THREE.Group(); disco.position.set(0, 0, -30); scene.add(disco);
 for (let i = 0; i < 12; i++) { const b = mesh(roundGeo(.5), COL.black); b.position.y = i * BRICK; disco.add(b); }
@@ -169,12 +174,12 @@ function shakeAmt(t) {
   let a = 0; for (const b of BASS) if (t >= b && t < b + .18) a = Math.max(a, 1 - (t - b) / .18);
   return a;
 }
-function cam(t, st) {
+function natural(t, st) {
   const u = seg(t, st.t0, st.t1), ty = st.type;
-  const vis = visibleCount(t), who = st.sec === 'break' || st.sec === 'intro' ? 0 : order[(st.who % Math.max(1, vis))];
+  const who = WHO[st.i];
   const c = crowd[who], hd = headOf(c, t), bp0 = posOf(c, t), ry0 = poseOf(c, st.t0).ry, out = V(Math.sin(ry0), 0, Math.cos(ry0));
   const side = V(out.z, 0, -out.x), sd = hash(st.seed) < .5 ? 1 : -1;
-  let pos, look, fov = 32, focus, aper = 700;
+  let pos, look, fov = 32, focus, aper = 700, up = V(0, 1, 0);
   switch (ty) {
     case 'macroFace': pos = hd.clone().addScaledVector(out, lerp(7.5, 6.2, eio(u))).addScaledVector(side, 1.2 * sd).add(V(0, -.6, 0)); look = hd.clone().add(V(0, -.8, 0)); fov = 28; focus = hd.clone().addScaledVector(out, 1); aper = 1200; break;
     case 'macroCrown': pos = hd.clone().addScaledVector(out, 5).addScaledVector(side, lerp(-2, 2, u) * sd).add(V(0, 1.0, 0)); look = hd.clone().add(V(0, .5, 0)); fov = 26; focus = hd.clone().add(V(0, 1.6, .5)); aper = 1400; break;
@@ -182,7 +187,7 @@ function cam(t, st) {
     case 'stud': pos = bp0.clone().addScaledVector(out, 6).addScaledVector(side, 2 * sd).add(V(0, .45, 0)); look = bp0.clone().add(V(0, .6, 0)); fov = 30; focus = bp0.clone().addScaledVector(out, 3.5); aper = 1500; break;
     case 'lowHero': pos = bp0.clone().addScaledVector(out, lerp(13, 10.5, eio(u))).addScaledVector(side, 2 * sd).add(V(0, .9, 0)); look = bp0.clone().add(V(0, 6.5, 0)); fov = 42; focus = hd; aper = 700; break;
     case 'rack': { const near = V(0, 12 * BRICK + 2.4, -30), far = headOf(crowd[0], t); pos = V(3.5, 17, -46).lerp(V(2.5, 16, -44), u); look = near.clone().lerp(far, .75); fov = 30; focus = near.clone().lerp(far, ss(seg(u, .3, .75))); aper = 1100; break; }
-    case 'plan': { const a = st.seed + u * .6 * sd + (t - st.t0) * .1; pos = V(Math.cos(a) * .01, 62, Math.sin(a) * .01); camera.up.set(Math.cos(a), 0, Math.sin(a)); look = V(0, 0, 0); fov = 40; focus = V(0, 6, 0); aper = 300; break; }
+    case 'plan': { const a = st.seed + u * .6 * sd + (t - st.t0) * .1; pos = V(Math.cos(a) * .01, 62, Math.sin(a) * .01); up = V(Math.cos(a), 0, Math.sin(a)); look = V(0, 0, 0); fov = 40; focus = V(0, 6, 0); aper = 300; break; }
     case 'orbit': { const a = st.seed * 1.3 + u * 1.1 * sd; pos = V(Math.cos(a) * 34, 13, Math.sin(a) * 34); look = V(0, 4, 0); fov = 36; focus = V(Math.cos(a) * 12, 5, Math.sin(a) * 12); aper = 500; break; }
     case 'track': { const z = 21, x = lerp(-18, 18, u) * sd; pos = V(x, 5, z); look = V(x * .8, 5, 0); fov = 34; focus = V(x * .9, 5, 16.6); aper = 700; break; }
     case 'crane': pos = V(4, lerp(6, 44, eio(u)), lerp(34, 44, u)); look = V(0, lerp(6, 0, u), 0); fov = 40; focus = V(0, 5, 6); aper = lerp(700, 300, u); break;
@@ -191,7 +196,52 @@ function cam(t, st) {
     case 'echo': { const h0 = headOf(crowd[0], t); pos = h0.clone().add(V(1.2, -.6, lerp(7.5, 6.6, eio(u)))); look = h0.clone().add(V(0, -.8, 0)); fov = 28; focus = h0.clone().add(V(0, 0, 1)); aper = 1200; break; }
     default: pos = V(0, 10, 40); look = V(0, 4, 0); focus = look;
   }
-  if (ty !== 'plan') camera.up.set(0, 1, 0);
+  const subj = ['macroFace', 'macroCrown', 'lowHero', 'spot', 'echo'].includes(ty) ? (ty === 'spot' || ty === 'echo' ? headOf(crowd[0], t) : hd) : ['gown', 'stud'].includes(ty) ? bp0.clone().add(V(0, 1.6, 0)) : (focus || look).clone();
+  return { pos, look, up, fov, focus: focus || look, aper, anchor: subj, ty, who, part: ['gown', 'stud'].includes(ty) ? 'skirt' : 'head' };
+}
+// subject per shot, chosen so each cut matches the previous subject's gown colour (colour match)
+S.shots.forEach((s, i) => s.i = i);
+const OVER = s => s.type === 'flash' || s.type === 'black';
+const CHAR = ['macroFace', 'macroCrown', 'gown', 'stud', 'lowHero'];
+const WHO = []; let lastCol = null;
+for (const st of S.shots) {
+  const vis = visibleCount(st.t0 + 1e-3);
+  let w = st.sec === 'break' || st.sec === 'intro' ? 0 : order[st.who % Math.max(1, vis)];
+  if (lastCol && CHAR.includes(st.type) && st.sec !== 'break' && st.sec !== 'intro') {
+    const cand = order.slice(0, vis).filter(ci => crowd[ci].col === lastCol);
+    if (cand.length) w = cand[st.who % cand.length];
+  }
+  WHO[st.i] = w; if (!OVER(st)) lastCol = CHAR.includes(st.type) || ['spot', 'echo'].includes(st.type) ? crowd[w].col : lastCol;
+}
+const _o = new THREE.Object3D();
+function orient(n) { _o.position.copy(n.pos); _o.up.copy(n.up); _o.lookAt(n.look); return _o.quaternion.clone(); }
+const partOf = (ci, part, t) => part === 'skirt' ? posOf(crowd[ci], t).add(V(0, 1.6, 0)) : headOf(crowd[ci], t);
+function centreSubject(n, t) {   // the visible dancer nearest the middle of this camera's frame
+  const d = n.look.clone().sub(n.pos).normalize(), vis = visibleCount(t); let best = 0, bs = -9;
+  for (const ci of order.slice(0, vis)) { const h = headOf(crowd[ci], t).sub(n.pos), l = h.length(); if (l < 3) continue; const sc = h.dot(d) / l - l * .002; if (sc > bs) { bs = sc; best = ci; } }
+  return best;
+}
+const subjOf = (n, st, t) => CHAR.includes(st.type) || st.type === 'spot' || st.type === 'echo' ? (st.type === 'spot' || st.type === 'echo' ? 0 : n.who) : centreSubject(n, t);
+function prevShot(st) { for (let i = st.i - 1; i >= 0; i--) if (!OVER(S.shots[i])) return S.shots[i]; return null; }
+// graphic match: the incoming shot opens with its subject at the same screen point and size as the outgoing shot's last frame, then settles into its own move
+function matched(t, st) {
+  const N = natural(t, st), pv = OVER(st) ? null : prevShot(st);
+  if (!pv || st.t0 < .01) return N;
+  const E = natural(pv.t1 - 1 / 240, pv), qE = orient(E);
+  const part = E.part, eA = partOf(subjOf(E, pv, pv.t1 - 1 / 240), part, pv.t1 - 1 / 240);
+  const ndc = eA.sub(E.pos).applyQuaternion(qE.clone().invert());   // anchor in outgoing camera space
+  const dE = ndc.length(), dirCam = ndc.normalize();
+  const S0 = natural(st.t0, st), qS = orient(S0);
+  const sA = partOf(subjOf(S0, st, st.t0), part, st.t0), sAf = sA.clone();
+  const mpos = sA.sub(dirCam.applyQuaternion(qS).multiplyScalar(dE));
+  mpos.y = Math.max(mpos.y, DANCE_Y + .5);
+  const off = mpos.sub(S0.pos), w = eio(seg(t, st.t0, st.t0 + .75 * (st.t1 - st.t0))), k = 1 - w;
+  N.pos.addScaledVector(off, k); N.look.addScaledVector(off, k); N.focus = sAf.add(off.clone().multiplyScalar(k)).lerp(N.focus, w);
+  N.fov = lerp(E.fov, N.fov, w);
+  return N;
+}
+function cam(t, st) {
+  const M = matched(t, st); let { pos, look, fov, focus, aper, ty } = M; camera.up.copy(M.up);
   const sh = shakeAmt(t), fr = Math.floor(t * 24);
   if (sh > 0 && ty !== 'plan') pos.add(V(hash(fr) - .5, hash(fr + 99) - .5, hash(fr + 7) - .5).multiplyScalar(sh * (ty.startsWith('macro') || ty === 'stud' || ty === 'gown' ? .25 : .9)));
   camera.position.copy(pos); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(look);
@@ -212,7 +262,7 @@ function palette(t) {
   const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = Math.max(f.y, -.1) + .12; domeMat.uniforms.gDir.value.copy(f.normalize());
   const inDrop = (t >= D1 && t < BRK) || (t >= D2 && t < OUT);
   domeMat.uniforms.k.value = inDrop ? 1 + .25 * Math.max(0, 1 - ((t - (t >= D2 ? D2 : D1)) / BEAT % 1) * 4) : 1;   // breathes on the beat
-  lacq.color.set(P[3]); scene.fog.color.set(P[3]); bp.material.color.set('#f6f2f8').lerp(_c.set(P[1]), brk ? .1 : .28);
+  lacq.color.set('#060409'); scene.fog.color.set(P[3]);
   return P;
 }
 function lights(t) {
