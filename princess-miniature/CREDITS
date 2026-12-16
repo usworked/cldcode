@@ -1,0 +1,18 @@
+Rani Mahal — a tilt-shift miniature music film
+
+Music
+  "Aa Bhi Ja" (Phase Cancelled Clean) — supplied by the user, used as supplied; mastered to −14 LUFS for delivery.
+
+Picture
+  Everything on screen is generated in code (three.js): the palace court, the princesses, the jewellery,
+  textiles and shaders. No stock footage, photographs, generated images or third-party models.
+  three.js — MIT licence — https://threejs.org
+  RoomEnvironment (three.js examples, MIT) used as the reflection environment.
+  Tilt-shift blur-band and grade pass adapted from the Lemo-Opuscar library's Tilt-Shift Miniature engine
+  (see the library's LICENSE).
+
+Fonts
+  None (the film has no on-screen text).
+
+Tools
+  Headless Chromium (Playwright), ffmpeg, numpy, scipy, soundfile.
