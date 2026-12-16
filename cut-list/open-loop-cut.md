@@ -2,7 +2,7 @@
 
 **How it works:** every scene either opens a question, tightens one that's already open, or closes one. A loop only closes once another is open or tightening, so the viewer always has a reason to keep watching. Each loop closes with a piece of wisdom, not just a fact. And the one question the film honestly can't answer, *who did this*, is never closed. It's handed to the audience at the end.
 
-**Dialogue runtime:** about 16:19 before breathing room, cutaways, title and cards. Expect a final runtime of about 22:02–24:29.
+**Dialogue runtime:** about 17:37 before breathing room, cutaways, title and cards. Expect a final runtime of about 23:47–26:26.
 
 Sources: **WALK** = 12d6dc2f-walkthrough.srt · **SPEECH** = fc0648c7-speech.srt. Timecodes come from the subtitle files, so check the first clip against the media before cutting the rest.
 
@@ -17,6 +17,7 @@ Sources: **WALK** = 12d6dc2f-walkthrough.srt · **SPEECH** = fc0648c7-speech.srt
 | L5 | Intention | #5 'everything starts with your intentions. It starts here.' | #38 'kill one innocent person… the whole humanity' | ~19 min |
 | L6 | Why show this at all? | #11 'important to show, as painful as it is' | #39 Emmett Till | ~12 min |
 | L7 | The second fire | #13 'badly damaged… West Laco' | #33 'the fire choked down… no oxygen' | ~10 min |
+| L9 | The neighbor: what if it had spread? | #15 'an old lady living there' (planted, not yet a question) | #34 wind, dry fence, 'the 80-year-old woman living next to us' | ~16 min |
 | L8 | 'Both buildings were empty.' What if they hadn't been? | #13 'no one was hurt' | #19 Milwaukee | ~3 min |
 
 Loops close roughly in reverse order of how deep they go. The surface question (L1) is answered first. The questions about meaning (scripture, intention, why show this) close in the last third. The children (L3) close last. L2 stays open.
@@ -30,7 +31,7 @@ Loops close roughly in reverse order of how deep they go. The surface question (
 | II: Two fires | Close L1 and widen the story to a second site | 2:17 |
 | III: The fear left behind | The darkest point. Answer the dread with care | 1:40 |
 | IV: Who we are | The community's answer to fear | 1:40 |
-| V: The room that wouldn't burn | Close three loops through grace and wisdom, and make L2 sharper | 5:03 |
+| V: The room that wouldn't burn | Close three loops through grace and wisdom, and make L2 sharper | 6:21 |
 | VI: Why we showed you | The film explains itself | 1:03 |
 | FINALE: What the children were told | Close the oldest loop that can be closed | 0:50 |
 
@@ -56,7 +57,7 @@ Loops close roughly in reverse order of how deep they go. The surface question (
 | | | | | | **II: Two fires** | | |
 | 13 | SPEECH | 00:14:04,343 | 00:14:17,106 | 0:12 | On December 1st, fire destroyed the Al Khair Islamic Society in Edinburg and badly damaged the Rio Grande Valley Islamic Center in West Laco. Both buildings were empty, but alhamdulillah, no one was hurt. | CLOSES L1 · OPENS L7, L8 | Answering L1 opens two more loops. This works better as voiceover over the drive to West Laco, or as text on screen. |
 | 14 | WALK | 00:47:56,331 | 00:48:29,364 | 0:33 | They set fire first over here at 12 o'clock, and then the same people went to the other masjid… one o'clock… I do not clarify yet, but evidence here that they are the same people… we're still waiting. | tightens L2, L7 | Brother Rana's first appearance. Keep his 'I do not clarify yet': it's honest and it keeps the question open. |
-| 15 | WALK | 00:49:32,302 | 00:50:00,539 | 0:28 | We found out after eight hours… at 8:30 I received a call from my back neighbor… an old lady living there… 'Hey Rana, there is smoke coming out from your building.' | tightens L7 | Burning for eight hours with no one knowing. So how is the building still standing? Don't answer yet. |
+| 15 | WALK | 00:49:32,302 | 00:50:00,539 | 0:28 | We found out after eight hours… at 8:30 I received a call from my back neighbor… an old lady living there… 'Hey Rana, there is smoke coming out from your building.' | tightens L7 · plants L9 | Burning for eight hours with no one knowing. So how is the building still standing? Don't answer yet. Keep 'an old lady living there' in. It plants the neighbor who returns in #34. |
 | 16 | WALK | 00:16:03,587 | 00:17:07,526 | 1:03 | The firefighters came, God bless them… our non-Muslim neighbor… 'I saw smoke'… she called 911… 'I feel so sorry for you'… 'don't worry about it, this is the order of neighbors.' |  | At both sites, a neighbor found the fire. Cut it as a rhyme with #15. Trim the halting stretch from 16:36 to 16:53. |
 | | | | | | **III: The fear left behind** | | |
 | 17 | WALK | 00:19:27,291 | 00:19:29,710 | 0:02 | That's so painful to see — Qur'an. | tightens L4 | Second look at the burned scripture. Still no answer. |
@@ -78,7 +79,7 @@ Loops close roughly in reverse order of how deep they go. The surface question (
 | 31 | WALK | 00:53:12,480 | 00:53:39,633 | 0:27 | Weddings here? / Yes, my son was getting married… just two months ago, in this masjid… I performed his nikah. This one has sentimental value. | sets up #40 | Plants Brother Rana's son. Two months ago a wedding, now ash. |
 | 32 | WALK | 00:54:32,811 | 00:55:02,966 | 0:30 | There are millions of us who have memorized the Qur'an. You can burn all of the physical Qur'an in the world, but the very next day… we will have reproduced all of it… the scripture is in our hearts. | CLOSES L4 | The first loop to close with wisdom. Spoken in the room itself. Fix the captions: 'mushaf', 'huffaz'. |
 | 33 | WALK | 00:51:09,858 | 00:52:31,898 | 1:22 | The fire started from this corner… the main prayer hall… they tried this door, couldn't… broke this window, poured flammable liquid… scientifically there's no reason, but God saved us: they didn't break the other windows. The fire choked down. No oxygen… burning eight hours straight. | CLOSES L7 | Grace, not luck, in his words. Let the warped fence and the melted exit sign carry the picture. |
-| 34 | WALK | 01:07:31,797 | 01:07:47,980 | 0:16 | An 80-year-old woman living next to us… when attacking the Muslim community you're also jeopardizing non-Muslim neighbors… we're enmeshed. |  | The near miss. Closing L7 shows how close it came. |
+| 34 | WALK | 01:06:13,886 | 01:07:47,980 | 1:34 | He put basically two fires… luckily it didn't spread… the distance from this fence to this home — if it was a flame like we saw at our Edinburg masjid, this whole neighborhood… / Is it always this windy? / This valley is always windy, 15–20 miles per hour… this fence is like the fuel for the fire, it's dried wood… [TRIM] …if it's an open flame it will damage more. Thank God, Allah, my neighborhood is safe. The 80-year-old woman living next to us… when attacking the Muslim community you're also jeopardizing non-Muslim neighbors. Think about that. We're enmeshed. | OPENS & CLOSES L9 | Cut out the garbled 01:07:04.0–01:07:16.7 ('dried wood we are like all of the best planner…'). This is suspense in hindsight: L7 has just closed with 'it choked out', then the wind, the dry fence and the house next door show how close it came. Shoot or use cutaways of the fence, the gap to the neighbor's house, and the wind in the trees. The film's wisdom lands on the last line: the people who hate us endangered their own neighbors. |
 | 35 | WALK | 01:01:58,381 | 01:02:59,984 | 1:01 | They knew how to avoid the front cameras, but they cannot avoid this camera… he used his crowbar… a deadbolt… you can see his footprint… you have to have a lot of hatred in your heart to actually do this. | tightens L2 · mirrors L5 | Pairs with #5: purification at the start, hatred here. Do not show or describe the footage. He stays faceless and nameless. |
 | 36 | SPEECH | 00:40:46,819 | 00:40:51,282 | 0:04 | There is a real risk that these might turn into cold cases. | tightens L2 | Five seconds, placed right after the footprint. This sets up the end card. |
 | 37 | WALK | 00:59:40,451 | 01:00:00,221 | 0:19 | First of all, we have to bridge a gap. The people who hate us haven't met us… we need to build a bridge of understanding. |  | Wisdom answering hatred. |
@@ -96,5 +97,6 @@ Loops close roughly in reverse order of how deep they go. The surface question (
 - **Silence is the main tool for suspense.** Hold 3–5 s after #4, #11, #20 and #40.
 - **Partisan lines are left out on purpose** (SPEECH 00:24:59, 00:47:36). They would turn a film about care into a film about an enemy.
 - **Milwaukee timing:** #19–#20 are the only Milwaukee references. Don't add the walkthrough's 'just yesterday… Milwaukee' (WALK 00:59:04). The two contradict each other in this order.
+- **The neighbor:** the woman who called at 8:30 (#15) and the 80-year-old next door (#34) may be the same person. If Brother Rana confirms it, the loop gets sharper: the person who found the fire is the one it could have killed. Until then, don't suggest it with captions or editing. Ask before showing her house or naming her.
 - **Before release:** get consent from Brother Rana for the story about his son. Verify the spellings Edinburg, Weslaco, *mushaf* and *huffaz*, Brother Rana's first name, and the investigation status for Card 1.
 - **Out points inside a caption, set by ear:** #8, #40.
