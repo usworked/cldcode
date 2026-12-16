@@ -40,7 +40,7 @@ Loops close roughly in reverse order of how deep they go. The surface question (
 | # | Src | In | Out | Dur | Dialogue | Loop | Note |
 |---|---|---|---|---|---|---|---|
 | | | | | | **PROLOGUE: The smell** | | |
-| 1 | WALK | 00:01:26,753 | 00:01:45,814 | 0:19 | I remember coming back after the event… my wife asked me, why do you smell smoky? And I hadn't even gone into the building… everything you wear is going to smell like that. | OPENS L1 | Audio over black. Don't name the place or the event. Let 'what event?' hang in the air. |
+| 1 | WALK | 00:01:26,753 | 00:01:45,814 | 0:19 | I remember coming back after the event… my wife asked me, why do you smell smoky? And I hadn't even gone into the building… everything you wear is going to smell like that. | OPENS L1 | The Prologue (#1–#6) is now built as a montage: see opening-montage.md for the shot-by-shot order and sound plan. Don't name the place or the event. |
 | 2 | WALK | 00:01:58,117 | 00:02:00,036 | 0:01 | We have to wear the helmets before we go in. | tightens L1 | A house of worship you need a hard hat to enter. That image raises the question without explaining anything. |
 | 3 | WALK | 00:02:44,122 | 00:02:51,880 | 0:07 | It's like seeing your own home. / It is. It is our home. |  |  |
 | 4 | WALK | 00:03:32,462 | 00:03:33,588 | 0:01 | Our holy books. | OPENS L4 | Hold on the burned books for 3–4 s in silence. Don't add commentary. |
