@@ -52,3 +52,6 @@ Camera moves used: pull, push, whip pan, lateral truck, crane down, rise, tilt.
 
 ## Type
 Only words on signs, as tubes (Latin monoline capitals): DANCE, OPEN, LATE, NIGHT. Passed by, not read as text.
+
+## Revision 2: inserts cut to the music's transients
+`tools/onsets.py` finds the kick, snare and hi-hat hits in the track (`cuts.json`, 1,234 transients). The page turns the strong ones into hard-cut inserts, with no dissolves: macros of the bear's eye, face, hands and feet; tube electrodes and letters; transformer boxes; chasers; rain on brick; the puddle (at the low sign); match cuts from the round signs to the bear's head; abstract defocused glass with a dutch tilt; and smash cuts (one white-hot frame) on the hardest kicks in the drops. Density follows the song: sparse in the intro, verses and bridges; staccato runs of 2–5 cuts in the drops, each followed by a return to the master shot; none in the breakdown or the ending. 143 cuts in all, each starting on its transient.
