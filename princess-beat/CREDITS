@@ -1,0 +1,5 @@
+Music: the user's own recording (music.wav), supplied by the user.
+Sound effects: synthesized procedurally in mix.py (numpy/scipy), original.
+Font: Fredoka, SIL Open Font License 1.1 (via the Lemo-Opuscar library core/fonts).
+Tools: Lemo-Opuscar render tools (headless Chromium via Playwright), ffmpeg.
+All drawings are original vector code in index.html.
