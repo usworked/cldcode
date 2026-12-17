@@ -1,173 +1,171 @@
-# THE QUIET ROOM — Production Bible (v1)
-*Limited series · 8 × 10 min · Micro budget · USA (USD) · Drama-thriller · Prepared 2026-12-16*
+# THE QUIET ROOM — Production Bible (v2: Pakistani American rewrite)
+*Limited series · 8 × 10 min · Micro budget · USA (USD) · Drama-thriller · English with Urdu · 2026-12-17*
 
-> **Status of figures:** every dollar amount, incentive, rate and fee below is an **ESTIMATE** from planning norms, not a live quote. ⚠️ = verify before relying.
+> **Status of figures:** every dollar amount, incentive, rate and fee is an **ESTIMATE**, not a live quote. ⚠️ = verify before relying.
 
 ---
 
 ## 1. Spine
 
-**Logline:** A suspicious fact-checker at a struggling true-crime podcast studio is locked inside its soundproofed recording room with the guest she has quietly investigated for twelve years: the camp counselor she blames for her son's drowning.
+**Logline:** At a struggling Muslim American podcast studio in New Jersey, a suspicious fact-checker is locked inside the recording room with the man she has quietly investigated for twenty years: the community friend who became an FBI informant in their mosque, and whose reports sent her husband to prison and then to deportation.
 
-**Theme:** Forgiveness. It is not absolution, and it is not given for the other person's sake.
+**Theme:** Forgiveness (*maaf karna*, *'afw*) and what it costs inside a community. Forgiving is not the same as forgetting, and it is not something the community can demand of her for the sake of its reputation.
 
-**What the film argues:** *You can't forgive someone until you stop needing them to be the villain, and that is the thing Ruth refuses to give up.*
+**What the series argues:** *A community that was taught to suspect itself can't heal until someone stops keeping the file, and the hardest file to close is the one you kept on yourself.*
 
-**Engine:** A door that won't open, a mic that is always recording, and a woman whose job is to doubt every statement. Each episode, one "fact" about the drowning turns out to be wrong.
+**The diaspora themes it carries:**
+- Post-9/11 surveillance of Muslim communities, and the informants it produced.
+- How suspicion corrodes trust inside the community.
+- The gap between first and second generations: Rukh, who arrived in the '90s, against Noor, born in the US.
+- Deportation and the families split by it.
+- Community reputation and *log kya kahenge* ("what will people say").
+- Faith as a practice rather than a plot device: Fajr, the tasbih, the topi, *Assalamu alaikum* left unanswered.
 
 ---
 
-## 2. Characters
+## 2. Characters (minimal on-screen cast: two)
 
 | Character | Age | Read |
 |---|---|---|
-| **RUTH VANCE** (lead) | 52 | Head of research and fact-checking. Divorced, skeptical by profession and by wound. She believes nothing she can't source. She has kept a private file on Eli for 12 years. |
-| **ELI MORROW** | 34 | The former counselor, now a hospice volunteer. He agreed to come on the studio's "Second Chances" episode. He is calm, which Ruth reads as guilt. |
-| **JUNE PARK** | 28 | Host and founder. She booked Eli without telling Ruth. **Heard only** through texts, voicemail and the intercom until Ep 7. |
-| **DESHAWN COLE** | 40s | Building engineer, **heard only on the intercom**. He is the voice on the intercom, and the mag-lock fault is his. He holds a secret: the lockdown was not an accident (Ep 5). |
-| **THEO** (son) | 11 | Seen only at the creek, in memory. |
+| **RUKHSANA "RUKH" MALIK** (lead) | 52 | Head of research at Crescent Audio. She came from Lahore in 1996 and was a journalist there. Her husband **Tariq** was arrested in a 2006 FBI sting, served 8 years, was deported in 2014, and died in Lahore in 2019. She trusts documents, not people. She keeps a 20-year file on Sami. She wears Tariq's cricket club pin. |
+| **SAMI DAR** | 55 | Tariq's best friend and teammate at the Paterson Cricket Club. He was an informant at the Ridge Road masjid from 2004 to 2006. He is devout, diminished, and still allowed in only "at the back." His calm is penance, which Rukh reads as guilt. |
+| **NOOR** | 26 | Rukh's niece (she calls Rukh *khala*), US-born, the host and founder. She booked Sami to tell a story her elders won't talk about. **Voice only** (texts, voicemail, intercom) until Ep 7. |
+| **DESHAWN** | 40s | Building engineer and a Black American Muslim who prays at the same masjid. He calls Rukh "sis." **Voice only.** He staged the lock-in at Noor's request because he believes in reconciliation (Ep 5). |
+| **TARIQ** | 30s in memory | Seen only at the park: the Eid picnics and the cricket matches by the creek. |
+| **ZAYD** (Rukh's son) | 10 in memory | Seen in memory at the creek. In the present he is an adult who appears only as a voice note (Ep 6). |
 
 ---
 
-## 3. Episode map (8 × ~10 min)
+## 3. Episode map
 
-1. **"Pre-Roll"** *(the hook).* At 6:58 a.m. the office is empty. Ruth is alone. She finds her name on the episode board next to Eli's, and June answers her only by text and voicemail. The visitor log shows Eli signed in an hour before her. She walks into the podcast room to tell him to leave. The door seals and the lights drop to emergency red. The "REC" light comes on. **Final image:** Eli says, "I've been waiting twelve years for you to ask me what happened." Ruth: "I don't need to ask. I have it sourced."
-2. **"Source One."** Ruth cross-examines Eli like a hostile interview. June, outside, is secretly streaming the audio.
-3. **"The Creek."** We see the park and the trail for the first time, in Ruth's memory. The timeline she built has one gap of 6 minutes.
-4. **"Off the Record."** Eli reveals that Theo slipped away to follow *Ruth's* car. She had left early that day.
-5. **"Mag Lock."** In the suite, Deshawn admits June asked him to "delay" the door for the drama. The trap was manufactured.
-6. **"Correction."** Ruth, the fact-checker, has to issue a correction against herself. Eli breaks, and his calm turns out to be penance, not innocence.
-7. **"Dead Air."** The door opens. Neither of them leaves. They finish the interview on their own terms.
-8. **"The Trail."** Ruth and Eli walk the trail to the creek, in the present day and in daylight. Forgiveness is shown as she hands him the file and lets him read it. Then she forgives herself, which she does by speaking, not by thinking. The episode never airs.
-
-**Episode 1 hook rule:** the door seals by minute 7. Up to then, the tension comes from Ruth's private file, the board, and June's evasions.
+1. **"Pre-Roll."** Rukh arrives at an empty office at dawn. Noor reaches her only by text and voicemail. Rukh finds the board card for "The Informant Speaks" and her own 20-year file. The visitor log shows Sami came straight from Fajr. The door locks, the REC light comes on, and the episode ends on **"Tariq had two made. One for me."**
+2. **"Source One."** Rukh cross-examines Sami as if he were a hostile source. He confirms the facts she already has, every one of them, which unsettles her more than denial would.
+3. **"Eid at Garret Mountain."** The park appears for the first time, in memory: an Eid picnic in 2005, cricket by the creek, Tariq and Sami as brothers. Her timeline has a gap: the night Tariq went to the meeting.
+4. **"Off the Record."** Sami explains he was turned by threats to deport *his* family over a visa overstay. He wore the wire to protect his children, just as Tariq would have done.
+5. **"Fail Secure."** Deshawn admits on the intercom that the lockdown was staged, and Noor asked for it. Rukh's fury turns on her own family.
+6. **"Correction."** Sami reveals that Tariq refused the sting's offer and asked Sami to keep the money for Zayd's school, and Sami did. A voice note from the adult Zayd confirms it. The fact-checker has to issue a correction against herself.
+7. **"Dead Air."** The door opens. Noor is standing there, the first time she is on screen. Rukh and Sami stay in the room and finish the interview on their own terms.
+8. **"Garret Mountain."** In the present day, Rukh and Sami walk the trail to the creek where the team used to play. She gives him the file to read. She returns the *salaam* for the first time. The episode never airs.
 
 ---
 
 ## 4. Locations
 
-- **Office (90% of screen time):** the bullpen, two conference rooms (glass and windowless), the **podcast room** (hero set, foam panels, one door), and a small suite (Deshawn's monitors and couch). One practical office location, ideally a coworking space rented on weekends ⚠️.
-- **Park, hiking trail, small creek:** 1.5 days. Shoot memory scenes and the Ep 8 present-day scenes in the same block, and age the look in the grade. You need a park film permit ⚠️ and a water-safety person for the child actor near the creek.
+- **Office (90% of screen time):** an empty bullpen, reception, a corridor, the **podcast room** (hero set), and a small suite. One rented coworking space or office floor for weekend shoots ⚠️.
+- **Park, trail and creek** (written as Garret Mountain, NJ): 1.5 days. This covers the Eid picnic and cricket memories (2005) and the present-day ending in Ep 8. You need a park permit ⚠️ and a water-safety person near the creek for the child actor. The memory scenes need extras: about 15–20 people for the picnic.
 
 ---
 
-## 5. Development scorecard (development-exec)
+## 5. Cultural authenticity (new, non-negotiable)
+
+- Hire a **Pakistani American writer or co-writer**, or at minimum a story consultant who lived through the surveillance years in NJ or NY.
+- A **cultural and religious consultant** must check prayer timings, adab (etiquette), dress, and Urdu idiom.
+- An **Urdu dialogue coach**. Rukh's Urdu is Lahori and educated. Noor's Urdu is broken, code-switched English.
+- **Community screenings** before release, with masjid and community organizations, because the subject (informants) is still painful and personal.
+- **Avoid:** making faith the cause of anything bad, showing radicalization, and casting "terrorist" types. The FBI apparatus is felt as a pressure, not shown as villains on screen. The drama stays between the two people in the room.
+- Research the real history: NYPD and FBI programs that monitored Muslim communities in NY and NJ after 9/11 (reporting on this is public). **Fictionalize; don't depict real cases or people.**
+
+---
+
+## 6. Development scorecard
 
 | Factor | Score /5 | Note |
 |---|---|---|
-| Hook clarity | 4 | One-line premise; Ep 1 ends on a lock-in |
-| Contained/micro feasibility | 5 | Two locations, three core actors |
-| Platform fit (short-form series) | 4 | 10-minute episodes suit YouTube, vertical-drama apps (cut down), and festival series sections |
-| Freshness | 3 | Lock-in two-handers are a familiar format. The fact-checker angle and the podcast medium are what make it fresh |
-| Theme integration | 5 | Her profession is her obstacle to forgiving |
+| Hook | 5 | "Locked in with the informant" is the premise in one line |
+| Micro feasibility | 5 | Two actors on screen for most of the run |
+| Cultural specificity and freshness | 5 | An underexplored story with real stakes |
+| Platform fit | 4 | 10-minute episodes; outreach to the South Asian and Muslim diaspora gives a built-in audience |
+| Risk of community backlash | — | Manage it through the consultants and screenings in section 5 |
 
-**Title alternatives:** *Dead Air*, *Correction*, *Off the Record*.
-**Comps:** *Locke* (single-location moral pressure), *The Guilty* (2018) (confined space, voice outside), *Mass* (2021) (forgiveness between parents and the other side), *Serial* and its culture (the medium). Box-office figures for comps were not verified here ⚠️.
-
----
-
-## 6. Casting board (micro tier: unknown leads, union micro agreement)
-
-At this tier you **cannot afford names**. Cast strong stage and regional actors under the SAG-AFTRA Ultra-Low or Micro-Budget Project Agreement ⚠️ (rates and caps change, so check the current agreement for series and new-media eligibility).
-
-- **Ruth:** a 50s theatre actor with a dry, precise voice. The role is 60% close-ups. Look for audiobook narrators and regional repertory leads.
-- **Eli:** the stillness is the role. Cast someone who can hold a 2-minute monologue in a single take.
-- **June:** a charismatic content-creator energy. Consider an actual podcaster who can act.
-- **Theo:** a child actor with a guardian and studio teacher. Comply with state child-labor law ⚠️.
-
-**Stretch "one name" option:** a recognizable character actor for Ruth, cast for 3 days of the studio block only. I have not suggested specific people because availability and quotes can't be verified here. If you want named suggestions, run `/filmcraft:cast`.
+**Comps:** *Mass* (forgiveness between two sides in a single room), *The Guilty* (confinement plus a voice outside), *Ramy* and *We Are Lady Parts* (Muslim diaspora specificity), and *The Infiltrator*-type real reporting on informants. Comp performance figures not verified ⚠️.
 
 ---
 
-## 7. Cinematography (dp-recommender)
+## 7. Casting (micro tier)
 
-- **Camera:** Blackmagic Pyxis 6K or Sony FX6 (owner-operator DP to save money). Use full-frame vintage primes (e.g. Canon K35 rehouse or a cheaper Contax Zeiss set) for softness on faces.
-- **Grammar:** Ep 1 starts wide and symmetrical in the bullpen. Inside the podcast room, the lenses get longer and the space gets tighter in every episode (35 → 50 → 85mm by Ep 6). Ep 8 opens up to 24mm on the trail.
-- **Lighting:** the office is cool fluorescent with green-cyan tint. When the lock engages, the podcast room switches to a single amber practical (the desk lamp) plus the red REC/emergency light. The creek scenes use warm, overexposed daylight in memory, and soft overcast neutral light in the present.
-- **Palette:** slate, teal-grey, sodium amber, one hit of red (REC). The creek is ochre and green. Water stays dark.
-- **Sound is co-lead:** the podcast mics are diegetic. Record the room on the mics on the table as an actual track.
-
----
-
-## 8. Costume and production design (costume-analyzer, reconciled with the DP)
-
-- **Ruth:** a charcoal and navy wardrobe, a cardigan with a cuffed sleeve, reading glasses on a cord. She wears one item from 12 years ago, Theo's carabiner on her lanyard, and it pays off in Ep 8. She stays in the same costume for Eps 1–7, which makes continuity critical. Make **three identical sets** for sweat and distress progression.
-- **Eli:** a faded olive work jacket, the same green as the creek, which ties him visually to the memory.
-- **June:** brand-colored merch hoodie (teal, matching the studio logo).
-- **Set:** the podcast room's acoustic foam is charcoal so that the amber stays warm. Avoid red anywhere except the REC light. The episode whiteboard is the key prop: each episode adds or erases a card.
-- **Contradiction check:** June's teal hoodie sat too close to the office grade and would disappear. Fix: use a more saturated teal, or move her to mustard.
+- Cast **Pakistani and South Asian American actors** in the leads. Search through South Asian theatre companies in NY and NJ, through Pakistani American performers on stage and in audio drama, and with an open call promoted through community networks.
+- **Rukh:** a 50s actor fluent in Urdu who can command silence. Most of the role is close-ups.
+- **Sami:** has to make the audience feel penance in stillness, including at least one 2-minute take.
+- **Noor:** a voice part until Ep 7, so the actor can be cast later.
+- Use the current SAG-AFTRA micro-budget or new-media agreement ⚠️. I'm not naming specific actors because availability and quotes are unverified. Run `/filmcraft:cast` for a named board.
 
 ---
 
-## 9. Music (songwriter)
+## 8. Cinematography
 
-- **Score brief:** a minimal, room-tone-based score. Use processed mic feedback, a low bowed cello, and the hum of the HVAC as a pitched drone that **stops** when the door opens in Ep 7, so the silence lands.
-- **Theme motif:** four notes on felt piano that never resolve until Ep 8.
-- **Needle-drops:** none in Eps 1–7, which saves licensing money. Ep 8 ends on one original folk song over the creek. Commission it under a work-for-hire with a composer at about $1.5–4K ⚠️.
-- **Podcast intro jingle:** an in-world cue for June's show, which the score later breaks apart.
+Unchanged from v1. Use a Pyxis 6K or FX6 with vintage primes. The lenses get tighter episode by episode (35 → 85mm). The office is cool fluorescent. When the lock engages, the room becomes amber lamp plus REC/emergency red.
+
+The memory scenes (2005) are warm and slightly overexposed, shot on 16mm or with 16mm emulation, in the green and white of cricket whites against the park.
 
 ---
 
-## 10. Schedule (line-producer)
+## 9. Costume and production design
 
-80 min of screen time at about 7–8 pages a day means **11 shoot days**.
+- **Rukh:** charcoal and navy; a plain kameez under a cardigan; her dupatta worn loosely. She wears **Tariq's green PCC cricket pin**, which replaces the carabiner. Make 3 identical sets.
+- **Sami:** an old pressed blazer, a white topi, and a wooden tasbih. He wears modest, well-kept clothes that are clearly worn down.
+- **Tariq (memory):** cricket whites and a green club cap. The green is shared by the pin and the park, which ties all three together visually.
+- **Set:** the HOME/LAND logo is a crescent in dusty teal. The prayer-time widget on Rukh's monitor is an authentic detail. Keep red only for the REC light.
+
+---
+
+## 10. Music
+
+- **Score:** the HVAC drone is the bed. Add a sarangi or bowed cello and processed microphone feedback. The motif is a four-note phrase that resolves only in Ep 8.
+- **In-world cue:** the HOME/LAND intro, a cheap tabla loop. The score later breaks it apart.
+- **Ep 8 end song:** an original Urdu/English ghazal-folk piece, commissioned as work for hire, about $2–5K ⚠️. **No adhan used as score.** If the call to prayer is heard, it must be diegetic and placed respectfully. Check with the consultant.
+
+---
+
+## 11. Schedule (11 days)
 
 | Days | Location | Content |
 |---|---|---|
-| 1–2 | Office: bullpen and conference rooms | Ep 1 setup, June scenes, Ep 7 aftermath |
-| 3–8 | Podcast room (hero) | Eps 1–7 lock-in. Shoot **in story order** for the performance arc |
-| 9 | Suite | Deshawn and June, intercom audio pre-records |
-| 10–11 | Park, trail, creek | Theo memories (child hours limited) and the Ep 8 present day |
+| 1 | Bullpen, reception, corridor | Ep 1 solo sequence, Ep 7 door scenes |
+| 2–7 | Podcast room | Eps 1–7, shot in story order |
+| 8 | Suite | Voice pre-records (Noor, Deshawn), inserts |
+| 9 | Office | Ep 7 with Noor on camera, pickups |
+| 10–11 | Park, trail, creek | 2005 Eid and cricket memories (extras, child actor), Ep 8 present day |
 
-**Day-out-of-days (summary):** Ruth works all 11 days. Eli works days 3–8 and 10–11. June works 1–2, 7–9. Deshawn works 9, and his voice is recorded live off-set on days 3–8. Theo works 10 only. Do 2 days of prep rehearsal in the podcast room before day 1.
+**Day-out-of-days:** Rukh works all 11 days. Sami works days 2–7 and 10–11. Noor works days 8–9 (voice and on camera). Deshawn works day 8, voice only. Tariq and Zayd (child) work day 10.
 
 ---
 
-## 11. Budget top-sheet (budget-analyst) — ⚠️ ALL ESTIMATES
+## 12. Budget top-sheet — ⚠️ ALL ESTIMATES
 
 | Line | Est. USD |
 |---|---|
-| Story and rights (writer fee, micro) | 8,000 |
-| Producer / director (deferred plus stipend) | 10,000 |
-| Cast (SAG micro rates, 4 principals plus day players) ⚠️ | 26,000 |
-| Crew (about 12 people, 13 days incl. prep) | 52,000 |
-| Camera, grip and electric package | 14,000 |
-| Locations (office weekends plus park permit) ⚠️ | 9,000 |
-| Production design and costume | 7,000 |
-| Catering, transport, misc. | 9,000 |
-| Insurance (GL, E&O later) ⚠️ | 6,000 |
-| Post: edit, color, sound mix, VFX for screens | 28,000 |
-| Music (score plus one original song) | 8,000 |
-| Contingency (10%) | 17,700 |
-| **Total** | **≈ $194,700** |
+| Writer, plus a Pakistani American co-writer or consultant | 12,000 |
+| Producer and director (stipend plus deferral) | 10,000 |
+| Cast (2 leads, 2 voice actors, memory roles, picnic extras) ⚠️ | 24,000 |
+| Crew (about 12 people, 13 days) | 52,000 |
+| Camera, grip and electric | 14,000 |
+| Locations and park permit ⚠️ | 9,000 |
+| Production design and costume (including a period 2005 picnic) | 8,000 |
+| Cultural and religious consultant, Urdu coach | 5,000 |
+| Catering (halal), transport, misc. | 9,500 |
+| Insurance ⚠️ | 6,000 |
+| Post (edit, color, mix, Urdu subtitles) | 29,000 |
+| Music | 9,000 |
+| Contingency (10%) | 18,750 |
+| **Total** | **≈ $206,250** |
 
-**Tax incentives:** most strong state programs have minimum spends **above** this budget. For example, Georgia's credit has a $500K minimum ⚠️, and several other states set their thresholds around $100K–$1M ⚠️. Before you choose a state, check its current minimum spend, cap, and whether a digital or new-media series qualifies. If none fits, choose the state for its free or cheap locations and crew depth, not for a credit.
-
----
-
-## 12. Festival and release (festival-strategist)
-
-- **Festivals:** the format points to series sections such as **SXSW Episodic**, **Tribeca (episodic/NOW)**, **Series Mania**, **Sundance Indie Episodic**, and **Austin Film Festival** ⚠️. Check current categories, deadlines and fees for each. A 10-minute Ep 1 can also enter short-film festivals on its own.
-- **Release:** go to platforms after festivals, or self-release on YouTube with a cut-down vertical version (the trapped room plays well in 9:16).
-- **Marketing hook:** the in-world podcast. Release an actual 3-episode audio "Second Chances" feed as a prequel.
-- **Key art:** Ruth's face lit red by the REC light through the porthole of the door.
+**Incentives:** New Jersey's film and digital media credit has historically required a minimum spend and specific in-state thresholds ⚠️. Check whether a micro-budget digital series qualifies. If not, don't count on a credit in the financing.
 
 ---
 
-## 13. Reconciliation notes (showrunner)
+## 13. Festivals, release and impact
 
-- **Cast tier vs. budget:** micro budget and no stars line up. The "one name" stretch only works if they are booked for a 3-day block.
-- **Palette:** the DP's amber/teal/red scheme and the costume plan agree once June's hoodie is fixed.
-- **Schedule vs. story:** shooting the podcast room in story order costs nothing extra because it is one set.
-- **Incentives vs. tier:** these are likely to be unavailable. Don't build them into the financing.
-- **Ep 5 twist:** it makes June a villain. Ep 7 has to give her a beat of accountability, or the theme collapses.
+- **Festivals:** the series sections at SXSW, Tribeca, Series Mania and Sundance ⚠️. Also festivals focused on South Asian and Muslim stories, such as the **Indian Film Festival of Los Angeles** and **New York Indian Film Festival** (check eligibility for Pakistani diaspora work), **DC South Asian Film Festival**, and **Muslim International Film Festival** type programs ⚠️. Verify that each still runs, its categories and its fees.
+- **Grants and fellowships:** look at funders for Muslim and South Asian storytellers, for example the **Pillars Fund** artist programs ⚠️.
+- **Release:** a community premiere at a masjid hall or community center comes first. Then festivals, then platforms or YouTube.
+- **Marketing:** run a real HOME/LAND audio feed as the companion podcast, with true oral histories from the surveillance years, done with consent.
 
 ---
 
 ## 14. Top 3 risks and what to lock next
 
-1. **A two-hander in one room for 50 minutes.** It works only if the actors are strong enough. **Minimal on-screen cast:** Ruth and Eli carry Eps 1–6. June and Deshawn are voice-only until Ep 7, which cuts cast days. *Lock:* cast Ruth and Eli first, through chemistry reads with a scene from Ep 6.
-2. **Child near water at a public creek.** This is a safety and permit risk. *Lock:* scout the park, get permit terms, hire a water-safety person, or stage the shallows only.
-3. **Securing the office location.** The whole series depends on one building for 9 days. *Lock:* get a signed location agreement for consecutive weekends, with soundproofing approval for building the podcast room.
+1. **Authenticity and community trust.** Informant stories are still painful in NJ and NY Muslim communities, and a tone-deaf version would hurt. *Lock:* bring on a Pakistani American co-writer and consultant before the Ep 2 draft.
+2. **The two-hander depends on two actors fluent in Urdu who can hold silence.** That is a small pool at micro rates. *Lock:* start an open call now, with chemistry reads on an Ep 6 scene.
+3. **The memory picnic is a period, extras-heavy day in a public park.** It is the most expensive and riskiest day. *Lock:* scout the park, get permit terms, and line up community volunteers as extras (with releases).
 
-**Next deliverables:** Ep 1 script (about 10 pages), cast breakdowns, location scout.
+**Next:** the Ep 2 script, a cultural consultant brief, and an updated storyboard.
