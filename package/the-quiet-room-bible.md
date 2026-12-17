@@ -162,7 +162,7 @@ The memory scenes (2005) are warm and slightly overexposed, shot on 16mm or with
 | Contingency (10%) | 18,750 |
 | **Total** | **≈ $206,250** (plus about $3K for a sound-design and VFX pass on the uncanny elements: clock, meters, the door that opens onto the trail ⚠️) |
 
-**Incentives:** New Jersey's film and digital media credit has historically required a minimum spend and specific in-state thresholds ⚠️. Check whether a micro-budget digital series qualifies. If not, don't count on a credit in the financing.
+**Incentives (verified 12/2026, see 14b):** not available at this budget. New Jersey's film and digital media credit has historically required a minimum spend and specific in-state thresholds ⚠️. Check whether a micro-budget digital series qualifies. If not, don't count on a credit in the financing.
 
 ---
 
@@ -174,6 +174,18 @@ The memory scenes (2005) are warm and slightly overexposed, shot on 16mm or with
 - **Marketing:** run a real HOME/LAND audio feed as the companion podcast, with true oral histories from the surveillance years, done with consent.
 
 ---
+
+## 14b. Live-figure verification (checked 2026-12-17)
+
+| Item | Bible said | Found | Status |
+|---|---|---|---|
+| NJ digital media credit | "check minimum" | 30–35% credit, but a **$2M minimum NJ vendor spend** and 50% of spend on NJ full-time wages (NJEDA) | ❌ **Doesn't qualify** at about $206K. The film-side minimum wasn't found, and the program caps conflict ($30M vs. $100M), so ask NJEDA directly |
+| SAG-AFTRA micro budget | "check rates" | Micro-Budget Project Agreement terms are **fully negotiable**. The Ultra Low Budget minimum is **$264/day** under the 2026 TV/Theatrical contract (ratified June 4, 2026). A new **Verticals Agreement** (Feb 2026) covers microdrama series | ✅ The $24K cast line holds at ULB rates. Ask SAG which agreement fits an 8 × 10 series |
+| Pillars Artist Fellowship | "look at Pillars" | $40K unrestricted, 10 fellows. The 2026 window **closed Nov 17, 2025** | ⏳ Watch for the next cycle (it has opened in October–November). Alternative: **Sundance Building Bridges Fellowship** (with the Islamic Scholarship Fund) for U.S. Muslim stories |
+| SXSW TV | "episodic section" | The TV Project category for 2027 had deadlines Aug 25 / Sep 15 / **Oct 1, 2026** ($55–$95) | ❌ **2027 is missed.** Target **SXSW 2028** (expect deadlines around Aug–Oct 2027) |
+| ATX TV Indie Pilot | — | Requires pilots of **20–65 min** | ⚠️ A 10-minute episode doesn't qualify; you would have to submit Eps 1–2 as a single cut |
+
+Not checked yet: Tribeca, Series Mania, Sundance Episodic, the South Asian festivals, crew and equipment rates, and the park permit.
 
 ## 15. Top 3 risks and what to lock next
 
