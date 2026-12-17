@@ -23,15 +23,15 @@
 |---|---|---|
 | **RUTH VANCE** (lead) | 52 | Head of research and fact-checking. Divorced, skeptical by profession and by wound. She believes nothing she can't source. She has kept a private file on Eli for 12 years. |
 | **ELI MORROW** | 34 | The former counselor, now a hospice volunteer. He agreed to come on the studio's "Second Chances" episode. He is calm, which Ruth reads as guilt. |
-| **JUNE PARK** | 28 | Host and founder. She booked Eli without telling Ruth because she needs a viral episode. She is the one outside the door. |
-| **DESHAWN COLE** | 40s | Building engineer. He is the voice on the intercom, and the mag-lock fault is his. He holds a secret: the lockdown was not an accident (Ep 5). |
+| **JUNE PARK** | 28 | Host and founder. She booked Eli without telling Ruth. **Heard only** through texts, voicemail and the intercom until Ep 7. |
+| **DESHAWN COLE** | 40s | Building engineer, **heard only on the intercom**. He is the voice on the intercom, and the mag-lock fault is his. He holds a secret: the lockdown was not an accident (Ep 5). |
 | **THEO** (son) | 11 | Seen only at the creek, in memory. |
 
 ---
 
 ## 3. Episode map (8 × ~10 min)
 
-1. **"Pre-Roll"** *(the hook).* It is 7 a.m. in an empty office. Ruth finds her name on the episode board next to Eli's. She confronts June in a conference room, then walks into the podcast room to tell Eli to leave. The door seals and the lights drop to emergency red. The "REC" light comes on. **Final image:** Eli says, "I've been waiting twelve years for you to ask me what happened." Ruth: "I don't need to ask. I have it sourced."
+1. **"Pre-Roll"** *(the hook).* At 6:58 a.m. the office is empty. Ruth is alone. She finds her name on the episode board next to Eli's, and June answers her only by text and voicemail. The visitor log shows Eli signed in an hour before her. She walks into the podcast room to tell him to leave. The door seals and the lights drop to emergency red. The "REC" light comes on. **Final image:** Eli says, "I've been waiting twelve years for you to ask me what happened." Ruth: "I don't need to ask. I have it sourced."
 2. **"Source One."** Ruth cross-examines Eli like a hostile interview. June, outside, is secretly streaming the audio.
 3. **"The Creek."** We see the park and the trail for the first time, in Ruth's memory. The timeline she built has one gap of 6 minutes.
 4. **"Off the Record."** Eli reveals that Theo slipped away to follow *Ruth's* car. She had left early that day.
@@ -166,7 +166,7 @@ At this tier you **cannot afford names**. Cast strong stage and regional actors 
 
 ## 14. Top 3 risks and what to lock next
 
-1. **A two-hander in one room for 50 minutes.** It works only if the actors are strong enough. *Lock:* cast Ruth and Eli first, through chemistry reads with a scene from Ep 6.
+1. **A two-hander in one room for 50 minutes.** It works only if the actors are strong enough. **Minimal on-screen cast:** Ruth and Eli carry Eps 1–6. June and Deshawn are voice-only until Ep 7, which cuts cast days. *Lock:* cast Ruth and Eli first, through chemistry reads with a scene from Ep 6.
 2. **Child near water at a public creek.** This is a safety and permit risk. *Lock:* scout the park, get permit terms, hire a water-safety person, or stage the shallows only.
 3. **Securing the office location.** The whole series depends on one building for 9 days. *Lock:* get a signed location agreement for consecutive weekends, with soundproofing approval for building the podcast room.
 
