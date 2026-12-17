@@ -31,35 +31,33 @@
 
 ---
 
-## 3. Open-loop ledger (every loop is planted in Ep 1 and paid off later)
+## 3. Open-loop ledger (v2, updated after the Ep 2 draft)
 
-| # | Planted (Ep 1) | Escalates | Pays off |
-|---|---|---|---|
-| 1 | The card "rec 7:12" was straightened perfectly | Ep 2: the card is now in Rukh's handwriting | Ep 6: she wrote it, every year |
-| 2 | Noor says the show ended at Ep 111 | Ep 3: Noor's texts arrive from a year ago | Ep 7: Noor is in a different 7:12; she has been trying to reach in |
-| 3 | The visitor log has their names signed every year, in one hand | Ep 4: the 2007 entry is in Sami's teenage handwriting | Ep 6: Sami has signed for both of them since 2007, because he kept coming to an empty building on this date |
-| 4 | Deshawn answers before he's called | Ep 5: he repeats his lines word for word | Ep 5: he's a recording. The real Deshawn left the job in 2021 |
-| 5 | The clock stops at 7:12 (sunrise) | Ep 3: it ticks *backward* one minute per lie told in the room | Ep 8: it moves forward only when Rukh tells the truth |
-| 6 | Channel 4 plays the wire tapes | Each episode, the tape reaches a little further | Ep 6: "don't tell Rukhsana." Tariq knew Sami was wired and protected him |
-| 7 | **Two identical pins** | Ep 4: the pins swap places when no one is looking | Ep 8: she can't tell which is her father's, and decides it doesn't matter |
-| 8 | "Every year you ask me which one is his" | Ep 2: Sami tells her what she's about to say | The series reveal: this is the **20th** session. She keeps the loop going by refusing to forgive |
+| # | Loop | Planted | Escalates | Pays off |
+|---|---|---|---|---|
+| 1 | The 7:12 card, straightened perfectly | Ep 1 | Ep 2: the card is in Rukh's handwriting, and her chair turns on its own | Ep 6: she wrote it herself, every year |
+| 2 | Noor says the show is over | Ep 1 | Ep 2: a text from Dec 2025 arrives. Ep 3: Rukh texts back, and 2025 Noor answers | Ep 7: Noor is on the other side of the door, in her own year |
+| 3 | Their names signed every year, in one hand | Ep 1 | Ep 4: the 2007 entry is in teenage Sami's handwriting | Ep 6: Sami signed for both of them, every year, at an empty building |
+| 4 | Deshawn answers before he's called | Ep 1 | Ep 3: his line repeats word for word | Ep 5: it's a recording. Deshawn left in 2021 |
+| 5 | The clock is the room's lie detector | Ep 1 (stops) · Ep 2 (backward on a lie, forward on a truth) | **Ep 3: Rukh lies on purpose to keep it from reaching 7:13, because 7:13 opens the door and Sami walks out with the answers** | Ep 8: the clock moves forward only when she tells the truth about herself |
+| 6 | The tapes on channel 4 | Ep 1 | **Ep 2: "Sami, I know what you're wearing" — Tariq knew (moved up from Ep 6)** | **Ep 6: what Tariq did with that knowledge. He fed false nothings into the wire to protect Sami and told him "don't tell Rukhsana", so that she would never hate Sami** |
+| 7 | Two identical pins | Ep 1 | Ep 4: they swap places | Ep 8: she can't tell which is his, and it stops mattering |
+| 8 | "Every year" | Ep 1 | **Ep 2: partial close. Sami recites her secret questions** | Ep 6–8: this is the 20th session. The loop is hers |
+| 9 | **New: "You were alone in there"** (2025 Noor) | **Ep 3** | Ep 5: the 2025 log has only Rukh's name | **Ep 7: in 2025 Sami was in hospital. Rukh sat in the room alone. The loop runs with or without him, because it was never his** |
+| 10 | **New: something in the room tells the truth** | **Ep 2** | Ep 4: the room plays her own teenage voice | Ep 8: the "something" is Rukh at 16, recorded on Tariq's tape recorder the night before the arrest |
 
-**Rule for the writers' room:** close one loop in every episode and open at least one deeper one. Never explain the mechanism. The audience should be able to read the room as either supernatural or psychological.
-
----
+**Writers' room rule:** close one loop per episode, open one deeper loop, and never explain the mechanism.
 
 ## 4. Episode map
 
-1. **"Pre-Roll."** An empty office. The show is supposedly finished. The log shows 20 years of signatures. Time stops, the wire tapes play, and Sami produces a second pin. **"Every year?"**
-2. **"Source One."** Rukh interrogates Sami. He finishes her sentences. The card is now in her handwriting.
-3. **"Sunrise."** Lies make the clock run backward. Rukh tests it, then lies on purpose to keep him in the room.
-4. **"Garret Mountain."** The park in memory, 2005: Eid and cricket by the creek. The pins swap. In the log, the teenage Sami's handwriting appears.
-5. **"Fail Secure."** Deshawn's lines loop exactly, and the voice turns out to be a recording. Is anyone outside?
-6. **"Correction."** Tariq's final words on the tape, and Sami's 20 years of signing for both of them. The fact-checker corrects herself.
-7. **"Dead Air."** Noor's voice comes in from the other side of the door, in her own 7:12. The door can open, and Rukh doesn't open it.
-8. **"7:13."** Rukh returns the *salaam*. The clock moves. The door opens, not onto the corridor but onto the morning trail by the creek. The two pins are left on the table. In the empty studio, the REC light turns off for the first time.
-
-**Series tag:** Noor's VO: "Every community keeps one room it doesn't go into. This one's empty now. Check your own."
+1. **"Pre-Roll."** The empty office, the 20-year log, the stopped clock, the tapes, two pins. "Every year?"
+2. **"Source One."** Sami recites her secret questions. The clock is a lie detector. The card is in her hand. The 2025 text arrives. The tape says "I know what you're wearing."
+3. **"Sunrise."** Rukh realizes 7:13 opens the door, and lies to stop the clock. She texts 2025 Noor, who replies: "who's sami? you were alone in there."
+4. **"Garret Mountain."** The park in memory: Eid 2005 and cricket by the creek. The pins swap. Her own teenage voice plays on the board.
+5. **"Fail Secure."** Deshawn turns out to be a recording. The 2025 log shows only her name.
+6. **"Correction."** Tariq protected Sami: "don't tell Rukhsana." The card and the signatures are hers.
+7. **"Dead Air."** Noor is at the door, in her year. In 2025 Sami was in hospital, and the loop is Rukh's. The door can open, and she doesn't open it.
+8. **"7:13."** The *salaam* returned, the truth about herself, the clock moves. The door opens onto the creek trail.
 
 ## 5. Locations
 
