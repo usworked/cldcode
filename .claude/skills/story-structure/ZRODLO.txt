@@ -1,0 +1,10 @@
+Źródło: https://github.com/rhavekost/author-toolkit
+Folder w repozytorium: skills/story-structure
+Autor (właściciel repozytorium): rhavekost
+Licencja repozytorium: MIT
+Ostatni commit repozytorium: 2026-07-14
+Pobrano: 25.10.2026, Biblioteka skilli, https://sokolinski.com/skille/s/story-structure-3562ef
+
+Treść pochodzi z publicznego repozytorium i nie została zmieniona.
+Przed instalacją przejrzyj SKILL.md i wszystkie skrypty. Biblioteka niczego z paczki nie uruchamiała.
+Tekst licencji repozytorium: LICENCJA-REPOZYTORIUM.txt (z pliku LICENSE).
