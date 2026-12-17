@@ -1,0 +1,13 @@
+FLOOR SEVEN — credits for third-party material
+
+Fonts (SIL Open Font License 1.1; licence texts in fonts/OFL-*.txt), from github.com/google/fonts:
+- Titan One — Rodrigo Fuenzalida
+- Lilita One — Juan Montoreano
+- VT323 — Peter Hull
+- Gochi Hand — Huerta Tipográfica
+- Architects Daughter — Kimberly Geswein
+- Inter — Rasmus Andersson
+
+Music and sound: original, synthesized in code (mix.py) with numpy/scipy; no samples, no recordings, no voice.
+Picture: drawn entirely in code (Canvas 2D). No generated images, stock footage or photos.
+Tools: Lemo-Opuscar library render/audio helpers (core/), used as a toolchain; not part of the film's content.
