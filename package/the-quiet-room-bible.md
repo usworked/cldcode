@@ -46,6 +46,8 @@
 | 9 | **New: "You were alone in there"** (2025 Noor) | **Ep 3** | Ep 5: the 2025 log has only Rukh's name | **Ep 7: in 2025 Sami was in hospital. Rukh sat in the room alone. The loop runs with or without him, because it was never his** |
 | 10 | **New: something in the room tells the truth** | **Ep 2** | Ep 4: the room plays her own teenage voice | Ep 8: the "something" is Rukh at 16, recorded on Tariq's tape recorder the night before the arrest |
 
+| 11 | **New: "2026: NOT ALONE" in Tariq's handwriting** | **Ep 3** | Ep 5: more lines appear, one for each year | Ep 8: the lines were written by Rukh, in her father's hand, which she learned to copy at 16 forging his signature on her school forms. She has been telling herself he's with her |
+
 **Writers' room rule:** close one loop per episode, open one deeper loop, and never explain the mechanism.
 
 ## 4. Episode map
