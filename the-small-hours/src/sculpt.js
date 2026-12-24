@@ -62,7 +62,7 @@ export function sculpt(g, C, body, look, opt = {}) {
     LC.push([...l.c, l.k]); LQ.push([l.wrap ?? .25, l.r ?? 0, l.rim ?? 1, l.spec ?? 1]); }
   gl.uniform4fv(u('uLp[0]'), flat(LP)); gl.uniform4fv(u('uLc[0]'), flat(LC)); gl.uniform4fv(u('uLq[0]'), flat(LQ));
   f4('uAmb', look.amb ?? [.5, .4, .5, .10]); f4('uRim', look.rim ?? [1, .78, .38, .9]); f4('uGobo', look.gobo ?? [0, 1, 1, 0]); f4('uGobo2', look.gobo2 ?? [0, 0, 0, 0]);
-  gl.uniform1f(u('uDark'), look.dark ?? 0); f4('uMist', look.mist ?? [0, 0, 0, 0]); gl.uniform1f(u('uTime'), 0); f4('uCut', o.cut ?? [0, 0, 0, -1e6]); gl.uniform1f(u('uHatOn'), S.hat === true ? 1 : 0);
+  gl.uniform1f(u('uDark'), look.dark ?? 0); f4('uMist', look.mist ?? [0, 0, 0, 0]); gl.uniform1f(u('uSoft'), look.soft ?? 0); f4('uCut', o.cut ?? [0, 0, 0, -1e6]); gl.uniform1f(u('uHatOn'), S.hat === true ? 1 : 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
   if (g) { g.save(); g.globalAlpha *= o.alpha; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; if (o.filter) g.filter = o.filter; g.drawImage(cv, 0, GH - ph, pw, ph, x0, y0, pw / ss, ph / ss); g.restore(); }
   return { x0, y0, x1, y1, cv, sx: 0, sy: GH - ph, sw: pw, sh: ph, w: pw / ss, h: ph / ss };

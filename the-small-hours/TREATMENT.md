@@ -271,7 +271,7 @@ J-cuts: the lift bell is heard before the doors come into frame; the scratch sta
 - **No subtitles.** The film has no words to translate.
 - **Sign:** OFFICES TO LET, Poiret One, gold on lacquer, hanging by one chain.
 - **Lift dial:** the nine floor numbers, Italiana, gold.
-- **Title:** THE SMALL HOURS, Limelight, gold inlay on the maker's plate of the plinth: the name of the model is the name of the film. It comes into frame with the last table, takes one sheen sweep and is readable for the last three seconds of the picture.
+- **Title:** THE SMALL HOURS, Limelight, gold inlay on the maker's plate of the plinth: the name of the model is the name of the film. It comes into frame with the last table, takes one sheen sweep and is readable for the last two and a half seconds of the picture.
 - The title is only read at the end, when *small* means two things.
 
 ## 11. Transitions, one grammar

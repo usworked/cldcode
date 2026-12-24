@@ -19,6 +19,7 @@ const X = mono([[143.0, -.05], [146.4, .04], [150.5, .22], [153.0, .50], [154.0,
 const PITCH = mono([[143, -7], [146.4, -6.5], [150.2, -4.2], [153.2, -3.6], [155.2, -11], [164, -11]]);
 const LAST = 4, ANSWER = [0, HIT.answer, 156.26, 159.11, 1e9], RISE = [0, 153.55, 157.35, 159.80, 161.62], SHOW = [0, 146.26, 156.0, 158.95, 161.0], LOW = [0, 1.392, -.62], HIGH = [0, 1.745, -.90], CLOSE = [0, 1.795, -.62];
 const litAt = (k, t) => k >= LAST ? 0 : .62 * ss(seg(t, ANSWER[k + 1] + .05, ANSWER[k + 1] + .95)) * (k === 0 ? 1 : 1);
+const floorAt = (k, t, y) => k >= LAST ? 0 : k === LAST - 1 ? ss(seg(y, 1.72, 2.5)) : ss(seg(t, ANSWER[k + 1] + .05, ANSWER[k + 1] + .95));      // the floor comes up out of the dark with the light of the answer
 const lampAt = (k, t) => k === 0 ? (t < HIT.off2 ? 1 : Math.exp(-(t - HIT.off2) / .26)) : k === LAST ? 1 : .0;
 
 // ---------------------------------------------------------------- everybody in this take is him
@@ -47,7 +48,7 @@ export const man = (k, w) => k === 0 ? hero(w) : k === LAST ? (w < 162.4 ? giant
 // ---------------------------------------------------------------- one room, and inside its tower the one before
 function drawRoom(g, R, k, t, { inner = true, title = 0, sheen = -1, dark = 0, fine = true, px = 1e4 } = {}) {
   const w = twos(t), { C } = R, lit = litAt(k, t), lamp = lampAt(k, t), next = k + 1 <= LAST && t > (k === 0 ? 144.5 : SHOW[k + 1] - .6);
-  room(g, R, { moon: 0, lit: lit * .9, floor: C.pos[1] > 2.2, outK: k === LAST ? 1 : 1, out: !next ? null : r => {
+  room(g, R, { moon: 0, lit: lit * .9, floor: floorAt(k, t, C.pos[1]), out: !next ? null : r => {
     const on = ss(seg(t, SHOW[k + 1], SHOW[k + 1] + (k ? .3 : 1.1))), a = ANSWER[k + 1], warm = ss(seg(t, a - .1, a + .7)), lk = rlook({ moon: lerp(.0, 1.05, on), lit: .30 * warm, from: [-.35, .60, .72] }); if (on < 1) { lk.dark = 1 - .92 * on; lk.rim = [1, .80, .42, 1.6 * ss(seg(t, SHOW[k + 1] - .1, SHOW[k + 1] + .35))]; } const { img } = fig(g, r.G, man(k + 1, w), lk, { ss: 1, fine, shadow: on > .5, legs: false }); return { img, k: .66 * ss(seg(t, a - .9, a - .2)) }; } });
   if (lit > 0) { const c = C.P(0, 5.5, ROOM.z0 + .2); if (c[2] > .3) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, c[0], c[1], clamp(9 * C.f / c[2], 40, 2600), '#C9853A', .26 * lit); g.restore(); } }
   if (px > 26) fig(g, C, man(k, w), k === 0 ? rlook({ lamp: .60 * lamp, moon: lerp(1.10, 1.0, lamp), lit: .55 * lit, from: t > 148.6 ? [-.30, .62, .72] : [-.46, .27, .84] }) : k === LAST ? rlook({ lamp: .44, moon: 1.30, from: [-.62, .30, .72] }) : rlook({ moon: 1.05, lit: .55 * lit, from: [-.35, .60, .72] }), { ss: px > 400 ? 1.1 : 1.4, fine, legs: k === 0 && t > 148.2, floorShadow: 0 });

@@ -34,7 +34,7 @@ uniform vec4 uGobo2;          // x0, x1, y0, y1 of the glazed area
 uniform float uDark;          // 0..1 pull everything towards silhouette
 uniform vec4 uMist;           // colour the figure fades to + amount
 uniform float uSh;            // floor shadow strength
-uniform float uTime; uniform float uHatOn; uniform vec4 uCut;   // keep only the side where dot(p, xyz) > w
+uniform float uSoft; uniform float uHatOn; uniform vec4 uCut;   // keep only the side where dot(p, xyz) > w
 
 int M=0; bool gSkipHat=false;
 uniform vec4 uCull[10];       // spheres: 0 chest 1 skirt 2 arm R 3 arm L 4 thigh R 5 thigh L 6 leg R 7 leg L 8 shoe R 9 shoe L
@@ -416,7 +416,7 @@ vec3 shade(vec3 p,vec3 n,vec3 rd,int m,float px){
   #endif
   if(gold>0.){ A=mix(A,vec3(.30,.18,.05),gold); B=mix(B,vec3(.83,.61,.24),gold); C=mix(C,vec3(1.,.94,.72),gold); spec=mix(spec,1.1,gold); gloss=mix(gloss,22.,gold); }
   // ---- light
-  float ao=1.; { float o=0.,w=1.; for(int i=1;i<=4;i++){ float h=.006*float(i*i); o+=(h-map(p+n*h))*w; w*=.62; } ao=clamp(1.-5.5*o,0.,1.); if(m==1) ao=mix(ao,1.,.40*smoothstep(.20,.12,length(pp-uJ[2]))); if(m==2) ao=mix(ao,1.,.55); }      // skin and pale felt scatter light: no soot in the hollows of a face or the pinches of a hat
+  float ao=1.; { float o=0.,w=1.; for(int i=1;i<=4;i++){ float h=.006*float(i*i); o+=(h-map(p+n*h))*w; w*=.62; } ao=clamp(1.-5.5*o,0.,1.); if(m==1) ao=mix(ao,1.,.40*smoothstep(.20,.12,length(pp-uJ[2]))); if(m==2) ao=mix(ao,1.,.55); if(isHand) ao=mix(ao,1.,uSoft); }      // skin and pale felt scatter light: no soot in the hollows of a face or the pinches of a hat
   vec3 V=-rd; float fr=pow(1.-clamp(dot(N,V),0.,1.),3.2);
   float K=uAmb.w*(.55+.45*N.y)*ao; vec3 tint=uAmb.rgb*K; vec3 sp=vec3(0.); vec3 rim=vec3(0.);
   for(int i=0;i<3;i++){ if(uLc[i].w<=0.) continue;
