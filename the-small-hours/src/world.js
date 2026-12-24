@@ -36,7 +36,7 @@ export function roundWindow(g, F, r, { lit = 1, rays = 24, warm = 0, clipBelow =
 
 // ---------------------------------------------------------------- the painted room, which is also the night
 // o: { s: scale (S in the small world, 1 in the giant's), y0: floor height, hide: fn(x,y,z)->0..1 star visibility, k: star brightness, moon: 0..1 }
-export function night(g, C, { s = S, y0 = Y0, k = 1, moon = 1, hide = null, wall = 1, twinkle = 0, sides = true, front = false, moonHole = null, ceiling = true, floorFade = 1.6, glowK = 1, rays = 24, open = 1 } = {}) {
+export function night(g, C, { s = S, y0 = Y0, k = 1, moon = 1, hide = null, wall = 1, twinkle = 0, sides = true, front = false, moonHole = null, ceiling = true, floorFade = 1.6, glowK = 1, rays = 24, open = 1, frontStars = 0, frontWin = 0, warm = 0 } = {}) {
   const R = ROOM, X = R.hw * s, Z0 = R.z0 * s, Z1 = R.z1 * s, Yt = y0 + R.h * s, Yb = y0;
   // walls
   const wallFill = (pts, c0, c1) => { const q = C.poly(pts); if (q.length > 2) { const b = bb(q); g.fillStyle = grad(g, 0, clamp(b[1], -4000, 4000), 0, clamp(b[3], -4000, 5000), [[0, c0], [.55, c1], [1, K.lac]]); g.fill(path(q, true)); } };
@@ -45,7 +45,7 @@ export function night(g, C, { s = S, y0 = Y0, k = 1, moon = 1, hide = null, wall
     if (ceiling && C.pos[1] < Yt) { const q = C.poly([[-X, Yt, Z0], [X, Yt, Z0], [X, Yt, Z1], [-X, Yt, Z1]]); if (q.length > 2) { const b = bb(q); g.fillStyle = grad(g, 0, clamp(b[1], -3000, 3000), 0, clamp(b[3], -3000, 3000), [[0, '#160A14'], [1, '#2B1526']]); g.fill(path(q, true)); } }
     wallFill([[-X, Yb, Z1], [X, Yb, Z1], [X, Yt, Z1], [-X, Yt, Z1]], '#2E1629', '#241120');
     if (sides) { wallFill([[-X, Yb, Z0], [-X, Yb, Z1], [-X, Yt, Z1], [-X, Yt, Z0]], '#1C0D19', '#160B14'); wallFill([[X, Yb, Z0], [X, Yb, Z1], [X, Yt, Z1], [X, Yt, Z0]], '#1C0D19', '#160B14'); }
-    if (front) wallFill([[-X, Yb, Z0], [X, Yb, Z0], [X, Yt, Z0], [-X, Yt, Z0]], '#1C0D19', '#160B14');
+    if (front) wallFill([[-X, Yb, Z0], [X, Yb, Z0], [X, Yt, Z0], [-X, Yt, Z0]], frontStars ? '#271224' : '#1C0D19', frontStars ? '#1E0F1B' : '#160B14');
     g.restore();
   }
   const oc = [0, y0 + R.O.y * s, Z1], op = C.P(oc), vis = op[2] > 0, mr = vis ? R.O.r * s * C.f / op[2] : 0;
@@ -60,6 +60,7 @@ export function night(g, C, { s = S, y0 = Y0, k = 1, moon = 1, hide = null, wall
       const x = (i - 8 + h * .5) * st, y = .7 + (j + h * .5) * st, r = h ? .055 : .150; if (Math.abs(x) > R.hw - .3 || y > R.h - .3) continue;
       const e = e0(y0 + y * s) * (h ? .8 : 1); if (e <= 0) continue;
       if (Math.hypot(x, y - R.O.y) > R.O.r * 1.10 + (h ? .12 : .22)) put(x * s, y0 + y * s, Z1, r, e);
+      if (frontStars && !(frontWin && Math.abs(x) < R.F.w / 2 + .5 && y < R.F.h + R.F.y + .5)) put(x * s, y0 + y * s, Z0, r, e * frontStars);
       if (sides && Math.abs(C.pos[0] - X) > 1e-3) { put(-X, y0 + y * s, x * s, r, e * .8); put(X, y0 + y * s, x * s, r, e * .8); }
     }
     if (ceiling) for (let i = 0; i < 17; i++) for (let j = 0; j < 17; j++) for (let h = 0; h < 2; h++) { const x = (i - 8 + h * .5) * st, z = (j - 8 + h * .5) * st; if (Math.abs(x) > R.hw - .3 || Math.abs(z) > R.hw - .3) continue; put(x * s, Yt, z * s, h ? .055 : .150, h ? .8 : 1); }

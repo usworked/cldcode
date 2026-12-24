@@ -282,8 +282,8 @@ const rotAll = e => mm(euler(560 * e, 0, 0), euler(0, -50 * Math.sin(e * 7), 210
 // ---------------------------------------------------------------- 25 · the fall
 const FX = 17, FZ = -27, HANDY = 7;
 const fallY = t => t < 88 ? lerp(79, 41, Math.pow(seg(t, 86.2, 88.0), 1.15)) : lerp(41, HANDY + 2.6, Math.pow(seg(t, 88.0, HIT.land), 1.05));
-function coatFan(g, C, c, dir, k, R, t, k2 = 1) { // the coat, open: pleats in two jades between gold ribs
-  if (k <= .02) return; const n = 18, half = lerp(.18, 1.78, k), F = plane(C, c, [Math.cos(dir), 0, -Math.sin(dir)], [Math.sin(dir), 0, Math.cos(dir)]), px = F.px(0, .5), rr = i => R * (1 + .055 * Math.sin(i * 1.7 + t * 21) + .03 * Math.sin(i * .9 - t * 15)), pt = (i, r) => { const a = -half + 2 * half * i / n; return [Math.sin(a) * r, Math.cos(a) * r]; };
+function coatFan(g, C, c, dir, k, R, t, axes = null) { // the coat, open: pleats in two jades between gold ribs
+  if (k <= .02) return; const n = 18, half = lerp(.18, 1.78, k), F = plane(C, c, axes ? axes[0] : [Math.cos(dir), 0, -Math.sin(dir)], axes ? axes[1] : [Math.sin(dir), 0, Math.cos(dir)]), px = F.px(0, .5), rr = i => R * (1 + .055 * Math.sin(i * 1.7 + t * 21) + .03 * Math.sin(i * .9 - t * 15)), pt = (i, r) => { const a = -half + 2 * half * i / n; return [Math.sin(a) * r, Math.cos(a) * r]; };
   for (let i = 0; i < n; i++) { const q = F.poly([pt(i, .10), pt(i, rr(i)), pt(i + .5, rr(i + .5) * 1.045), pt(i + 1, rr(i + 1)), pt(i + 1, .10)]); if (q.length < 3) continue; const b = F.P(...pt(i + .5, R)), a0 = F.P(...pt(i + .5, .1)); g.fillStyle = grad(g, a0[0], a0[1], b[0], b[1], i % 2 ? [[0, '#062C2A'], [1, '#0F6A5C']] : [[0, '#0B4F47'], [1, '#27B695']]); g.fill(path(q, true)); }
   const ribs = new Path2D(); for (let i = 0; i <= n; i++) { const l = F.line(pt(i, .12), pt(i, rr(i))); if (l) addTo(ribs, l); } gl(g, ribs, clamp(.014 * px, .5, 5), { box: bb(F.poly([[-R, -R], [R, -R], [R, R], [-R, R]])), dim: .05 });
   const rim = []; for (let i = 0; i <= n * 2; i++) rim.push(pt(i / 2, i % 2 ? rr(i / 2) * 1.045 : rr(i / 2))); gl(g, F.poly(rim), clamp(.020 * px, .6, 6), { sheen: .4 }); const in1 = []; for (let i = 0; i <= n; i++) in1.push(pt(i, rr(i) * .84)); gl(g, F.poly(in1), clamp(.009 * px, .4, 3), { dim: .2 });
@@ -327,3 +327,4 @@ const s26 = { id: 26, t0: 88.0, vig: .55, bloom: .45, draw(g, t, lt) {
   if (dark > 0) { g.fillStyle = rgba('#000000', Math.pow(dark, 1.5)); g.fillRect(0, 0, 1920, 1080); }
 } };
 export const ACT2 = [s15a, s15b, s16, s17, s18, s19, s20, s21, s22a, s22b, s23a, s23b, s24a, s24b, s25, s26];
+export { coatFan, faller, fallLook, petals, sheetOf, scroll, LIT };
