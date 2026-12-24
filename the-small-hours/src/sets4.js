@@ -67,11 +67,11 @@ export function switchPlate(g, R, sw) {
 }
 export const leverAt = sw => [0, .335 + lerp(.027, -.027, sw), -1.202];
 export function titlePlate(g, R, a, sheen) {
-  const w = .46, h = .082, F = plane(R.C, [0, .335, .655], [1, 0, 0], [0, 1, 0]), px = F.px(0, 0), A = [[-w, -h], [w, -h], [w, h * .55], [w - .03, h * .55], [w - .03, h], [-w + .03, h], [-w + .03, h * .55], [-w, h * .55]], q = F.poly(A); if (q.length < 3) return; const b = bb(q), H = b[3] - b[1];
+  const w = .80, h = .112, F = plane(R.C, [0, .335, .655], [1, 0, 0], [0, 1, 0]), px = F.px(0, 0), A = [[-w, -h], [w, -h], [w, h * .55], [w - .03, h * .55], [w - .03, h], [-w + .03, h], [-w + .03, h * .55], [-w, h * .55]], q = F.poly(A); if (q.length < 3) return; const b = bb(q), H = b[3] - b[1];
   g.save(); g.globalAlpha *= a; g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = .02 * px; g.fillStyle = grad(g, b[0], b[1], b[2], b[3], [[0, '#7A5320'], [.18, '#C9973C'], [.42, '#8A5E22'], [.70, '#D9A94E'], [1, '#6B4515']]); g.fill(path(q, true)); g.shadowBlur = 0; g.fillStyle = '#140C08'; g.fill(path(F.poly(A.map(p => [p[0] * .985, p[1] * .90])), true)); gl(g, q, clamp(.005 * px, .8, 6), { close: true, sheen: .4 }); gl(g, F.poly(A.map(p => [p[0] * .965, p[1] * .78])), clamp(.0022 * px, .6, 3), { close: true });
-  const c = F.P(0, 0), fs = .092 * px, d = F.P(.1, 0)[0] - F.P(-.1, 0)[0] < 0 ? -1 : 1; g.translate(c[0], c[1] + .004 * px); g.scale(1, 1); g.font = `${fs}px Limelight`; g.textAlign = 'center'; g.textBaseline = 'middle'; try { g.letterSpacing = `${fs * .10}px`; } catch {} g.fillStyle = gold(g, -w * px, -fs / 2, w * px, fs / 2, .36); g.fillText('THE SMALL HOURS', 0, 0);
+  const c = F.P(0, 0), set = z => { g.font = `${z}px Limelight`; g.letterSpacing = `${z * .10}px`; }; g.textAlign = 'center'; g.textBaseline = 'middle'; set(100); const wide = g.measureText('THE SMALL HOURS').width, fs = 100 * 1.30 * px / wide; set(fs); g.translate(c[0] + fs * .05, c[1] + fs * .045); g.fillStyle = gold(g, -w * px, -fs / 2, w * px, fs / 2, .36); g.fillText('THE SMALL HOURS', 0, 0);
   if (sheen > 0 && sheen < 1) { g.globalCompositeOperation = 'source-atop'; } g.restore();
-  if (sheen > 0 && sheen < 1) { g.save(); g.clip(path(q, true)); g.globalCompositeOperation = 'lighter'; const x = lerp(b[0] - H * 2, b[2] + H * 2, sheen); g.fillStyle = grad(g, x - H * 1.3, 0, x + H * 1.3, 0, [[0, '#FFF1C0', 0], [.5, '#FFF8E0', .75], [1, '#FFF1C0', 0]]); g.transform(1, 0, -.5, 1, .5 * (b[1] + b[3]) / 2, 0); g.fillRect(x - H * 1.3, b[1] - 4, H * 2.6, H + 8); g.restore(); }
+  if (sheen > 0 && sheen < 1) { g.save(); g.clip(path(q, true)); g.globalCompositeOperation = 'lighter'; const x = lerp(b[0] - H * 2, b[2] + H * 2, sheen); g.fillStyle = grad(g, x - H * 1.3, 0, x + H * 1.3, 0, [[0, '#FFF1C0', 0], [.5, '#FFF8E0', .42], [1, '#FFF1C0', 0]]); g.transform(1, 0, -.5, 1, .5 * (b[1] + b[3]) / 2, 0); g.fillRect(x - H * 1.3, b[1] - 4, H * 2.6, H + 8); g.restore(); }
   return b;
 }
 // the model itself, on the table
@@ -80,7 +80,7 @@ export const cityRefl = (g, R, { light = 1, tw = {} } = {}) => () => { const M =
 
 // ---------------------------------------------------------------- light on somebody in this room
 export const rlook = ({ moon = 1, lamp = 0, lit = 0, fire = 0, at = [0, 1.385, -.13], from = [.10, .50, .86] } = {}) => {
-  const L = []; if (lamp > .01) L.push({ p: at, c: [1, .80, .50], k: 1.02 * lamp, wrap: .10, r: .62, rim: 1.0 }); if (fire > .01) L.push({ p: [0, .95, -.42], c: [1, .56, .22], k: 1.15 * fire, wrap: .10, r: .8, rim: 1.4 });
+  const L = []; if (lamp > .01) L.push({ p: at, c: [1, .84, .60], k: .88 * lamp, wrap: .08, r: .62, rim: 1.0 }); if (fire > .01) L.push({ p: [0, .95, -.42], c: [1, .56, .22], k: 1.15 * fire, wrap: .10, r: .8, rim: 1.4 });
   if (lit > .01) L.push({ d: [-.30, .88, .36], c: [1, .90, .70], k: .92 * lit, wrap: .20, rim: 1.0 }); const o = Math.min(1, lamp + fire + lit); if (L.length < 3 && moon > 0) L.push({ d: from, c: [.98, .88, .76], k: lerp(.72, .16, o) * moon, wrap: .16, rim: 1.3 }); if (L.length < 3) L.push({ d: lerp(0, 1, o) > .4 ? [-.62, .66, -.55] : [-.85, .30, -.30], c: [.86, .70, .90], k: lerp(.22, .34, o), wrap: .3, rim: 1.4 });
   return { lights: L.slice(0, 3), amb: [.56, .40, .50, .11 + .04 * lit] };
 };

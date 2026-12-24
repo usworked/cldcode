@@ -19,9 +19,10 @@ export function fig(g, C, pose, look, o = {}) {
 // up = where the hat goes, relative to where it sits, in head-yaw space (right, up, forward); tilt = degrees the brim tips.
 export function tipHat(pose, k, { side = 'R', up = [.16, .34, .10], tilt = [-10, -16], reachK = 1, grip = [.108, .010, .098] } = {}) {
   const sg = side === 'R' ? 1 : -1, b0 = rig({ ...pose, hat: true }), on = b0.hat, root = b0.root;
-  const p = add(on.p, mul(mv(root, [up[0] * sg, up[1], up[2]]), k)), M = mm(mixM(on.M, mm(root, euler(0, tilt[0], tilt[1] * sg)), clamp(k * 1.3)), [[1, 0, 0], [0, 1, 0], [0, 0, 1]]);
-  const gp = add(p, mv(M, [grip[0] * sg, grip[1], grip[2]])), fd = nrm(mv(M, [-.62 * sg, .28, -.55])), pn = nrm(mv(M, [-.25 * sg, -.92, -.15]));
-  const W = { s: 'w', p: sub(gp, mul(fd, .150)), y: fd, z: pn }, key = 'h' + side;
+  let p = add(on.p, mul(mv(root, [up[0] * sg, up[1], up[2]]), k)); const M = mm(mixM(on.M, mm(root, euler(0, tilt[0], tilt[1] * sg)), clamp(k * 1.3)), [[1, 0, 0], [0, 1, 0], [0, 0, 1]]);
+  const fd = nrm(mv(M, [-.62 * sg, .28, -.55])), pn = nrm(mv(M, [-.25 * sg, -.92, -.15]));
+  let wp = sub(add(p, mv(M, [grip[0] * sg, grip[1], grip[2]])), mul(fd, .150)); const sh = (side === 'R' ? b0.r : b0.l).S, v = sub(wp, sh), L = Math.hypot(...v), REACH = .528; if (L > REACH) { const e = mul(v, 1 - REACH / L); p = sub(p, e); wp = sub(wp, e); } // the hat never leaves the hand
+  const W = { s: 'w', p: wp, y: fd, z: pn }, key = 'h' + side;
   const out = { ...pose, hat: k > .001 ? { p, M } : true, ['g' + side]: 'brim', ['e' + side]: [.9 * sg, -.5, .1] };
   if (reachK < 1) { // the hand on its way to the brim, blended in world space
     const h0 = side === 'R' ? b0.r : b0.l, q = reachK; out[key] = { s: 'w', p: add(mixV(h0.W, W.p, q), mul(mv(root, [sg * .10, 0, .10]), Math.sin(q * Math.PI))), y: nrm(mixV(h0.M[1], W.y, q)), z: nrm(mixV(h0.M[2], W.z, q)) }; }

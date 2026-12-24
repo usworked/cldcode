@@ -42,7 +42,7 @@ export function sculpt(g, C, body, look, opt = {}) {
   x0 = Math.floor(clamp(x0 - 2, 0, C.W)); y0 = Math.floor(clamp(y0 - 2, 0, C.H)); x1 = Math.ceil(clamp(x1 + 2, 0, C.W)); y1 = Math.ceil(clamp(y1 + 2, 0, C.H));
   const w = x1 - x0, h = y1 - y0; if (w < 2 || h < 2) return null;
   const ss = Math.min(o.ss, GW / w, GH / h), pw = Math.min(GW, Math.ceil(w * ss)), ph = Math.min(GH, Math.ceil(h * ss));
-  gl.useProgram(A.p); gl.viewport(0, 0, pw, ph); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, pw, ph); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(A.p); gl.viewport(0, 0, pw, ph); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, Math.min(GW, pw + 16), Math.min(GH, ph + 16)); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.scissor(0, 0, pw, ph);
   const u = A.u, m3 = (n, M) => gl.uniformMatrix3fv(u(n), false, flat(M)), f4 = (n, a) => gl.uniform4f(u(n), a[0], a[1], a[2], a[3]);
   f4('uBox', [x0, y0, ss, h]); gl.uniform3fv(u('uCam'), C.pos); m3('uCR', [C.R, C.U, C.F]); gl.uniform3f(u('uF'), C.f, C.ox, C.oy);
   gl.uniform1f(u('uFlip'), o.flip ? 1 : 0); gl.uniform1f(u('uFloorY'), fy); gl.uniform1f(u('uSh'), o.floorShadow);
