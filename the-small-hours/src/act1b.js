@@ -139,7 +139,9 @@ function carRoom(g, C, light, { hatOff = false } = {}) {
   // lamp: three stepped tiers of glass
   for (let i = 0; i < 3; i++) { const a = .62 - i * .17, y = h - .06 - i * .10; for (const s of [quad3(g, C, [[-a, y, .75 - a * .7], [a, y, .75 - a * .7], [a, y, .75 + a * .7], [-a, y, .75 + a * .7]], dimc('#FFF1C0', .10 + .90 * light)), quad3(g, C, [[-a, y, .75 - a * .7], [a, y, .75 - a * .7], [a, y + .09, .75 - a * .7], [-a, y + .09, .75 - a * .7]], dimc('#F2C874', .10 + .90 * light))]) if (s.length > 2) gl(g, s, 1.6, { close: true, ...D }); } const c = C.P(0, h - .3, .75); if (c[2] > .05) glow(g, c[0], c[1], 1.5 * C.f / c[2], '#FF9A48', .34 * light);
 }
-const stutter = t => { const d = t - HIT.jolt2; if (d < 0) return 1; const n = vnoise(t * 21) ; return d < .9 ? (n > .1 ? .9 : .12) : lerp(.9, .62, ss((d - .9) / .5)) * (n > -.75 ? 1 : .35); };
+// The lamp dies and catches again exactly where its buzz drops out (foley, 'jolt2'): a long gap, a short one, a last one.
+const GAPS = [[.141, .382], [.424, .533], [.961, 1.107]];
+const stutter = t => { const d = t - HIT.jolt2; if (d < 0) return 1; let k = lerp(.92, .62, ss((d - 1.1) / .5)); for (const [a, b] of GAPS) if (d >= a) k *= d < b ? .17 : lerp(.55, 1, clamp((d - b) / .08)); return k; };
 const lamplight = (k, x = 0) => ({ lights: [{ p: [-1.05 + x, 2.25, -.35], c: [1, .88, .68], k: 1.45 * k, wrap: .10, r: 2.4, rim: .9 }, { d: [.5, -.45, -.7], c: [.95, .66, .46], k: .26 * k, wrap: .45, rim: .4 }, { d: [.6, .5, .7], c: [1, .78, .42], k: .55 * k, wrap: .05, rim: 2 }], amb: [.55, .42, .38, .06 + .08 * k] });
 const breathe = (t, k = 1) => Math.sin(t * 6.2) * 2.0 * k;
 const s12a = { id: 12, t0: 36.35, vig: .55, bloom: .45, draw(g, t, lt) {
