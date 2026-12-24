@@ -255,7 +255,7 @@ There is only one tune in the film, on five notes (D E G A B). What changes is i
 | Office | **Silence**, then hum of light | *tok tok*; scratch and flare; light hum passing; pupil: none | match strike | tremolo strings, one held harmonic |
 | Fire | Fire bed climbing | comet roar, burst, glass, iron treads | match drops, small flames | brass, tom-toms, double time |
 | Ledge | Fire, height wind | inhale, **silence**, gale, cloth, falling air | breath in, breath out | strings climb to the leading note and stay there |
-| Top floor | Room tone, slow heart | switch *chunk* (off); coat, hat felt | switch click (off) | celesta alone, two notes of the theme |
+| Top floor | Room tone, slow heart | switch *chunk* (off); coat, hat felt | switch click (off) | slow strings, harp, one small bell: the two notes of the hat |
 | Model | Heart, close and human | – | all of the above, in order | the theme at human speed, accelerating |
 | Hat | **Silence**, one breath | hat landing: almost nothing | – | theme's last phrase, solo, unfinished |
 | Greeting | Wind far off, warm | the giants' cloth and felt, now gentle; one switch | – | proportional canon, D major; ends on the heartbeat |

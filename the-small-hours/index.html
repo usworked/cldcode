@@ -11,6 +11,7 @@ const g = document.getElementById('c').getContext('2d');
 for (const [n, f] of [['Poiret One', 'PoiretOne-Regular'], ['Limelight', 'Limelight-Regular'], ['Italiana', 'Italiana-Regular']]) { const ff = new FontFace(n, `url(fonts/${f}.ttf)`); await ff.load(); document.fonts.add(ff); }
 window.DUR = DUR; window.EV = EVENTS; window.TEXTS = texts;
 window.render = t => frame(g, t);
+if (new URLSearchParams(location.search).has('poster')) { const { poster } = await import('./src/poster.js'); window.render = t => poster(g, t); }
 window.READY = true;
 if (new URLSearchParams(location.search).has('play')) { const t0 = performance.now(); (function loop() { frame(g, ((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })(); }
 </script>

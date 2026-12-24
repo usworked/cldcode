@@ -65,7 +65,7 @@ export function takeCam(t) {
   if (k === LAST) { const e = eio(seg(t, 162.45, 164.3)), e2 = eio(seg(t, 166.7, 168.55)), A = { pos: [0, 1.955, lerp(2.18, 2.02, ss(seg(t, 163.5, 166.8)))], pitch: -2.2, f: focal(23), oy: 566 }, B = { pos: [0, 1.93, lerp(3.62, 3.70, seg(t, 168, 171))], pitch: -14.5, f: focal(41), oy: 540 }, m = (x, y, q) => ({ pos: mixV(x.pos, y.pos, q), pitch: lerp(x.pitch, y.pitch, q), f: Math.exp(lerp(Math.log(x.f), Math.log(y.f), q)), oy: lerp(x.oy, y.oy, q) }), c = m(m({ pos, pitch, f, oy }, A, e), B, e2); ({ pos, pitch, f, oy } = c); }
   return [k, rcam({ pos, look: lookDir(pos, pitch), f, oy: oy + jolt(t, 1.6) })];
 }
-export function titleBox(t) { const { C } = takeCam(t)[1], a = C.P(-.72, .335 + .07, .655), b = C.P(.72, .335 - .07, .655); return [a[0], a[1], b[0], b[1]]; }
+export function titleBox(t) { const { C } = takeCam(t)[1], a = C.P(-.72, .335 + .07, .655), b = C.P(.72, .335 - .07, .655); return [Math.min(a[0], b[0]), a[1], Math.max(a[0], b[0]), b[1]]; }
 const take = { id: 43, t0: 140.48, vig: .5, bloom: .55, draw(g, t) {
   const [k, R] = takeCam(t), d = t - HIT.end; if (d > .75) { g.fillStyle = '#000000'; g.fillRect(0, 0, 1920, 1080); return; }
   drawRoom(g, R, k, t, { title: k === LAST ? ss(seg(t, 166.9, 167.6)) : 0, sheen: seg(t, 168.35, 169.35) });
