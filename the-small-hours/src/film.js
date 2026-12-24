@@ -3,8 +3,9 @@ import { DUR, HIT, HB, SECTIONS } from './timeline.js';
 import { vignette, bloom, ground } from './deco.js';
 import { ACT1 } from './act1.js';
 import { ACT1B } from './act1b.js';
+import { ACT2 } from './act2.js';
 
-export const SHOTS = [...ACT1, ...ACT1B].sort((a, b) => a.t0 - b.t0);
+export const SHOTS = [...ACT1, ...ACT1B, ...ACT2].sort((a, b) => a.t0 - b.t0);
 for (let i = 0; i < SHOTS.length; i++) SHOTS[i].t1 = SHOTS[i].t1 ?? (SHOTS[i + 1] ? SHOTS[i + 1].t0 : DUR);
 export function frame(g, t) {
   const s = SHOTS.findLast(s => t >= s.t0 - 1e-6 && t < s.t1 - 1e-6);
