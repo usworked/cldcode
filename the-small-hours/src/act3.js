@@ -75,7 +75,7 @@ const s30a = { id: 30, t0: HIT.again, vig: .5, bloom: .6, draw(g, t, lt) {
 // …and behind the tower, where the moon had been: him
 const FACE_TOWER = { ...LEANING, hR: onEdge(.30), hL: onEdge(-.30) };
 const s30b = { id: 30.5, t0: HIT.face, vig: .5, bloom: .5, draw(g, t, lt) {
-  const w = twos(t), R = rcam({ pos: [0, 1.655, lerp(1.64, 1.52, ss(lt / 1.8))], look: [0, 1.70, -.62], fov: 24, oy: 440 + jolt(t, 2) }), { C } = R; room(g, R, { moon: 0, floor: false });
+  const w = twos(t), R = rcam({ pos: [0, 1.655, lerp(1.64, 1.52, ss(lt / 1.8))], look: [0, 1.705, -.62], fov: 20.5, oy: 452 + jolt(t, 2) }), { C } = R; room(g, R, { moon: 0, floor: false });
   const s = sss(w, 107.15, 107.6), P = headAt({ ...LEANING, pel: [0, 26, 0], head: [0, lerp(-24, -18, s), lerp(0, 5, s)], hR: { p: [.30, -.62, .10], y: [0, -1, .1], z: [0, 0, 1] }, hL: { p: [-.30, -.62, .10], y: [0, -1, .1], z: [0, 0, 1] }, face: { smile: lerp(.05, .9, s), open: lerp(.40, .14, s), lidU: lerp(1.3, 1.0, s), brow: lerp(1, .5, s), gaze: [0, -.38], pupil: .22 } }, [0, 1.795, -.62]);
   fig(g, C, P, rlook({ lamp: 1.1, moon: .9 }), { ss: 1.1, legs: false }); city(g, R, { light: 1, bk: 0 });
 } };
@@ -93,8 +93,10 @@ const s31a = { id: 31, t0: 108.55, vig: .5, bloom: .45, draw(g, t, lt) {
 const chin = b => add(b.head, mv(b.Mh, [.004, -.118, .066]));
 const s31b = { id: 31.5, t0: 110.15, vig: .55, bloom: .45, draw(g, t, lt) {
   const w = twos(t), R = rcam({ pos: [lerp(.27, .25, lt), 1.47, .30], look: [-.01, 1.575, -.62], fov: 24, oy: 540 + jolt(t, 2) }), { C } = R; room(g, R, { moon: 0, floor: false });
-  const s = sss(w, 110.25, 110.6), P0 = headAt({ ...LEANING, pel: [0, 40, 0], head: [6, -32, 4], face: { smile: .75, open: .12, lidU: 1.0, brow: .55, gaze: [-.05, -.32], pupil: .22 } }, [0, 1.585, -.62]), b0 = rig({ ...P0, hat: true }), gp = add(b0.hat.p, mv(b0.hat.M, [-.088, -.004, .138])), h1 = hold(gp, [.62, .74, -.22], [.30, -.10, -.94], [.037, .100, .090]), h0 = b0.l, P = { ...P0, gL: 'pinch', eL: [-1, -.55, .2], hL: { s: 'w', p: mixV(add(h0.W, [0, .2, .1]), h1.p, s), y: nrm(mixV([.2, .9, .2], h1.y, s)), z: nrm(mixV([.2, .1, -1], h1.z, s)) } }, b = rig(P); fig(g, C, b, rlook({ lamp: 1.1, moon: .9 }), { ss: 1.05, legs: false });
-  const c = chin(b), k = seg(t, 110.2, 110.95), f = Math.max(0, t - 110.95), p = C.P(add(c, [0, -.004 * k - 4.9 * f * f, 0])), r = .0058 * ss(k) * C.f / p[2]; if (r > .5) glassDrop(g, p[0], p[1] + r * .8, r, null, lerp(.05, .75, k * k) * (f > 0 ? .5 : 1));
+  const s = sss(w, 110.25, 110.6), P0 = headAt({ ...LEANING, pel: [0, 40, 0], head: [6, -32, 4], face: { smile: .75, open: .12, lidU: 1.0, brow: .55, gaze: [-.05, -.32], pupil: .22 } }, [0, 1.585, -.62]), b0 = rig({ ...P0, hat: true }), gp = add(b0.hat.p, mv(b0.hat.M, [-.088, -.004, .138])), h1 = hold(gp, [.62, .74, -.22], [.30, -.10, -.94], [.037, .100, .090]), h0 = b0.l, P = { ...P0, gL: 'pinch', eL: [-1, -.55, .2], hL: { s: 'w', p: mixV(add(h0.W, [0, .2, .1]), h1.p, s), y: nrm(mixV([.2, .9, .2], h1.y, s)), z: nrm(mixV([.2, .1, -1], h1.z, s)) } }, b = rig(P), L = rlook({ lamp: .95, moon: .9 }); L.lights = [L.lights[0], { p: [.02, 1.22, -.34], c: [1, .74, .40], k: .62, wrap: .30, r: .5, rim: 1 }, ...L.lights.slice(1)].slice(0, 3); fig(g, C, b, L, { ss: 1.05, legs: false });
+  const c = chin(b), k = seg(t, 110.2, 110.92), f = Math.max(0, t - 110.95), dropAt = u => C.P(add(c, [.002, -.006 * k - 3.4 * u * u, .012])), p = dropAt(f), r = .0098 * ss(k) * C.f / p[2];
+  if (f > 0) { const q = dropAt(Math.max(0, f - .085)); streak(g, u => [p[0], lerp(q[1], p[1], u)], 0, 1, r * .8, .55, '#FFF1C0'); }
+  if (r > .5) { glow(g, p[0], p[1] + r * .8, r * 4.2, '#E9C46A', .30 * k); glassDrop(g, p[0], p[1] + r * .8, r, null, lerp(.05, .75, k * k) * (f > 0 ? .8 : 1)); sparkle(g, p[0] - r * .42, p[1] + r * .4, r * (.7 + 1.5 * seg(t, 110.62, 110.86) * (1 - seg(t, 110.86, 110.95))), .9 * k); }
 } };
 // ---------------------------------------------------------------- 32 · a small wet accident
 const s32 = { id: 32, t0: 111.22, vig: .5, bloom: .45, draw(g, t, lt) {

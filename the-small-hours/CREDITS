@@ -1,0 +1,23 @@
+THE SMALL HOURS
+Credits and third-party materials
+
+Story, design, drawing, animation, score and sound design: made for this film, in code.
+Picture: every line, room, hand and face is computed (Canvas 2D and one WebGL2 shader). No generated images, no
+third-party artwork, no stock footage.
+Music: original. No existing melody is quoted.
+
+THIRD-PARTY MATERIALS IN THE FILM
+
+Fonts (SIL Open Font License 1.1; licence texts in fonts/)
+  Limelight     Nicole Fally, Sorkin Type     https://fonts.google.com/specimen/Limelight     the title
+  Poiret One    Denis Masharov                https://fonts.google.com/specimen/Poiret+One    floor numbers
+
+Recorded instruments, used for the score and as raw material for most of the sound effects (all CC0 1.0, public domain
+dedication: no attribution required, given here with thanks)
+  VS Chamber Orchestra: Community Edition     Versilian Studios     https://github.com/sgossner/VSCO-2-CE
+  Versilian Community Sample Library          Versilian Studios     https://github.com/sgossner/VCSL
+  Karoryfer Samples / sfzinstruments          Karoryfer             https://github.com/sfzinstruments
+
+TOOLS (not contained in the film)
+  Rendering, sampling and muxing tools of the Lemo-Opuscar library (MIT), Playwright / Chromium, FFmpeg, NumPy, SciPy,
+  soxr, soundfile.

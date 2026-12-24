@@ -80,7 +80,7 @@ float dSkin(vec3 p){
   d=smin3(d,length(q-vec3(.0440,-.019,.0540))-.0170,.030);                               // cheekbone
   d=smin3(d,cap(q,vec3(.0100,.0220,.0830),vec3(.0490,.0215,.0600),.0078,.0066),.014);    // brow
   d=smax3(d,-ell(q-vec3(.0315,.0010,.0930),vec3(.0205,.0114,.0145)),.014);              // eye socket
-  d=smax3(d,-ell(q-vec3(.0575,-.0600,.0680),vec3(.0115,.0240,.0112)),.034);              // the hollow under the cheekbone
+  d=smax3(d,-ell(q-vec3(.0575,-.0600,.0680),vec3(.0115,.0240,.0112))-.030*pu,.034);              // the hollow under the cheekbone
   // nose: one straight stroke
   float n=cap(p,vec3(0.,.0200,.0800),vec3(0.,-.0310,.1035),.0046,.0066);
   n=smin3(n,ell(p-vec3(0.,-.0345,.1030),vec3(.0078,.0066,.0090)),.007);
@@ -89,6 +89,8 @@ float dSkin(vec3 p){
   d=smin3(d,n,.012);
   d=smin3(d,cap(p,vec3(0.,.012,.0700),vec3(0.,-.0320,.0810),.0105,.0140),.012);          // root of the nose: no gap behind it
   d=smin3(d,ell(pj-vec3(0.,-.0640,.0715),vec3(.0260,.0230,.0165)),.016);                 // the muzzle carries the lips
+  if(pu>.01) d=smin3(d,ell(q-vec3(.0350,-.0600,.0520),vec3(.0225,.0215,.0235)*(.45+.55*pu)),.022);                                            // blowing: cheeks out
+  if(pu>.01) d=smin3(d,cap(pj,vec3(0.,-.0660,.0680),vec3(0.,-.0690,.0690+.0160*pu),.0175,.0175-.0055*pu),.012);      // pursed: the whole mouth comes forward, not just the lips
   // lips
   vec3 lp=lipsAt(q);
   if(op>.01||pu>.01) d=smax(d,-max(lp.z,.074-p.z),.0020);
@@ -422,7 +424,7 @@ vec3 shade(vec3 p,vec3 n,vec3 rd,int m,float px){
     float dist=length(L); L/=dist; float at=uLc[i].w; if(uLp[i].w>.5&&uLq[i].y>0.) at*=1./(1.+dist*dist/(uLq[i].y*uLq[i].y));
     float w=uLq[i].x; float nl=(dot(N,L)+w)/(1.+w); float sh=1.;
     #ifdef SHADOW
-    if(uHatOn>.5&&uFc.y>.5&&(m==1||m==7||m==6||m==9)&&length(pp-uJ[2])<.20){ gSkipHat=true; vec3 lh=(uFlip>.5?vec3(L.x,-L.y,L.z):L)*uMt, ph=(pp-uJ[3])*uMt; if(lh.y>.02&&ph.y<.004){ float tt=-ph.y/lh.y; vec3 q=ph+lh*tt; float yb=.90*q.x*q.x-(q.z>0.?.46:-.30)*q.z*q.z; tt+=yb/lh.y; q=ph+lh*tt; float e=(length(q.xz/vec2(.146,.168))-1.)*.146; sh=smoothstep(-.10*tt-.0015,.10*tt+.0015,e); } }
+    if(uHatOn>.5&&uFc.y>.5&&(m==1||m==7||m==6||m==9)&&length(pp-uJ[2])<.20){ gSkipHat=true; vec3 lh=(uFlip>.5?vec3(L.x,-L.y,L.z):L)*uMt, ph=(pp-uJ[3])*uMt; if(lh.y>.02&&ph.y<.004){ float tt=-ph.y/lh.y; vec3 q=ph+lh*tt; float yb=.90*q.x*q.x-(q.z>0.?.46:-.30)*q.z*q.z; tt+=yb/lh.y; q=ph+lh*tt; float e=(length(q.xz/vec2(.146,.168))-1.)*.146; if(uLp[i].w<.5||tt<dist) sh=smoothstep(-.10*tt-.0015,.10*tt+.0015,e); } }
     if(i<2&&nl>0.&&w<.3){ cull(p,L,.06); float pen=(m==1||m==7)?.24:.085; float t=.010,ph=1e9,s2=1.; for(int j=0;j<30;j++){ float h=map(p+n*.004+L*t); if(h<.0004){ s2=0.; break; } float y=h*h/(2.*ph); if(y>h*.95) y=0.; float dd=sqrt(max(h*h-y*y,0.)); if(j>0) s2=min(s2,dd/(pen*max(1e-4,t-y))); ph=h; t+=clamp(h*.75,.0035,.05); if(t>.80||(uLp[i].w>.5&&t>dist)) break; } s2=clamp(s2,0.,1.); s2=s2*s2*(3.-2.*s2); sh*=mix(1.,s2,smoothstep(.02,.24,dot(n,L))); }
     gSkipHat=false; cull(p,vec3(0.),.14);
     #endif

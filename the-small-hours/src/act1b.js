@@ -71,7 +71,7 @@ const s8 = { id: 8, t0: 23.30, vig: .6, bloom: .55, draw(g, t, lt) {
 
 // ---------------------------------------------------------------- 9 · the dial, then the doors
 const FL = ['24', '21', '18', '15', '12', '9', '6', '3', 'G'];
-const dialPos = t => { let v = 0; [HIT.dial1, HIT.dial2, HIT.dial3, HIT.dial4].forEach(h => { const d = t - h; if (d > 0) v += 2 * (1 - Math.exp(-d * 16) * Math.cos(d * 38)); }); return v; };
+const dialPos = t => { let v = 0; [HIT.dial1, HIT.dial2, HIT.dial3, HIT.dial4].forEach(h => { const d = t - h; if (d > 0) v += 2 * (1 - Math.exp(-d * 16) * Math.cos(d * 38)); }); return v > 8 ? 8 - (v - 8) * .55 : v; };      // the needle bounces off its stop pin
 const s9a = { id: 9, t0: 26.0, vig: .6, bloom: .5, draw(g, t, lt) {
   const v = dialPos(t), j = jolt(t, 3), cx = 960, cy = 800 + j, R = lerp(560, 600, lt / 2.8), lamp = 0;
   g.fillStyle = rgrad(g, cx, cy, 80, 1250, [[0, '#2A1A14'], [.6, '#160E10'], [1, '#080506']]); g.fillRect(0, 0, 1920, 1080);

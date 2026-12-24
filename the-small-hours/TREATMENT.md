@@ -165,7 +165,7 @@ Framing: W wide, F full, M medium, C close, I insert.
 
 | # | Shot | Framing and camera | Why |
 |---|---|---|---|
-| 23 | Fire to the left and right. One floor above him, the lit window. His fingers miss the sill by a hand. | F, from below | The goal at its closest |
+| 23 | Fire to the left and right. One floor above him, the lit window. His fingers miss the sill by a hand; an insert from straight above shows the gap, and the street under it. | F, from below; I, overhead | The goal at its closest |
 | 24 | Everything leans outward: smoke, paper, his coat. Air is drawn in. Silence. Then the **gale**. Fire out; he is torn off the wall; the hat spins up into the dark. | F, side → W | |
 | 25 | The fall. Floors stream past, the coat opens like a fan. | Overhead, camera falling with him | |
 | 26 | Below him an ivory flower opens in the dark. He lands in it. The petals close. Black. | Overhead | Rescue or capture? |
@@ -174,7 +174,7 @@ Framing: W wide, F full, M medium, C close, I insert.
 
 | # | Shot | Framing and camera | Why |
 |---|---|---|---|
-| 27 | *Chunk.* The big window beside him goes dark, and that wakes him. He is on the terrace. He puts a hand to his head: the hat is there. Behind him, a patch of sky has no stars, in the shape of a man. | F, frontal, still | The eeriest beat is a kindness |
+| 27 | *Chunk.* The big window beside him goes dark, and that wakes him. He is on the terrace. He puts a hand to his head: the hat is there. He lifts it to the dark, politely. Behind him a patch of sky has no stars, in the shape of a man, **and it lifts its hat too**. He never sees it. | F, frontal, still | The eeriest beat is a kindness |
 | 28 | The top room: starred ceiling, a great round window with sunburst bars, and on the table the tower. | W, one-point, dolly behind him | Moon and stars, explained without a word |
 | 29 | A brass plate, a little switch. His finger. | I | |
 
@@ -187,28 +187,31 @@ Framing: W wide, F full, M medium, C close, I insert.
 | 32 | A bead of sweat leaves his chin: shot 3 from the other end. | C → I | 3 |
 | 33 | He starts back. Brim across the painted stars, hands on the table. | M low | 4, 5 |
 | 34 | Sleeve along the façade; thumb and finger wind the crank; it snaps. | I, I | 6, 7 |
-| 35 | Match. Along the windows. His eye at the glass; inside, a speck behind a desk. | C, macro | 9 |
-| 36 | Burnt fingers. It falls. Light from below on his face. | I / C | 10 |
+| 35 | Match. Along the windows; the same eye at the same glass, seen from inside, over the shoulder of the man behind the desk. Then the outside of it: a young man peering into a toy. | C, macro; then one two-shot of him and the tower for 35–36 | 9 |
+| 36 | Burnt fingers. It falls. Light from below on his face; the windows catch, floor by floor. | same frame, no cut | 10 |
 | 37 | He breathes in. He blows. | C, profile | 11 |
-| 38 | **Crisis.** The speck is falling. He has pulled both hands to his chest: they only break things. | C, everything slows | – |
-| 39 | He reaches. | Overhead, shot 26 from the other end | 13 |
+| 38 | **Crisis.** The speck is falling. He has clapped both hands over his mouth: tonight, everything they have touched has gone wrong. To help, he has to use them again. | C, everything slows; the jade fan of a tiny coat falls through the edge of the frame | – |
+| 39 | He reaches: two cupped hands close round him, finger by finger. The ivory flower. | Shot 26 from the other end | 13 |
 
 ### IX. The hat (2:10–2:25)
 
 | # | Shot | Framing and camera | Closes |
 |---|---|---|---|
-| 40 | Silence. He opens his hand. | C | |
-| 41 | A speck of ivory drifts down on to his fingertip. He takes off his own hat and holds it beside it. The same hat. | C, two sizes of one object | 12, recognition |
+| 40 | Silence. He opens his hands like a book. | C | |
+| 41 | A speck of ivory drifts down on to his fingertip, on the hill of its fingerprint. **Match cut:** his own hat, on his own head, the same size and in the same place on the screen. | I macro → C | 12, recognition |
 | 42 | Finger and thumb put the little hat back on. He lays him on the terrace. | I macro | 14 |
 | 43 | He looks at him for a moment, then switches off the light, so he can sleep. | M | 15 |
 
-### X. The greeting (2:25–2:52)
+### X. The greeting (2:20–2:52): one take
 
-| # | Shot | Framing and camera | Closes |
+From the last insert to the end of the film there is no cut. The camera stands in front of him, then backs away from him, through the round window, and goes on backing.
+
+| # | Moment | Framing and camera | Closes |
 |---|---|---|---|
+| 43 | He looks at him for a moment, then switches off the light, so he can sleep. | M, frontal | 15 |
 | 44 | Moonlight. He is still smiling down at the tower. In the great window behind him the stars go out, row by row, and a gold rim comes up: the same hat, the same face, the same smile. | M frontal, still | |
-| 45 | He turns round. He is not afraid. He lifts his hat. **The giant lifts his.** | F from behind, on the axis | 2 |
-| 46 | **Signature shot.** The camera backs out through the round window: it is the round window of a tower, on a table, in front of a man lifting his hat, in a room with a round window, of a tower… until the rings are pure ornament. | Endless pull-back, accelerating, then braking | all |
+| 45 | He turns round. He is not afraid. He lifts his hat. **The giant draws back to make room, and lifts his.** | F, from behind him, on the axis | 2 |
+| 46 | **Signature shot.** The camera backs out through the round window: it is the round window of a tower, on a table, in front of a man lifting his hat, in a room with a round window, of a tower… four rooms, each one crossed faster than the last. The hats go up alternately left and right, so no man's hat hides another's. | Endless pull-back, accelerating, then braking | all |
 | 47 | It stops at the last table. The man there looks up from his tower, past it, and straight at **us**. He lifts his hat. On the plinth in front of him, the maker's plate: THE SMALL HOURS. | W, frontal, still; sheen sweep across the plate | Who has been looking down at him all this time? |
 | 48 | *Chunk.* Our light goes out. Black. The heartbeat. (The film loops: its last sound is its first.) | | |
 
@@ -227,17 +230,19 @@ The heartbeat is the metronome: a double thud (lub on the beat, dub a little aft
 | VII Top floor | 1:30.9 | 4 | 69 | 0.870 | light off 1.3 · hat 2.1 · room 3.1 · finger 4.3 |
 | VIII Model | 1:44.8 | 12 | 120 | 0.500 | light 1.1 · face 2.1 · hat 3.3 · burst 4.3 · table 5.3 · crank 6.1 · snap 7.1 · scratch 7.3 · eye 8.3 · fire 9.3 · blow 10.3 · hands back 11.1 · catch 13.1 |
 | IX Hat | 2:08.8 | 4 | 66 | 0.909 | **silence** 1.1–1.4 · tiny hat lands 2.2 · twin 2.4 · hat on 3.3 · light off 4.4 |
-| X Greeting | 2:23.4 | 10 | 84 | 0.714 | stars 1.3 · face 2.1 · turn 2.4 · hat 3.3 · answer 4.1 · pull-back 4.3 · last table 7.3 · he sees us 8.1 · hat 8.3 · chunk, black 10.3 |
+| X Greeting | 2:23.4 | 10 | 84 | 0.714 | stars 1.3 · face 2.1 · turn 2.4 · hat 3.3 · answer 4.1 · pull-back 4.3 · last table 8.1 · he sees us 8.2 · hat 8.4 · chunk, black 10.3 |
 
 ### The score does what the story does: one melody, at different sizes
 
-There is only one tune in the film. What changes is its **scale**.
+There is only one tune in the film, on five notes (D E G A B). What changes is its **scale**, and whether it is allowed to finish. It ends on a rising fourth, A to D, and the D is **always missing**.
 
-- **First pass: the tune as a monster.** The low brass and bass reeds that stalk him play the theme eight times too slowly. Nobody can recognise it: it sounds like weather, or like something walking. Above it, small nervous figures (clarinet, pizzicato, muted trumpet) react to it. D minor.
-- **The cascade: the tune at human speed.** The moment his face appears, a clarinet plays the same notes at walking pace, and the monster turns out to have been a foxtrot. It drives through the cascade, speeding up by dividing the beat, and stops dead one note short.
+- **The hat plays the question.** Every time somebody lifts his hat we hear two notes of the tune, B and A, and nothing after them (0:07, 1:36, 1:50, 2:31).
+- **First pass: the tune as a monster.** A real clarinet recording of the theme, played back eight times slower and three octaves down, one note to eight beats, with tuba, trombone and basses standing on it. Nobody can recognise it: it sounds like weather, or like something walking. Above it, small nervous figures react to it: harp as the gold lines engrave, tiptoe pizzicato in the lobby, a walking bass that can only walk upwards in the lift, spiccato on the stairs. It reaches its long A at the foot of the stairs, holds it all the way out on to the ledge, and is cut off by the silence.
+- **The cascade: the tune at human speed.** The moment his face appears, the same clarinet plays the same notes, and the monster turns out to have been a foxtrot. Twice it comes to the last note, and twice something happens instead: his hands hit the table (1:54), the match falls (2:02). The third time it breaks off in the middle of a bar.
 - **The catch.** Silence.
-- **The greeting.** The missing note. Then a proportional canon, the oldest trick for infinity in music: the theme at full speed, half speed, quarter speed and eighth speed at once, one more voice for every world we back out of. The tune uses only D E G A B, so every size of it fits every other. Same notes as the monster, now over D major.
-- **Last bar.** Everything stops for the look into the lens; one celesta note answers him.
+- **The hat.** Solo clarinet over quiet strings: the tune very slowly, all its nerve gone. It waits on the A.
+- **The greeting.** He lifts his hat: B, A. The giant lifts his, and from under the floor comes the **D** (2:32): the note the film has been owing us since its seventh second. Then a proportional canon, the oldest trick for infinity in music: one performance of the tune, and the same recording at half, quarter and eighth speed. The slow ones were playing all along; each becomes audible as we back out through a window into its world. The same notes as the monster, now over D major.
+- **Last bar.** Everything stops for the look into the lens. He lifts his hat to us: B, A. The answer is ours to give, and we give it: the *chunk* of our light switch is tuned to D.
 
 ## 9. Sound design
 
@@ -254,7 +259,11 @@ There is only one tune in the film. What changes is its **scale**.
 | Top floor | Room tone, slow heart | switch *chunk* (off); coat, hat felt | switch click (off) | celesta alone, two notes of the theme |
 | Model | Heart, close and human | – | all of the above, in order | the theme at human speed, accelerating |
 | Hat | **Silence**, one breath | hat landing: almost nothing | – | theme's last phrase, solo, unfinished |
-| Greeting | Wind far off, warm | coat, felt hat, one switch | – | proportional canon, D major; ends on the heartbeat |
+| Greeting | Wind far off, warm | the giants' cloth and felt, now gentle; one switch | – | proportional canon, D major; ends on the heartbeat |
+
+How the twins are made: the small sound is recorded or built first (a switch, a drop, two palms on a table, a sleeve, a ratchet, a match, a breath). The colossal one is the same recording played 3.5 to 9 times slower, with only a sub-bass layer added. Nothing in the first half is a stock boom.
+
+Real silences, to the last sample: 1:23.4 (he has breathed in), 2:09–2:12 (he has caught him; nobody knows yet).
 
 J-cuts: the lift bell is heard before the doors come into frame; the scratch starts under the silence of the office; the wind enters under the stairwell; the second *chunk* wakes him before the picture opens. L-cut: the crash of the car rings on into the office.
 
@@ -262,7 +271,7 @@ J-cuts: the lift bell is heard before the doors come into frame; the scratch sta
 
 - **No subtitles.** The film has no words to translate.
 - **Sign:** OFFICES TO LET, Poiret One, gold on lacquer, hanging by one chain.
-- **Title:** THE SMALL HOURS, Limelight, gold inlay on the maker's plate of the plinth: the name of the model is the name of the film. It comes into frame with the last table, takes one sheen sweep and is held at least 4 s.
+- **Title:** THE SMALL HOURS, Limelight, gold inlay on the maker's plate of the plinth: the name of the model is the name of the film. It comes into frame with the last table, takes one sheen sweep and is readable for the last three seconds of the picture.
 - The title is only read at the end, when *small* means two things.
 
 ## 11. Transitions, one grammar
@@ -276,8 +285,8 @@ Everything that opens or closes does it on the centre axis: portal leaves, lift 
 | Structure | an errand against a deadline, in rising stages | one night told twice, from inside and from above |
 | Opening | a gold point bursts into rays and a title | black, a heartbeat, one window lights up |
 | Signature shot | tower in section; overhead dance number | endless pull-back through nested rooms |
-| Camera path | up through the building to the roof | down, up, fall, then out of every world in turn |
-| Score shape | theme hinted at, full song at the end | one theme at four speeds, ending as a proportional canon |
+| Camera path | up through the building to the roof | down, up, fall, then backwards out of every world in turn, in one take |
+| Score shape | theme hinted at, full song at the end | one theme at four speeds, always one note short; the note is an answer to a greeting |
 | Ending | lift doors close, plaque on the doors | he looks at the audience and lifts his hat; our light goes out |
 
 *Changed after that check:* the first draft also ended on closing lift doors with the title on them, saved the full theme for the end, and showed the lift climb as a building section. All three were replaced, and all three got better.
