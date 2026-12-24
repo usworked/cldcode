@@ -1,0 +1,19 @@
+// Shots on a timeline → one deterministic picture for any second.
+import { DUR, HIT, HB, SECTIONS } from './timeline.js';
+import { vignette, bloom, ground } from './deco.js';
+import { ACT1 } from './act1.js';
+import { ACT1B } from './act1b.js';
+
+export const SHOTS = [...ACT1, ...ACT1B].sort((a, b) => a.t0 - b.t0);
+for (let i = 0; i < SHOTS.length; i++) SHOTS[i].t1 = SHOTS[i].t1 ?? (SHOTS[i + 1] ? SHOTS[i + 1].t0 : DUR);
+export function frame(g, t) {
+  const s = SHOTS.findLast(s => t >= s.t0 - 1e-6 && t < s.t1 - 1e-6);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; ground(g, s ? s.bg || '#0A0706' : '#060404');
+  if (!s) return; g.save(); s.draw(g, t, t - s.t0, (t - s.t0) / (s.t1 - s.t0)); g.restore();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  if (s.vig !== 0) vignette(g, s.vig ?? .55); if (s.bloom !== 0) bloom(g, s.bloom ?? .5);
+}
+export const EVENTS = [...Object.entries(HIT).map(([type, t]) => ({ t, type })), ...HB.map(h => ({ t: h.t, type: 'heart', k: h.k })), ...Object.values(SECTIONS).map(s => ({ t: s.t0, type: 'section', id: s.id, bpm: s.bpm, bars: s.bars }))].sort((a, b) => a.t - b.t);
+export { DUR };
+// On-screen words, for the reading-time check. Boxes are filled in by the shots that show them.
+export const TEXT = []; export const texts = t => TEXT.filter(x => t >= x.t0 && t < x.t1).map(({ id, text, box, pass }) => ({ id, text, x0: box[0], y0: box[1], x1: box[2], y1: box[3], pass }));

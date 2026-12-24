@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The Small Hours</title>
+<style>html,body{margin:0;background:#060404}canvas{display:block}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { frame, DUR, EVENTS } from './src/film.js';
+import { texts } from './src/film.js';
+const g = document.getElementById('c').getContext('2d');
+for (const [n, f] of [['Poiret One', 'PoiretOne-Regular'], ['Limelight', 'Limelight-Regular'], ['Italiana', 'Italiana-Regular']]) { const ff = new FontFace(n, `url(fonts/${f}.ttf)`); await ff.load(); document.fonts.add(ff); }
+window.DUR = DUR; window.EV = EVENTS; window.TEXTS = texts;
+window.render = t => frame(g, t);
+window.READY = true;
+if (new URLSearchParams(location.search).has('play')) { const t0 = performance.now(); (function loop() { frame(g, ((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })(); }
+</script>
+</html>
