@@ -76,7 +76,7 @@ export function titlePlate(g, R, a, sheen) {
   return b;
 }
 // the model itself, on the table
-export function city(g, R, { light = 1, tw = {}, bk = 1, warm = 0, moon = 1, blk = {} } = {}) { if (bk) blocks(g, R.K, { warm, ...blk }); tower(g, R.K, { light, moon, ...tw }); }
+export function city(g, R, { light = 1, tw = {}, bk = 1, warm = 0, moon = 1, blk = {} } = {}) { if (+bk > 0) { g.save(); g.globalAlpha *= +bk; blocks(g, R.K, { warm, ...blk }); g.restore(); } tower(g, R.K, { light, moon, ...tw }); }
 export const cityRefl = (g, R, { light = 1, tw = {} } = {}) => () => { const M = mirror(R.K); g.save(); g.globalAlpha *= .28; blocks(g, M, { k: .5 }); tower(g, M, { light, lw: .8, ...tw }); g.restore(); };
 
 // ---------------------------------------------------------------- light on somebody in this room

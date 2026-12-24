@@ -54,7 +54,7 @@ function drawRoom(g, R, k, t, { inner = true, title = 0, sheen = -1, dark = 0, f
   if (px > 26) fig(g, C, man(k, w), k === 0 ? rlook({ lamp: .60 * lamp, moon: lerp(1.10, 1.0, lamp), lit: .55 * lit, from: t > 148.6 ? [-.30, .62, .72] : [-.46, .27, .84] }) : k === LAST ? rlook({ lamp: .44, moon: 1.30, from: [-.62, .30, .72] }) : rlook({ moon: 1.05, lit: .55 * lit, from: [-.35, .60, .72] }), { ss: px > 400 ? 1.1 : 1.4, fine, legs: k === 0 && t > 148.2, floorShadow: 0 });
   table(g, R, { lit: .5 * lit, title, sheen, top: C.pos[1] > TABLE + .3 });
   const z = R.o.pos[2], hole = !inner || k === 0 ? null : () => { const o = { ...R.o, pos: inward(R.o.pos), look: inward(R.o.look) }; drawRoom(g, rcam(o), k - 1, t, { inner: false, fine: z < .3, px: 2.9 / S / z * C.f * 2 }); };
-  const rpx = 2.9 / S / Math.max(.02, z) * C.f; city(g, R, { light: k === 0 ? lamp : k === LAST ? 1 : .55 * litAt(k - 1, t), moon: 1, bk: z > .45, tw: { insideO: hole && rpx > 7 && k < LAST ? hole : null } });
+  const rpx = 2.9 / S / Math.max(.02, z) * C.f; city(g, R, { light: k === 0 ? lamp : k === LAST ? 1 : .55 * litAt(k - 1, t), moon: 1, bk: ss(seg(z, .36, .70)), tw: { insideO: hole && rpx > 7 && k < LAST ? hole : null } });
 }
 
 // ---------------------------------------------------------------- 43–47 · the take
