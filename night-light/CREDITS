@@ -1,0 +1,22 @@
+NIGHT LIGHT · a short film made entirely in code · third-party material, sources and licences
+
+Picture      Every character, prop, set and the title card are drawn in code (scenesA.js, scenesB.js, scenesC.js, engine/cast.js,
+             engine/props.js, engine/fx.js, anim.js). No generated images, photographs or footage.
+Engine       engine/toon.js is copied unchanged from the Mid-century Cartoon style of the Lemo-Opuscar library
+             (https://github.com/lemomo-ai/lemo-opuscar). MIT License, Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab;
+             the notice and licence text are in engine/LICENSE. The frames are rendered and encoded, and the sound effects built,
+             with the library's tools (core/render, core/audio), also MIT.
+Music        Original score, written in code (music/score.py), played on sampled instruments, all CC0 1.0 (public-domain dedication):
+               Versilian Community Sample Library (VCSL), Versilian Studios: vibraphone (soft mallets, hard mallets, bowed),
+                 glockenspiel, suspended cymbal, hi-hat, snare drum, congas, gran cassa
+               VS Chamber Orchestra 2: Community Edition (VSCO 2 CE), Versilian Studios: flute, muted trumpet, bass drum
+               Karoryfer Samples (github.com/sfzinstruments): "Sneakybass" jazz double bass
+             The brushes are synthesised.
+Sound FX     Synthesised in code (mix.py). Two are played on CC0 samples from VCSL, Versilian Studios: the nine strikes of the
+             tubular bells and the child's claps. No recorded sound effects.
+Fonts        Alfa Slab One by JM Solé, SIL Open Font License 1.1 (fonts/OFL-alfaslabone.txt)
+             Jost by indestructible type*, SIL Open Font License 1.1 (fonts/OFL-jost.txt)
+Voice        None: the film has no dialogue and no narration.
+Story        Original. The structure was worked out with Robert McKee's principles from "Story"; no text of the book is reproduced.
+
+No real person, brand, logo, building or trademark appears. The tower, the hospital and both characters are invented.
