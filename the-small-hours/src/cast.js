@@ -13,7 +13,7 @@ export const LOOK = {
 export function fig(g, C, pose, look, o = {}) {
   const b = pose.Mc ? pose : rig(pose), fy = o.floor ?? b.s.at[1];
   if (o.reflect) sculpt(g, C, b, look, { fine: false, shadow: false, ss: 1, ...o, flip: true, floor: fy, floorShadow: 0, alpha: o.reflect });
-  sculpt(g, C, b, look, { fine: true, ss: 1.5, ...o, floor: o.floorShadow ? fy : null }); return b;
+  b.img = sculpt(g, C, b, look, { fine: true, ss: 1.5, ...o, floor: o.floorShadow ? fy : null }); return b;
 }
 // Raise the hat with one hand. k: 0 on the head → 1 fully raised. Returns a pose with `hat` and the hand set in world space.
 // up = where the hat goes, relative to where it sits, in head-yaw space (right, up, forward); tilt = degrees the brim tips.

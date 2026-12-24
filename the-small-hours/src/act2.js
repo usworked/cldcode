@@ -219,7 +219,7 @@ const s23a = { id: 23, t0: SECTIONS.ledge.t0, vig: .5, bloom: .6, draw(g, t, lt)
   fig(g, C, climber(w), wallLook(1), { ss: 1.4, floorShadow: .5, shadowReach: .5 }); embers(g, t, { n: 60, sp: 1.6, k: .8 });
 } };
 const s23b = { id: 23.5, t0: 80.96, vig: .55, bloom: .55, draw(g, t, lt) { // from the lit side: the hand comes up out of the dark, and closes on nothing
-  const w = twos(t), C = lcam({ pos: [.10, lerp(3.86, 3.98, lt), -.44], look: [.02, 1.4, -.46], up: [.05, 0, -1], fov: 52, oy: 505 + jolt(t, 3) }), P0 = climber(w), P = { ...P0, head: [P0.head[0], P0.head[1] - 18, 0] }, shut = sss(w, 81.22, 81.36);
+  const w = twos(t), C = lcam({ pos: [.10, lerp(3.86, 3.98, lt), -.44], look: [.02, 1.4, -.46], up: [.05, 0, -1], fov: 52, oy: 505 + jolt(t, 3) }), P0 = climber(w < 81.16 ? w : 81.16 + (w - 81.16) * .12), P = { ...P0, head: [P0.head[0], P0.head[1] - 18, 0] }, shut = sss(w, 81.22, 81.36);      // he hangs there, arm out: the gap must be seen
   g.fillStyle = '#080506'; g.fillRect(0, 0, 1920, 1080); street(g, C, { warm: .55 }); blocks(g, C, { warm: .5 }); const c = C.P(7, 0, -46), u = C.f / c[2]; glow(g, c[0], c[1], 44 * u, '#FF9A30', .95); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + .3; g.save(); g.translate(c[0] + Math.cos(a) * 8 * u, c[1] + Math.sin(a) * 8 * u); g.rotate(a + Math.PI / 2 + .3 * Math.sin(t * 4 + i)); flame(g, 0, 0, 8 * u, 15 * u * (.8 + .3 * Math.sin(t * 8 + i)), t + i, { seed: i, line: 0 }); g.restore(); }
   embers(g, t, { n: 60, sp: 1.4, k: .8 });
   { const F = [W(-12, 0, -LG.d), W(12, 0, -LG.d), W(12, 0, 0), W(-12, 0, 0)]; quad3(g, C, F, [[0, '#3A2620'], [1, '#6B3A1E']], Math.PI / 2); tl(g, C, F[0], F[1], .045, { sheen: .42 }); }

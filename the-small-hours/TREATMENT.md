@@ -92,7 +92,7 @@ One answer closes all fifteen: **it was him.**
 
 ### The prop that carries the meaning: the hat
 
-Greeting without an answer → almost lost in the lift → torn away by the wind → mysteriously back on his head → a speck of ivory on a giant fingertip, held up beside its twin (recognition) → set back on a tiny head → **raised, and answered.** The same gesture opens and closes the film; only its value has changed.
+Greeting without an answer → almost lost in the lift → torn away by the wind → mysteriously back on his head → a speck of ivory on a giant fingertip, match-cut to its twin (recognition) → set back on a tiny head → **raised, and answered.** The same gesture opens and closes the film; only its value has changed.
 
 ## 5. Benchmark
 
@@ -193,14 +193,13 @@ Framing: W wide, F full, M medium, C close, I insert.
 | 38 | **Crisis.** The speck is falling. He has clapped both hands over his mouth: tonight, everything they have touched has gone wrong. To help, he has to use them again. | C, everything slows; the jade fan of a tiny coat falls through the edge of the frame | – |
 | 39 | He reaches: two cupped hands close round him, finger by finger. The ivory flower. | Shot 26 from the other end | 13 |
 
-### IX. The hat (2:10–2:25)
+### IX. The hat (2:09–2:20)
 
 | # | Shot | Framing and camera | Closes |
 |---|---|---|---|
 | 40 | Silence. He opens his hands like a book. | C | |
 | 41 | A speck of ivory drifts down on to his fingertip, on the hill of its fingerprint. **Match cut:** his own hat, on his own head, the same size and in the same place on the screen. | I macro → C | 12, recognition |
 | 42 | Finger and thumb put the little hat back on. He lays him on the terrace. | I macro | 14 |
-| 43 | He looks at him for a moment, then switches off the light, so he can sleep. | M | 15 |
 
 ### X. The greeting (2:20–2:52): one take
 
@@ -271,6 +270,7 @@ J-cuts: the lift bell is heard before the doors come into frame; the scratch sta
 
 - **No subtitles.** The film has no words to translate.
 - **Sign:** OFFICES TO LET, Poiret One, gold on lacquer, hanging by one chain.
+- **Lift dial:** the nine floor numbers, Italiana, gold.
 - **Title:** THE SMALL HOURS, Limelight, gold inlay on the maker's plate of the plinth: the name of the model is the name of the film. It comes into frame with the last table, takes one sheen sweep and is readable for the last three seconds of the picture.
 - The title is only read at the end, when *small* means two things.
 

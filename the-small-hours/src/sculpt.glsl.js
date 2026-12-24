@@ -80,7 +80,7 @@ float dSkin(vec3 p){
   d=smin3(d,length(q-vec3(.0440,-.019,.0540))-.0170,.030);                               // cheekbone
   d=smin3(d,cap(q,vec3(.0100,.0220,.0830),vec3(.0490,.0215,.0600),.0078,.0066),.014);    // brow
   d=smax3(d,-ell(q-vec3(.0315,.0010,.0930),vec3(.0205,.0114,.0145)),.014);              // eye socket
-  d=smax3(d,-ell(q-vec3(.0575,-.0600,.0680),vec3(.0115,.0240,.0112))-.030*pu,.034);              // the hollow under the cheekbone
+  d=smax3(d,-ell(q-vec3(.0720,-.0600,.0660),vec3(.0125,.0300,.0190))-.030*pu,.036);              // the plane under the cheekbone: a facet, never a pit (a pit fills with soot under a low light)
   // nose: one straight stroke
   float n=cap(p,vec3(0.,.0200,.0800),vec3(0.,-.0310,.1035),.0046,.0066);
   n=smin3(n,ell(p-vec3(0.,-.0345,.1030),vec3(.0078,.0066,.0090)),.007);
@@ -128,7 +128,7 @@ float dHat(vec3 p){
   c=smax(c,p.y-.106-.10*p.z,.020);
   vec3 q=vec3(sqrt(p.x*p.x+.00001),p.yz);
   c=smax(c,-ell(p-vec3(0.,.126,-.004),vec3(.0190,.0350,.0800)),.022);           // centre crease
-  c=smax(c,-ell(q-vec3(.0640,.094,.0660),vec3(.0300,.0440,.0360)),.024);        // front pinches
+  c=smax(c,-ell(q-vec3(.0672,.094,.0690),vec3(.0300,.0440,.0360)),.024);        // front pinches
   c=max(c,-p.y);
   float y0=.90*p.x*p.x-(p.z>0.?.46:-.30)*p.z*p.z;                                 // brim rolls up at the sides, down in front
   float b=max(abs(p.y-y0)-.0026,(length(p.xz/vec2(.1460,.1680))-1.)*.146);
@@ -298,7 +298,7 @@ vec3 shade(vec3 p,vec3 n,vec3 rd,int m,float px){
   if(m==8){ A=vec3(.010,.008,.010); B=vec3(.040,.032,.034); C=vec3(.20,.17,.14); gloss=60.; spec=.9; }
   if(m==6){ A=vec3(.010,.008,.010); B=vec3(.040,.030,.032); C=vec3(.17,.13,.10); gloss=34.; spec=.75; }
   if(m==10||m==11||m==2){ A=vec3(.290,.205,.155); B=vec3(.78,.670,.540); C=vec3(1.,.955,.870); }
-  if(m==12||m==13) m=1;
+  bool isHand=m==12||m==13; if(isHand) m=1;
   vec3 N=n;
   float ink=0.; vec3 inkc=vec3(.05,.035,.03);
   // ---- painted detail, in local coordinates
@@ -396,7 +396,7 @@ vec3 shade(vec3 p,vec3 n,vec3 rd,int m,float px){
   if(m==11){ }
   #endif
   #ifdef FINE
-  if(m==1){
+  if(isHand){
     for(int hnd=0;hnd<2;hnd++){ if((hnd==0?uHands.x:uHands.y)<.5) continue; vec3 w=hnd==0?uJ[6]:uJ[9]; if(length(pp-w)>.26) continue; int o=hnd*22;
       vec3 nn=uFlip>.5?vec3(n.x,-n.y,n.z):n;
       for(int f=0;f<5;f++){ vec3 a=uFg[o+f*4+2],b=uFg[o+f*4+3]; vec3 ab=b-a; float L=length(ab); vec3 y=ab/L; float t=dot(pp-a,y)/L; vec3 v=pp-a-y*t*L; if(t<-.1||t>1.45||length(v)>.0135) continue;
@@ -416,15 +416,15 @@ vec3 shade(vec3 p,vec3 n,vec3 rd,int m,float px){
   #endif
   if(gold>0.){ A=mix(A,vec3(.30,.18,.05),gold); B=mix(B,vec3(.83,.61,.24),gold); C=mix(C,vec3(1.,.94,.72),gold); spec=mix(spec,1.1,gold); gloss=mix(gloss,22.,gold); }
   // ---- light
-  float ao=1.; { float o=0.,w=1.; for(int i=1;i<=4;i++){ float h=.006*float(i*i); o+=(h-map(p+n*h))*w; w*=.62; } ao=clamp(1.-5.5*o,0.,1.); }
+  float ao=1.; { float o=0.,w=1.; for(int i=1;i<=4;i++){ float h=.006*float(i*i); o+=(h-map(p+n*h))*w; w*=.62; } ao=clamp(1.-5.5*o,0.,1.); if(m==1) ao=mix(ao,1.,.40*smoothstep(.20,.12,length(pp-uJ[2]))); if(m==2) ao=mix(ao,1.,.55); }      // skin and pale felt scatter light: no soot in the hollows of a face or the pinches of a hat
   vec3 V=-rd; float fr=pow(1.-clamp(dot(N,V),0.,1.),3.2);
   float K=uAmb.w*(.55+.45*N.y)*ao; vec3 tint=uAmb.rgb*K; vec3 sp=vec3(0.); vec3 rim=vec3(0.);
   for(int i=0;i<3;i++){ if(uLc[i].w<=0.) continue;
     vec3 L=uLp[i].w>.5?uLp[i].xyz-p:uLp[i].xyz; if(uFlip>.5){ vec3 lp=uLp[i].xyz; if(uLp[i].w>.5){ lp.y=2.*uFloorY-lp.y; L=lp-p; } else L=vec3(lp.x,-lp.y,lp.z); }
     float dist=length(L); L/=dist; float at=uLc[i].w; if(uLp[i].w>.5&&uLq[i].y>0.) at*=1./(1.+dist*dist/(uLq[i].y*uLq[i].y));
-    float w=uLq[i].x; float nl=(dot(N,L)+w)/(1.+w); float sh=1.;
+    float w=uLq[i].x, wn=m==1||m==2?max(w,.26):w; float nl=(dot(N,L)+wn)/(1.+wn); float sh=1.;
     #ifdef SHADOW
-    if(uHatOn>.5&&uFc.y>.5&&(m==1||m==7||m==6||m==9)&&length(pp-uJ[2])<.20){ gSkipHat=true; vec3 lh=(uFlip>.5?vec3(L.x,-L.y,L.z):L)*uMt, ph=(pp-uJ[3])*uMt; if(lh.y>.02&&ph.y<.004){ float tt=-ph.y/lh.y; vec3 q=ph+lh*tt; float yb=.90*q.x*q.x-(q.z>0.?.46:-.30)*q.z*q.z; tt+=yb/lh.y; q=ph+lh*tt; float e=(length(q.xz/vec2(.146,.168))-1.)*.146; if(uLp[i].w<.5||tt<dist) sh=smoothstep(-.10*tt-.0015,.10*tt+.0015,e); } }
+    if(uHatOn>.5&&uFc.y>.5&&(m==1||m==7||m==6||m==9)&&length(pp-uJ[2])<.20){ gSkipHat=true; vec3 lh=(uFlip>.5?vec3(L.x,-L.y,L.z):L)*uMt, ph=(pp-uJ[3])*uMt; if(lh.y>.02&&ph.y<.004){ float tt=-ph.y/lh.y; vec3 q=ph+lh*tt; vec2 qc=clamp(q.xz,vec2(-.146,-.168),vec2(.146,.168)); float yb=.90*qc.x*qc.x-(qc.y>0.?.46:-.30)*qc.y*qc.y; tt+=yb/lh.y; q=ph+lh*tt; float e=(length(q.xz/vec2(.146,.168))-1.)*.146; if(uLp[i].w<.5||tt<dist) sh=smoothstep(-.10*tt-.0015,.10*tt+.0015,e); } }
     if(i<2&&nl>0.&&w<.3){ cull(p,L,.06); float pen=(m==1||m==7)?.24:.085; float t=.010,ph=1e9,s2=1.; for(int j=0;j<30;j++){ float h=map(p+n*.004+L*t); if(h<.0004){ s2=0.; break; } float y=h*h/(2.*ph); if(y>h*.95) y=0.; float dd=sqrt(max(h*h-y*y,0.)); if(j>0) s2=min(s2,dd/(pen*max(1e-4,t-y))); ph=h; t+=clamp(h*.75,.0035,.05); if(t>.80||(uLp[i].w>.5&&t>dist)) break; } s2=clamp(s2,0.,1.); s2=s2*s2*(3.-2.*s2); sh*=mix(1.,s2,smoothstep(.02,.24,dot(n,L))); }
     gSkipHat=false; cull(p,vec3(0.),.14);
     #endif

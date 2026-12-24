@@ -92,7 +92,7 @@ t = HIT['light']; put('huge', t, CHUNK(SW), .92); put('huge', t + .03, env(slow(
 for i in range(5): put('street', 3.106 + i * .479, step('wet', .5 + .05 * i, rng.uniform(-1, 1)), .30 + .07 * i, .04 * (-1) ** i)
 put('dry', 6.14, rustle(.55, 900, 5200, 26, 2), .085, .1); put('dry', 6.62, felt(), .16, .1); put('dry', 9.0, rustle(.40, 900, 5200, 24, 3), .07, .1); put('dry', HIT['hatOn'], felt(), .20, .1)
 t0, t1 = HIT['drop'], HIT['burst']; put('street', t0 - .15, env(sweep(t1 - t0 + .16, [(0, 2400), (.6, 1100), (1.11, 260)], .5), [(0, 0), (.4, .35), (1.08, 1), (1.11, 0)]), .85, .2); put('street', t0 - .1, env(slow(sweep(.3, [(0, 2600), (.3, 900)], .3), 3.5), [(0, 0), (.9, 1), (1.05, 0)]), .30, .2)
-put('huge', t1, BLOOM(), 1.05, .15); put('street', t1 + .02, splash(2.2, 420, 500, 4200), .50, -.2)
+put('huge', t1, BLOOM(), .80, .15); put('street', t1 + .02, splash(2.2, 420, 500, 4200), .50, -.2)
 for q in np.sort(rng.uniform(.5, 3.2, 26)): put('street', t1 + q, semis(plip(), rng.uniform(-9, 5)), .11 * np.exp(-q / 2.4), rng.uniform(-.9, .9))
 put('dry', t1 + .30, breath_in(.34), .12); put('dry', HIT['sit'] - .15, rustle(.45, 500, 3200, 20, 4), .11); put('dry', HIT['eyes'] - .55, breath_out(.5), .07); put('dry', HIT['eyes'] + .1, breath_in(.5), .09)
 for i in range(4): t = HIT[f'star{i + 1}']; put('huge', t - .30, env(slow(rustle(.16, 1200, 5000, 40, 20 + i), 6), [(0, 0), (.35, 1), (.8, 0)]), .30, -.5 + .33 * i); put('huge', t, slow(felt(), 6), .26)
@@ -147,7 +147,7 @@ t = HIT['lose']; put('huge', t - .05, env(sweep(1.4, [(0, 2100), (1.35, 240)], .
 t = 66.25; d = HIT['impact'] - t; put('huge', t, env(slow(fire(d / 3, 28, .6), 3)[:int(d * SR)] + 1.6 * sweep(d, [(0, 1600), (d, 210)], .9)[:len(slow(fire(d / 3, 28, .6), 3)[:int(d * SR)])], [(0, 0), (.5, .4), (d, 1)]), .40, .2)
 
 # ================================================================ V · fire
-t = HIT['impact']; put('huge', t, X.ignite(1).astype(np.float32), .95); put('huge', t, slow(flare(.8), 4), .55); put('street', t + .02, shatter(1.8, 60), .24, -.3); put('huge', t, X.thump(1, 36).astype(np.float32), .9)
+t = HIT['impact']; put('huge', t, X.ignite(1).astype(np.float32), .72); put('huge', t, slow(flare(.8), 4), .55); put('street', t + .02, shatter(1.8, 60), .24, -.3); put('huge', t, X.thump(1, 36).astype(np.float32), .6)
 d = HIT['hush'] - t; F = fire(d, 31); put('street', t + .1, env(F, [(0, .3), (3, .55), (8, .8), (11, 1), (14, .85), (d, .7)]), .20, -.15); put('street', t + .1, env(fire(d, 33, 1.8), [(0, .3), (3, .6), (11, 1), (d, .9)]), .20, .2)
 for i in range(12): q = B('fire', 1) + i * SEC['fire']['beat'] / 2; x = lp(noise(.5), 700 + 60 * i) * np.exp(-T(.5) / .11) * np.minimum(1, T(.5) / .02); put('street', q, x.astype(np.float32), .30, .55 * (-1) ** i); i % 3 == 1 and put('street', q + .03, shatter(.7, 16), .12, .6 * (-1) ** i)
 put('dry', 70.56, breath_in(.3), .11)
@@ -163,7 +163,7 @@ for q in np.sort(rng.uniform(78.5, 80.2, 16)): put('street', q, H('woodblock', '
 put('dry', 80.22, rustle(.45, 700, 4200, 22, 39), .11); put('dry', 80.6, breath_out(.4), .07)
 for q in (HIT['reach'], HIT['reach'] + .13, HIT['reach'] + .30): put('dry', q, env(hp(noise(.07), 2600), [(0, 0), (.01, 1), (.07, 0)]), .055)
 t, d = HIT['inhale'], HIT['hush'] - HIT['inhale']; put('huge', t, env(slow(breath_in(.40), 4)[:int(d * SR)], [(0, 0), (.3, .4), (d * .8, 1), (d - .01, 1.2), (d, 0)]), .85); put('dry', t, env(sweep(d, [(0, 260), (d, 1500)], .9), [(0, 0), (.5, .3), (d - .01, 1), (d, 0)]), .55); put('dry', t + .2, env(rustle(d - .2, 700, 5200, 18, 40), [(0, 0), (.9, 1), (d - .21, 1), (d - .2, 0)]), .13)
-t = HIT['gale']; G = slow(breath_out(.70), 7); put('huge', t, env(G, [(0, 1.1), (1.5, 1), (3.4, .65), (4.4, .25), (4.9, 0)]), 1.0); put('street', t, env(wind(4.6, 700, 41, 2.4, .9), [(0, 1), (1.7, .9), (3.5, .5), (4.5, 0)]), .50, -.4); put('street', t, env(wind(4.6, 560, 42, 2.8, .9), [(0, 1), (1.7, .9), (3.5, .5), (4.5, 0)]), .50, .4); put('huge', t, X.thump(1, 38).astype(np.float32), .9); put('street', t + .08, shatter(1.4, 40), .16, .5)
+t = HIT['gale']; G = slow(breath_out(.70), 7); put('huge', t, env(G, [(0, 1.1), (1.5, 1), (3.4, .65), (4.4, .25), (4.9, 0)]), 1.0); put('street', t, env(wind(4.6, 700, 41, 2.4, .9), [(0, 1), (1.7, .9), (3.5, .5), (4.5, 0)]), .50, -.4); put('street', t, env(wind(4.6, 560, 42, 2.8, .9), [(0, 1), (1.7, .9), (3.5, .5), (4.5, 0)]), .50, .4); put('huge', t, X.thump(1, 38).astype(np.float32), .55); put('street', t + .08, shatter(1.4, 40), .16, .5)
 fl = noise(1.0) * (.5 + .5 * np.sin(2 * np.pi * np.cumsum(np.interp(T(1.0), [0, 1], [13, 24])) / SR)) ** 3; put('dry', 84.42, env(bp(fl.astype(np.float32), 500, 2600, 1), [(0, 0), (.2, 1), (1, 0)]), .30, .3)
 def flap(d, r0, r1, seed): t = T(d); k = (.5 + .5 * np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, d], [r0, r1])) / SR)) ** 4; return norm((bp(noise(d), 160, 1900, 1) * k * wander(d, 8, .4, 1, seed)).astype(np.float32))
 put('dry', 84.3, env(flap(1.8, 9, 12, 43), [(0, 0), (.1, 1), (1.7, .6), (1.8, 0)]), .30); put('dry', 85.0, breath_in(.3), .10)
